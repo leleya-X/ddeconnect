@@ -16,6 +16,10 @@ Rectangle {
     signal shareTextRequested()
     signal shareLinkRequested()
     signal remoteInputRequested()
+    signal multimediaRequested()
+    signal notificationsRequested()
+    signal volumeRequested()
+    signal presentationRequested()
 
     readonly property bool reachable: !!device && !!device.reachable
     readonly property bool mediaSupported: !!device && !!device.supportedPlugins
@@ -32,20 +36,83 @@ Rectangle {
         }
 
         var result = []
-        if (has("kdeconnect_ping")) {
+        if (has("kdeconnect_mprisremote")) {
             result.push({
-                key: "ping",
-                label: qsTr("Ping"),
-                iconName: "dialog-information",
-                action: "ping"
+                key: "multimedia",
+                label: qsTr("多媒体控制"),
+                iconName: "media-playback-start",
+                action: "multimedia"
+            })
+        }
+        if (has("kdeconnect_notifications")) {
+            result.push({
+                key: "notifications",
+                label: qsTr("通知"),
+                iconName: "bell",
+                action: "notifications"
+            })
+        }
+        if (current.remoteInputAvailable) {
+            result.push({
+                key: "remoteInput",
+                label: qsTr("远程输入"),
+                detail: current.remoteInputActive ? "" : qsTr("设备端未开启"),
+                iconName: "input-keyboard",
+                action: "remoteInput"
+            })
+        }
+        if (current.remoteCommands) {
+            for (var i = 0; i < current.remoteCommands.length; ++i) {
+                var command = current.remoteCommands[i]
+                result.push({
+                    key: "command-" + command.key,
+                    label: (command.name && command.name.length > 0)
+                        ? command.name : command.key,
+                    iconName: "system-run",
+                    action: "command",
+                    commandKey: command.key
+                })
+            }
+        }
+        if ((has("kdeconnect_remotekeyboard") || has("kdeconnect_remotecontrol"))
+                && current.type !== "phone" && current.type !== "tablet") {
+            result.push({
+                key: "presentation",
+                label: qsTr("演示遥控"),
+                iconName: "view-presentation",
+                action: "presentation"
+            })
+        }
+        if (has("kdeconnect_remotesystemvolume")) {
+            result.push({
+                key: "volume",
+                label: qsTr("音量控制"),
+                iconName: "audio-volume-high",
+                action: "volume"
+            })
+        }
+        if (has("kdeconnect_lockdevice") && current.lockSupported) {
+            result.push({
+                key: "lock",
+                label: current.isLocked ? qsTr("解锁设备") : qsTr("锁定设备"),
+                iconName: "lock",
+                action: "lock"
             })
         }
         if (has("kdeconnect_findmyphone")) {
             result.push({
                 key: "ring",
-                label: qsTr("响铃"),
-                iconName: "call-start",
+                label: qsTr("查找此设备"),
+                iconName: "find",
                 action: "ring"
+            })
+        }
+        if (has("kdeconnect_clipboard")) {
+            result.push({
+                key: "clipboard",
+                label: qsTr("发送剪贴板"),
+                iconName: "edit-paste",
+                action: "clipboard"
             })
         }
         if (has("kdeconnect_share")) {
@@ -68,14 +135,6 @@ Rectangle {
                 action: "shareLink"
             })
         }
-        if (has("kdeconnect_clipboard")) {
-            result.push({
-                key: "clipboard",
-                label: qsTr("发送剪贴板"),
-                iconName: "edit-paste",
-                action: "clipboard"
-            })
-        }
         if (has("kdeconnect_sftp")) {
             result.push({
                 key: "files",
@@ -84,26 +143,28 @@ Rectangle {
                 action: "files"
             })
         }
-        if (current.remoteCommands) {
-            for (var i = 0; i < current.remoteCommands.length; ++i) {
-                var command = current.remoteCommands[i]
-                result.push({
-                    key: "command-" + command.key,
-                    label: (command.name && command.name.length > 0)
-                        ? command.name : command.key,
-                    iconName: "system-run",
-                    action: "command",
-                    commandKey: command.key
-                })
-            }
-        }
-        if (current.remoteInputAvailable) {
+        if (has("kdeconnect_virtualmonitor")) {
             result.push({
-                key: "remoteInput",
-                label: qsTr("远程输入"),
-                detail: current.remoteInputActive ? "" : qsTr("设备端未开启"),
-                iconName: "input-keyboard",
-                action: "remoteInput"
+                key: "virtualmonitor",
+                label: qsTr("使用设备作为外接监视器"),
+                iconName: "computer",
+                action: "virtualmonitor"
+            })
+        }
+        if (has("kdeconnect_sms")) {
+            result.push({
+                key: "sms",
+                label: qsTr("短信"),
+                iconName: "mail-message-new",
+                action: "sms"
+            })
+        }
+        if (has("kdeconnect_ping")) {
+            result.push({
+                key: "ping",
+                label: qsTr("Ping"),
+                iconName: "dialog-information",
+                action: "ping"
             })
         }
         return result
@@ -307,6 +368,27 @@ Rectangle {
         var deviceId = root.device.deviceId
         var deviceName = root.device.name || ""
         switch (action.action) {
+        case "multimedia":
+            root.multimediaRequested()
+            break
+        case "notifications":
+            root.notificationsRequested()
+            break
+        case "lock":
+            root.backend.setLocked(deviceId, !root.device.isLocked)
+            break
+        case "presentation":
+            root.presentationRequested()
+            break
+        case "volume":
+            root.volumeRequested()
+            break
+        case "virtualmonitor":
+            root.backend.requestVirtualMonitor(deviceId)
+            break
+        case "sms":
+            root.backend.launchSms(deviceId)
+            break
         case "ping":
             root.backend.ping(deviceId, deviceName)
             break

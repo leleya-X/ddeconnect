@@ -203,6 +203,46 @@ WidgetWindow {
                                   root.selectedDevice.remoteInputActive)
     }
 
+    function openMultimediaWindow() {
+        if (!root.selectedDevice || !root.selectedReachable)
+            return
+        bridge.requestRemoteMedia(root.selectedDevice.deviceId)
+        multimediaWindow.visible = true
+        multimediaWindow.requestActivate()
+    }
+
+    function openNotificationsWindow() {
+        if (!root.selectedDevice || !root.selectedReachable)
+            return
+        notificationsWindow.visible = true
+        notificationsWindow.requestActivate()
+    }
+
+    function openVolumeWindow() {
+        if (!root.selectedDevice || !root.selectedReachable)
+            return
+        volumeWindow.visible = true
+        volumeWindow.requestActivate()
+    }
+
+    function openPresentationWindow() {
+        if (!root.selectedDevice || !root.selectedReachable)
+            return
+        presentationWindow.visible = true
+        presentationWindow.requestActivate()
+    }
+
+    function formatMediaTime(milliseconds) {
+        var total = Math.max(0, Math.round((milliseconds || 0) / 1000))
+        var hours = Math.floor(total / 3600)
+        var minutes = Math.floor((total % 3600) / 60)
+        var seconds = total % 60
+        function pad(value) { return value < 10 ? "0" + value : "" + value }
+        if (hours > 0)
+            return pad(hours) + ":" + pad(minutes) + ":" + pad(seconds)
+        return pad(minutes) + ":" + pad(seconds)
+    }
+
     // 交互型插件放在 LayerButtom，位于桌面图标/壁纸之上、普通应用窗口之下。
     DLayerShellWindow.anchors: hasPlacement
         ? (DLayerShellWindow.AnchorTop | DLayerShellWindow.AnchorLeft)
@@ -280,6 +320,10 @@ WidgetWindow {
                 onShareTextRequested: root.openShareInput("text")
                 onShareLinkRequested: root.openShareInput("link")
                 onRemoteInputRequested: root.openRemoteInput()
+                onMultimediaRequested: root.openMultimediaWindow()
+                onNotificationsRequested: root.openNotificationsWindow()
+                onVolumeRequested: root.openVolumeWindow()
+                onPresentationRequested: root.openPresentationWindow()
             }
         }
 
@@ -528,6 +572,533 @@ WidgetWindow {
             MouseArea {
                 anchors.fill: parent
                 onClicked: keyArea.forceActiveFocus()
+            }
+        }
+    }
+
+    // ---- 多媒体控制窗口 ----
+    D.DialogWindow {
+        id: multimediaWindow
+        width: 430
+        height: 390
+        minimumWidth: 380
+        minimumHeight: 330
+        D.DWindow.windowRadius: D.DTK.platformTheme.windowRadius
+        visible: false
+        title: root.selectedDevice
+            ? qsTr("多媒体控制 — %1").arg(root.selectedDevice.name)
+            : qsTr("多媒体控制")
+        readonly property var media: root.selectedDevice && root.selectedDevice.mprisRemote
+            ? root.selectedDevice.mprisRemote : ({})
+
+        onVisibleChanged: {
+            if (visible) {
+                requestActivate()
+                if (root.selectedDevice)
+                    bridge.requestRemoteMedia(root.selectedDevice.deviceId)
+            }
+        }
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: 10
+
+            D.ComboBox {
+                Layout.fillWidth: true
+                model: multimediaWindow.media.playerList || []
+                currentIndex: {
+                    var list = multimediaWindow.media.playerList || []
+                    var index = list.indexOf(multimediaWindow.media.player || "")
+                    return index >= 0 ? index : 0
+                }
+                onActivated: {
+                    if (root.selectedDevice)
+                        bridge.setRemoteMediaPlayer(root.selectedDevice.deviceId, currentText)
+                }
+            }
+
+            D.Label {
+                text: multimediaWindow.media.title || qsTr("未知曲目")
+                font: D.DTK.fontManager.t6
+                color: D.DTK.palette.windowText
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+            }
+
+            D.Label {
+                visible: text.length > 0
+                text: {
+                    var parts = []
+                    if (multimediaWindow.media.artist)
+                        parts.push(multimediaWindow.media.artist)
+                    if (multimediaWindow.media.album)
+                        parts.push(multimediaWindow.media.album)
+                    return parts.join(" · ")
+                }
+                font: D.DTK.fontManager.t9
+                color: D.DTK.palette.windowText
+                opacity: 0.62
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+            }
+
+            RowLayout {
+                Layout.alignment: Qt.AlignHCenter
+                spacing: 14
+
+                IconActionButton {
+                    iconName: "media-skip-backward"
+                    buttonSize: 34
+                    iconSize: 20
+                    enabled: root.selectedReachable
+                    onClicked: if (root.selectedDevice)
+                        bridge.remoteMediaAction(root.selectedDevice.deviceId, "Previous")
+                }
+
+                IconActionButton {
+                    iconName: multimediaWindow.media.isPlaying
+                        ? "media-playback-pause" : "media-playback-start"
+                    buttonSize: 46
+                    iconSize: 26
+                    enabled: root.selectedReachable
+                    onClicked: if (root.selectedDevice)
+                        bridge.remoteMediaAction(root.selectedDevice.deviceId, "PlayPause")
+                }
+
+                IconActionButton {
+                    iconName: "media-skip-forward"
+                    buttonSize: 34
+                    iconSize: 20
+                    enabled: root.selectedReachable
+                    onClicked: if (root.selectedDevice)
+                        bridge.remoteMediaAction(root.selectedDevice.deviceId, "Next")
+                }
+            }
+
+            RowLayout {
+                spacing: 8
+
+                D.Label {
+                    text: root.formatMediaTime(mediaPosition.value)
+                    font: D.DTK.fontManager.t9
+                    color: D.DTK.palette.windowText
+                    textFormat: Text.PlainText
+                }
+
+                D.Slider {
+                    id: mediaPosition
+                    Layout.fillWidth: true
+                    from: 0
+                    to: Math.max(1, multimediaWindow.media.length || 0)
+                    value: multimediaWindow.media.position || 0
+                    enabled: !!multimediaWindow.media.canSeek
+                    onValueChanged: {
+                        if (pressed && root.selectedDevice)
+                            bridge.setRemoteMediaPosition(root.selectedDevice.deviceId,
+                                                          Math.round(value))
+                    }
+                }
+
+                D.Label {
+                    text: root.formatMediaTime(multimediaWindow.media.length || 0)
+                    font: D.DTK.fontManager.t9
+                    color: D.DTK.palette.windowText
+                    textFormat: Text.PlainText
+                }
+            }
+
+            RowLayout {
+                spacing: 8
+
+                IconActionButton {
+                    iconName: (multimediaWindow.media.volume || 0) === 0
+                        ? "audio-volume-muted" : "audio-volume-high"
+                    buttonSize: 28
+                    iconSize: 18
+                    enabled: root.selectedReachable
+                    onClicked: if (root.selectedDevice) {
+                        bridge.setRemoteMediaVolume(root.selectedDevice.deviceId,
+                                                    (multimediaWindow.media.volume || 0) === 0 ? 50 : 0)
+                    }
+                }
+
+                D.Slider {
+                    Layout.fillWidth: true
+                    from: 0
+                    to: 100
+                    value: multimediaWindow.media.volume || 0
+                    onValueChanged: {
+                        if (pressed && root.selectedDevice)
+                            bridge.setRemoteMediaVolume(root.selectedDevice.deviceId,
+                                                        Math.round(value))
+                    }
+                }
+            }
+        }
+    }
+
+    // ---- 通知窗口 ----
+    D.DialogWindow {
+        id: notificationsWindow
+        width: 460
+        height: 480
+        minimumWidth: 380
+        minimumHeight: 320
+        D.DWindow.windowRadius: D.DTK.platformTheme.windowRadius
+        visible: false
+        title: root.selectedDevice
+            ? qsTr("通知 — %1").arg(root.selectedDevice.name)
+            : qsTr("通知")
+        readonly property var notifications: root.selectedDevice && root.selectedDevice.notifications
+            ? root.selectedDevice.notifications : []
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: 8
+
+            RowLayout {
+                Layout.fillWidth: true
+
+                D.Label {
+                    text: qsTr("设备通知")
+                    font: D.DTK.fontManager.t6
+                    color: D.DTK.palette.windowText
+                    textFormat: Text.PlainText
+                    Layout.fillWidth: true
+                }
+
+                ActionButton {
+                    label: qsTr("全部关闭")
+                    enabled: notificationsWindow.notifications.length > 0
+                    onClicked: {
+                        if (!root.selectedDevice)
+                            return
+                        var list = notificationsWindow.notifications
+                        for (var i = 0; i < list.length; ++i) {
+                            if (list[i].dismissable)
+                                bridge.dismissNotification(root.selectedDevice.deviceId, list[i].id)
+                        }
+                    }
+                }
+            }
+
+            D.Label {
+                visible: notificationsWindow.notifications.length === 0
+                text: qsTr("没有通知")
+                font: D.DTK.fontManager.t8
+                color: D.DTK.palette.windowText
+                opacity: 0.55
+                textFormat: Text.PlainText
+                horizontalAlignment: Text.AlignHCenter
+                Layout.fillWidth: true
+                Layout.topMargin: 24
+            }
+
+            D.ListView {
+                visible: count > 0
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                spacing: 4
+                model: notificationsWindow.notifications
+
+                delegate: Item {
+                    required property var modelData
+                    width: ListView.view.width
+                    height: notificationContent.implicitHeight + 16
+
+                    ColumnLayout {
+                        id: notificationContent
+                        anchors.fill: parent
+                        anchors.margins: 8
+                        spacing: 3
+
+                        D.Label {
+                            text: modelData.appName || qsTr("未知应用")
+                            font: D.DTK.fontManager.t9
+                            color: D.DTK.palette.windowText
+                            opacity: 0.6
+                            textFormat: Text.PlainText
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                        }
+
+                        D.Label {
+                            visible: text.length > 0
+                            text: modelData.title || ""
+                            font: D.DTK.fontManager.t8
+                            color: D.DTK.palette.windowText
+                            textFormat: Text.PlainText
+                            wrapMode: Text.Wrap
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                        }
+
+                        D.Label {
+                            visible: text.length > 0
+                            text: modelData.text || ""
+                            font: D.DTK.fontManager.t9
+                            color: D.DTK.palette.windowText
+                            opacity: 0.78
+                            textFormat: Text.PlainText
+                            wrapMode: Text.Wrap
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+
+                            Item { Layout.fillWidth: true }
+
+                            ActionButton {
+                                visible: modelData.repliable
+                                label: qsTr("回复")
+                                onClicked: replyWindow.openFor(modelData)
+                            }
+
+                            ActionButton {
+                                visible: modelData.dismissable
+                                label: qsTr("关闭")
+                                onClicked: if (root.selectedDevice)
+                                    bridge.dismissNotification(root.selectedDevice.deviceId,
+                                                               modelData.id)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ---- 通知回复窗口 ----
+    D.DialogWindow {
+        id: replyWindow
+        width: 400
+        height: 250
+        minimumWidth: 340
+        minimumHeight: 200
+        D.DWindow.windowRadius: D.DTK.platformTheme.windowRadius
+        visible: false
+        title: qsTr("回复通知 — %1").arg(replyWindow.deviceName)
+
+        property string deviceId: ""
+        property string notificationId: ""
+        property string deviceName: ""
+
+        function openFor(notification) {
+            if (!root.selectedDevice || !notification)
+                return
+            deviceId = root.selectedDevice.deviceId
+            deviceName = root.selectedDevice.name
+            notificationId = notification.id
+            replyField.text = ""
+            visible = true
+            requestActivate()
+            Qt.callLater(function() { replyField.forceActiveFocus() })
+        }
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: 10
+
+            D.Label {
+                text: qsTr("输入回复内容")
+                font: D.DTK.fontManager.t9
+                color: D.DTK.palette.windowText
+                opacity: 0.7
+                textFormat: Text.PlainText
+                Layout.fillWidth: true
+            }
+
+            D.TextArea {
+                id: replyField
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumHeight: 60
+                font: D.DTK.fontManager.t8
+                textFormat: TextEdit.PlainText
+                wrapMode: TextEdit.Wrap
+                selectByMouse: true
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Item { Layout.fillWidth: true }
+
+                ActionButton {
+                    label: qsTr("取消")
+                    onClicked: replyWindow.visible = false
+                }
+
+                ActionButton {
+                    label: qsTr("发送")
+                    onClicked: {
+                        if (replyField.text.trim().length > 0)
+                            bridge.replyNotification(replyWindow.deviceId,
+                                                     replyWindow.notificationId,
+                                                     replyField.text)
+                        replyWindow.visible = false
+                    }
+                }
+            }
+        }
+    }
+
+    // ---- 音量控制窗口 ----
+    D.DialogWindow {
+        id: volumeWindow
+        width: 440
+        height: 400
+        minimumWidth: 380
+        minimumHeight: 300
+        D.DWindow.windowRadius: D.DTK.platformTheme.windowRadius
+        visible: false
+        title: root.selectedDevice
+            ? qsTr("音量控制 — %1").arg(root.selectedDevice.name)
+            : qsTr("音量控制")
+        readonly property var sinks: root.selectedDevice && root.selectedDevice.sinks
+            ? root.selectedDevice.sinks : []
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: 8
+
+            D.Label {
+                visible: volumeWindow.sinks.length === 0
+                text: qsTr("设备没有可控制的音频输出")
+                font: D.DTK.fontManager.t8
+                color: D.DTK.palette.windowText
+                opacity: 0.55
+                textFormat: Text.PlainText
+                horizontalAlignment: Text.AlignHCenter
+                Layout.fillWidth: true
+                Layout.topMargin: 24
+            }
+
+            D.ListView {
+                visible: count > 0
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                spacing: 8
+                model: volumeWindow.sinks
+
+                delegate: Item {
+                    required property var modelData
+                    width: ListView.view.width
+                    height: volumeContent.implicitHeight + 12
+
+                    ColumnLayout {
+                        id: volumeContent
+                        anchors.fill: parent
+                        anchors.margins: 6
+                        spacing: 4
+
+                        D.Label {
+                            text: modelData.description || modelData.name || qsTr("音频设备")
+                            font: D.DTK.fontManager.t8
+                            color: D.DTK.palette.windowText
+                            textFormat: Text.PlainText
+                            elide: Text.ElideRight
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                        }
+
+                        RowLayout {
+                            spacing: 8
+
+                            IconActionButton {
+                                iconName: modelData.muted
+                                    ? "audio-volume-muted" : "audio-volume-high"
+                                buttonSize: 28
+                                iconSize: 18
+                                onClicked: if (root.selectedDevice)
+                                    bridge.setRemoteSinkMuted(root.selectedDevice.deviceId,
+                                                              modelData.name, !modelData.muted)
+                            }
+
+                            D.Slider {
+                                Layout.fillWidth: true
+                                from: 0
+                                to: modelData.maxVolume || 100
+                                value: modelData.volume || 0
+                                onValueChanged: {
+                                    if (pressed && root.selectedDevice)
+                                        bridge.setRemoteSinkVolume(root.selectedDevice.deviceId,
+                                                                   modelData.name,
+                                                                   Math.round(value))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ---- 演示遥控窗口 ----
+    D.DialogWindow {
+        id: presentationWindow
+        width: 380
+        height: 190
+        minimumWidth: 340
+        minimumHeight: 160
+        D.DWindow.windowRadius: D.DTK.platformTheme.windowRadius
+        visible: false
+        title: root.selectedDevice
+            ? qsTr("演示遥控 — %1").arg(root.selectedDevice.name)
+            : qsTr("演示遥控")
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: 12
+
+            D.Label {
+                text: qsTr("控制正在演示的设备")
+                font: D.DTK.fontManager.t9
+                color: D.DTK.palette.windowText
+                opacity: 0.7
+                textFormat: Text.PlainText
+                Layout.fillWidth: true
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                D.Button {
+                    text: qsTr("上一页")
+                    Layout.fillWidth: true
+                    onClicked: if (root.selectedDevice)
+                        bridge.sendRemoteKeyPress(root.selectedDevice.deviceId, "p", 0)
+                }
+
+                D.Button {
+                    text: qsTr("下一页")
+                    Layout.fillWidth: true
+                    onClicked: if (root.selectedDevice)
+                        bridge.sendRemoteKeyPress(root.selectedDevice.deviceId, "n", 0)
+                }
+
+                D.Button {
+                    text: qsTr("全屏")
+                    Layout.fillWidth: true
+                    onClicked: if (root.selectedDevice)
+                        bridge.sendRemoteKeyPress(root.selectedDevice.deviceId, "", 25)
+                }
             }
         }
     }

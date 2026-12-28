@@ -36,9 +36,23 @@ public:
     Q_INVOKABLE void sendClipboard(const QString &deviceId);
     Q_INVOKABLE void browseFiles(const QString &deviceId);
     Q_INVOKABLE void triggerRemoteCommand(const QString &deviceId, const QString &key);
+    Q_INVOKABLE void setLocked(const QString &deviceId, bool locked);
+    Q_INVOKABLE void requestVirtualMonitor(const QString &deviceId);
+    Q_INVOKABLE void dismissNotification(const QString &deviceId, const QString &notificationId);
+    Q_INVOKABLE void replyNotification(const QString &deviceId, const QString &notificationId,
+                                       const QString &message);
+    Q_INVOKABLE void setRemoteSinkVolume(const QString &deviceId, const QString &name, int volume);
+    Q_INVOKABLE void setRemoteSinkMuted(const QString &deviceId, const QString &name, bool muted);
+    Q_INVOKABLE void setRemoteMediaVolume(const QString &deviceId, int volume);
+    Q_INVOKABLE void setRemoteMediaPosition(const QString &deviceId, int position);
+    Q_INVOKABLE void setRemoteMediaPlayer(const QString &deviceId, const QString &player);
+    Q_INVOKABLE void moveRemoteCursor(const QString &deviceId, int dx, int dy);
+    Q_INVOKABLE void sendRemoteMouseCommand(const QString &deviceId, const QVariantMap &command);
+    Q_INVOKABLE void launchSms(const QString &deviceId);
     Q_INVOKABLE void requestRemoteMedia(const QString &deviceId);
     Q_INVOKABLE void remoteMediaAction(const QString &deviceId, const QString &action);
     Q_INVOKABLE void sendRemoteKey(const QString &deviceId, int key, int modifiers, const QString &text);
+    Q_INVOKABLE void sendRemoteKeyPress(const QString &deviceId, const QString &key, int specialKey);
 
 Q_SIGNALS:
     void activeChanged();
@@ -55,6 +69,11 @@ private:
                       const QVariantList &arguments, const QString &successMessage,
                       const QString &failureMessage, int timeoutMs = 3000);
     QVariantList parseRemoteCommands(const QVariant &value) const;
+    QVariantList parseNotifications(const QString &path) const;
+    QVariantList parseSinks(const QVariant &value) const;
+    void setRemoteProperty(const QString &deviceId, const QString &pathSuffix,
+                           const QString &interfaceName, const QString &property,
+                           const QVariant &value, const QString &failureMessage);
     QString deviceName(const QString &deviceId) const;
     QVariantList buildDevices(const QStringList &ids) const;
     QVariantMap readProperties(const QString &path, const QString &interfaceName) const;

@@ -8,6 +8,7 @@
 #include <QDBusPendingCall>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QDBusVariant>
 #include <QDebug>
 #include <QFileDialog>
 #include <QJsonArray>
@@ -15,6 +16,7 @@
 #include <QJsonObject>
 #include <QJsonParseError>
 #include <QMetaType>
+#include <QPoint>
 #include <QTimer>
 #include <QUrl>
 #include <QtGlobal>
@@ -195,6 +197,12 @@ QVariantList DdeConnectBridge::buildDevices(const QStringList &ids) const
         device.insert(QStringLiteral("mprisRemote"), QVariantMap());
         device.insert(QStringLiteral("remoteInputAvailable"), false);
         device.insert(QStringLiteral("remoteInputActive"), false);
+        device.insert(QStringLiteral("isLocked"), false);
+        device.insert(QStringLiteral("lockSupported"), false);
+        device.insert(QStringLiteral("notifications"), QVariantList());
+        device.insert(QStringLiteral("sinks"), QVariantList());
+        device.insert(QStringLiteral("virtualMonitorAvailable"), false);
+        device.insert(QStringLiteral("virtualMonitorVncClient"), false);
 
         if (reachable && supportedPlugins.contains(QStringLiteral("kdeconnect_remotecommands"))) {
             const QVariantMap commands = readProperties(
@@ -208,6 +216,43 @@ QVariantList DdeConnectBridge::buildDevices(const QStringList &ids) const
             device.insert(QStringLiteral("mprisRemote"),
                           readProperties(path + QStringLiteral("/mprisremote"),
                                          QStringLiteral("org.ddeconnect.device.mprisremote")));
+        }
+
+        if (reachable && supportedPlugins.contains(QStringLiteral("kdeconnect_lockdevice"))) {
+            const QVariantMap lock = readProperties(
+                    path + QStringLiteral("/lockdevice"),
+                    QStringLiteral("org.ddeconnect.device.lockdevice"));
+            if (!lock.isEmpty()) {
+                device.insert(QStringLiteral("lockSupported"), true);
+                device.insert(QStringLiteral("isLocked"),
+                              lock.value(QStringLiteral("isLocked")).toBool());
+            }
+        }
+
+        if (reachable && supportedPlugins.contains(QStringLiteral("kdeconnect_notifications"))) {
+            device.insert(QStringLiteral("notifications"), parseNotifications(path));
+        }
+
+        if (reachable && supportedPlugins.contains(QStringLiteral("kdeconnect_remotesystemvolume"))) {
+            const QVariantMap volume = readProperties(
+                    path + QStringLiteral("/remotesystemvolume"),
+                    QStringLiteral("org.ddeconnect.device.remotesystemvolume"));
+            if (!volume.isEmpty()) {
+                device.insert(QStringLiteral("sinks"),
+                              parseSinks(volume.value(QStringLiteral("sinks"))));
+            }
+        }
+
+        if (reachable && supportedPlugins.contains(QStringLiteral("kdeconnect_virtualmonitor"))) {
+            const QVariantMap monitor = readProperties(
+                    path + QStringLiteral("/virtualmonitor"),
+                    QStringLiteral("org.ddeconnect.device.virtualmonitor"));
+            if (!monitor.isEmpty()) {
+                device.insert(QStringLiteral("virtualMonitorAvailable"),
+                              monitor.value(QStringLiteral("isVirtualMonitorAvailable")).toBool());
+                device.insert(QStringLiteral("virtualMonitorVncClient"),
+                              monitor.value(QStringLiteral("hasRemoteVncClient")).toBool());
+            }
         }
 
         if (reachable
@@ -428,6 +473,16 @@ void DdeConnectBridge::sendRemoteKey(const QString &deviceId, int key, int modif
                  QStringLiteral("sendQKeyEvent"), QVariantList{keyEvent, true}, {}, {}, 1000);
 }
 
+void DdeConnectBridge::sendRemoteKeyPress(const QString &deviceId, const QString &key,
+                                          int specialKey)
+{
+    invokeAction(deviceId, QStringLiteral("/remotekeyboard"),
+                 QStringLiteral("org.ddeconnect.device.remotekeyboard"),
+                 QStringLiteral("sendKeyPress"),
+                 QVariantList{key, specialKey, false, false, false, true},
+                 {}, tr("发送演示按键失败"), 1000);
+}
+
 QString DdeConnectBridge::deviceName(const QString &deviceId) const
 {
     for (const QVariant &value : m_devices) {
@@ -511,6 +566,219 @@ QVariantList DdeConnectBridge::parseRemoteCommands(const QVariant &value) const
         }
     }
     return result;
+}
+
+QVariantList DdeConnectBridge::parseNotifications(const QString &path) const
+{
+    QVariantList result;
+    const QDBusMessage reply = callBlocking(
+            path + QStringLiteral("/notifications"),
+            QStringLiteral("org.ddeconnect.device.notifications"),
+            QStringLiteral("activeNotifications"), {});
+    if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty())
+        return result;
+
+    const QStringList ids = qdbus_cast<QStringList>(reply.arguments().constFirst());
+    for (const QString &id : ids) {
+        const QVariantMap properties = readProperties(
+                path + QStringLiteral("/notifications/") + id,
+                QStringLiteral("org.ddeconnect.device.notifications.notification"));
+        if (properties.isEmpty())
+            continue;
+        QVariantMap notification;
+        notification.insert(QStringLiteral("id"), id);
+        notification.insert(QStringLiteral("appName"),
+                            properties.value(QStringLiteral("appName")).toString());
+        notification.insert(QStringLiteral("title"),
+                            properties.value(QStringLiteral("title")).toString());
+        notification.insert(QStringLiteral("text"),
+                            properties.value(QStringLiteral("text")).toString());
+        notification.insert(QStringLiteral("dismissable"),
+                            properties.value(QStringLiteral("dismissable")).toBool());
+        const QString replyId = properties.value(QStringLiteral("replyId")).toString();
+        notification.insert(QStringLiteral("replyId"), replyId);
+        notification.insert(QStringLiteral("repliable"), !replyId.isEmpty());
+        result.append(notification);
+    }
+    return result;
+}
+
+QVariantList DdeConnectBridge::parseSinks(const QVariant &value) const
+{
+    QByteArray json = value.toByteArray();
+    if (json.isEmpty())
+        json = value.toString().toUtf8();
+    if (json.isEmpty())
+        return {};
+
+    QJsonParseError error;
+    const QJsonDocument document = QJsonDocument::fromJson(json, &error);
+    if (error.error != QJsonParseError::NoError || !document.isArray())
+        return {};
+
+    QVariantList result;
+    const QJsonArray sinks = document.array();
+    for (const QJsonValue &value : sinks) {
+        const QJsonObject sink = value.toObject();
+        QVariantMap entry;
+        entry.insert(QStringLiteral("name"), sink.value(QStringLiteral("name")).toString());
+        entry.insert(QStringLiteral("description"),
+                     sink.value(QStringLiteral("description")).toString());
+        entry.insert(QStringLiteral("maxVolume"),
+                     sink.value(QStringLiteral("maxVolume")).toInt(100));
+        entry.insert(QStringLiteral("volume"), sink.value(QStringLiteral("volume")).toInt());
+        entry.insert(QStringLiteral("muted"),
+                     sink.value(QStringLiteral("muted")).toBool());
+        result.append(entry);
+    }
+    return result;
+}
+
+void DdeConnectBridge::setRemoteProperty(const QString &deviceId,
+                                         const QString &pathSuffix,
+                                         const QString &interfaceName,
+                                         const QString &property,
+                                         const QVariant &value,
+                                         const QString &failureMessage)
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(
+            kService, kDevicePathPrefix + deviceId + pathSuffix,
+            kPropertiesInterface, QStringLiteral("Set"));
+    message.setArguments({interfaceName, property,
+                          QVariant::fromValue(QDBusVariant(value))});
+    message.setAutoStartService(false);
+    const QDBusPendingCall pending =
+            QDBusConnection::sessionBus().asyncCall(message, kActionTimeoutMs);
+    auto *watcher = new QDBusPendingCallWatcher(pending, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this,
+            [this, failureMessage](QDBusPendingCallWatcher *self) {
+                if (self->isError()) {
+                    qWarning().noquote() << "ddeconnect-bridge: set property failed:"
+                                         << self->error().message();
+                    if (!failureMessage.isEmpty())
+                        Q_EMIT actionMessage(failureMessage, false);
+                }
+                self->deleteLater();
+            });
+}
+
+void DdeConnectBridge::setLocked(const QString &deviceId, bool locked)
+{
+    invokeAction(deviceId, QStringLiteral("/lockdevice"),
+                 QStringLiteral("org.ddeconnect.device.lockdevice"),
+                 QStringLiteral("setLocked"), QVariantList{locked}, {},
+                 locked ? tr("锁定设备失败") : tr("解锁设备失败"));
+}
+
+void DdeConnectBridge::requestVirtualMonitor(const QString &deviceId)
+{
+    QDBusMessage message = QDBusMessage::createMethodCall(
+            kService, kDevicePathPrefix + deviceId + QStringLiteral("/virtualmonitor"),
+            QStringLiteral("org.ddeconnect.device.virtualmonitor"),
+            QStringLiteral("requestVirtualMonitor"));
+    message.setAutoStartService(false);
+    const QDBusPendingCall pending =
+            QDBusConnection::sessionBus().asyncCall(message, 15000);
+    auto *watcher = new QDBusPendingCallWatcher(pending, this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this,
+            [this](QDBusPendingCallWatcher *self) {
+                const QDBusPendingReply<bool> reply = *self;
+                if (reply.isError() || !reply.value()) {
+                    Q_EMIT actionMessage(tr("无法启动外接显示器会话"), false);
+                } else {
+                    Q_EMIT actionMessage(tr("已请求外接显示器会话"), true);
+                }
+                self->deleteLater();
+            });
+}
+
+void DdeConnectBridge::dismissNotification(const QString &deviceId,
+                                           const QString &notificationId)
+{
+    if (notificationId.isEmpty())
+        return;
+    invokeAction(deviceId,
+                 QStringLiteral("/notifications/") + notificationId,
+                 QStringLiteral("org.ddeconnect.device.notifications.notification"),
+                 QStringLiteral("dismiss"), {}, {}, tr("关闭通知失败"));
+}
+
+void DdeConnectBridge::replyNotification(const QString &deviceId,
+                                         const QString &notificationId,
+                                         const QString &message)
+{
+    if (notificationId.isEmpty() || message.isEmpty())
+        return;
+    invokeAction(deviceId,
+                 QStringLiteral("/notifications/") + notificationId,
+                 QStringLiteral("org.ddeconnect.device.notifications.notification"),
+                 QStringLiteral("sendReply"), QVariantList{message},
+                 tr("已发送回复"), tr("发送回复失败"));
+}
+
+void DdeConnectBridge::setRemoteSinkVolume(const QString &deviceId,
+                                           const QString &name, int volume)
+{
+    invokeAction(deviceId, QStringLiteral("/remotesystemvolume"),
+                 QStringLiteral("org.ddeconnect.device.remotesystemvolume"),
+                 QStringLiteral("sendVolume"), QVariantList{name, volume}, {},
+                 tr("调整设备音量失败"));
+}
+
+void DdeConnectBridge::setRemoteSinkMuted(const QString &deviceId,
+                                          const QString &name, bool muted)
+{
+    invokeAction(deviceId, QStringLiteral("/remotesystemvolume"),
+                 QStringLiteral("org.ddeconnect.device.remotesystemvolume"),
+                 QStringLiteral("sendMuted"), QVariantList{name, muted}, {},
+                 tr("切换静音失败"));
+}
+
+void DdeConnectBridge::setRemoteMediaVolume(const QString &deviceId, int volume)
+{
+    setRemoteProperty(deviceId, QStringLiteral("/mprisremote"),
+                      QStringLiteral("org.ddeconnect.device.mprisremote"),
+                      QStringLiteral("volume"), volume, tr("调整媒体音量失败"));
+}
+
+void DdeConnectBridge::setRemoteMediaPosition(const QString &deviceId, int position)
+{
+    setRemoteProperty(deviceId, QStringLiteral("/mprisremote"),
+                      QStringLiteral("org.ddeconnect.device.mprisremote"),
+                      QStringLiteral("position"), position, tr("跳转播放位置失败"));
+}
+
+void DdeConnectBridge::setRemoteMediaPlayer(const QString &deviceId,
+                                            const QString &player)
+{
+    setRemoteProperty(deviceId, QStringLiteral("/mprisremote"),
+                      QStringLiteral("org.ddeconnect.device.mprisremote"),
+                      QStringLiteral("player"), player, tr("切换播放器失败"));
+}
+
+void DdeConnectBridge::moveRemoteCursor(const QString &deviceId, int dx, int dy)
+{
+    invokeAction(deviceId, QStringLiteral("/remotecontrol"),
+                 QStringLiteral("org.ddeconnect.device.remotecontrol"),
+                 QStringLiteral("moveCursor"),
+                 QVariantList{QVariant::fromValue(QPoint(dx, dy))}, {}, {}, 1000);
+}
+
+void DdeConnectBridge::sendRemoteMouseCommand(const QString &deviceId,
+                                              const QVariantMap &command)
+{
+    if (command.isEmpty())
+        return;
+    invokeAction(deviceId, QStringLiteral("/remotecontrol"),
+                 QStringLiteral("org.ddeconnect.device.remotecontrol"),
+                 QStringLiteral("sendCommand"), QVariantList{command}, {}, {}, 1000);
+}
+
+void DdeConnectBridge::launchSms(const QString &deviceId)
+{
+    invokeAction(deviceId, QStringLiteral("/sms"),
+                 QStringLiteral("org.ddeconnect.device.sms"),
+                 QStringLiteral("launchApp"), {}, tr("已打开短信应用"), tr("打开短信应用失败"));
 }
 
 void DdeConnectBridge::runAction(bool isPing, const QString &deviceId,
