@@ -11,7 +11,9 @@
 #include "interfaces/dbushelpers.h"
 #include "interfaces/devicesmodel.h"
 #include "pluginconfigdialogs.h"
+#include "plugincontrolsdialogs.h"
 
+#include <DDialog>
 #include <DFontSizeManager>
 #include <DFrame>
 #include <DIconTheme>
@@ -26,6 +28,7 @@
 
 #include <QAction>
 #include <QCollator>
+#include <QDBusPendingReply>
 #include <QFileDialog>
 #include <QFont>
 #include <QHBoxLayout>
@@ -75,6 +78,18 @@ DToolButton *makeToolButton(const QString &text, const QString &iconName, QWidge
     button->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     button->setAutoRaise(true);
     return button;
+}
+
+void showWarningDialog(QWidget *parent, const QString &title, const QString &message)
+{
+    DDialog dialog(parent);
+    dialog.setIcon(QIcon::fromTheme(QStringLiteral("dialog-warning")));
+    dialog.setTitle(title);
+    dialog.setMessage(message);
+    dialog.setWordWrapMessage(true);
+    dialog.setOnButtonClickedClose(true);
+    dialog.addButton(QStringLiteral("确定"), true, DDialog::ButtonRecommend);
+    dialog.exec();
 }
 
 }
@@ -909,6 +924,35 @@ void SettingsWindow::rebuildControlList()
         m_controlModel->appendRow(item);
     };
 
+    const QString deviceType = m_currentDevice->type();
+
+    if (loaded.contains(QStringLiteral("kdeconnect_mprisremote")))
+        addAction(QStringLiteral("multimedia"), QStringLiteral("多媒体控制"),
+                  QStringLiteral("远程控制设备上的音乐和视频"), QStringLiteral("media-playback-start"));
+
+    if (loaded.contains(QStringLiteral("kdeconnect_notifications")))
+        addAction(QStringLiteral("notifications"), QStringLiteral("通知"),
+                  QStringLiteral("查看设备上的通知"), QStringLiteral("bell"));
+
+    if (loaded.contains(QStringLiteral("kdeconnect_remotecontrol"))
+            || loaded.contains(QStringLiteral("kdeconnect_remotekeyboard")))
+        addAction(QStringLiteral("remoteinput"), QStringLiteral("远程输入"),
+                  QStringLiteral("用触控板和键盘控制设备"), QStringLiteral("input-keyboard-symbolic"));
+
+    if (loaded.contains(QStringLiteral("kdeconnect_remotecommands")))
+        addAction(QStringLiteral("runcommand"), QStringLiteral("运行命令"),
+                  QStringLiteral("执行设备上配置的命令"), QStringLiteral("system-run"));
+
+    if ((loaded.contains(QStringLiteral("kdeconnect_remotecontrol"))
+             || loaded.contains(QStringLiteral("kdeconnect_remotekeyboard")))
+            && deviceType != QLatin1String("phone") && deviceType != QLatin1String("tablet"))
+        addAction(QStringLiteral("presentation"), QStringLiteral("演示遥控"),
+                  QStringLiteral("控制演示文稿的上一页、下一页和全屏"), QStringLiteral("view-presentation"));
+
+    if (loaded.contains(QStringLiteral("kdeconnect_remotesystemvolume")))
+        addAction(QStringLiteral("volume"), QStringLiteral("音量控制"),
+                  QStringLiteral("调整设备上的音频输出"), QStringLiteral("audio-volume-high"));
+
     if (loaded.contains(QStringLiteral("kdeconnect_findmyphone")))
         addAction(QStringLiteral("findmyphone"), QStringLiteral("查找此设备"),
                   QStringLiteral("让设备播放铃声，便于寻找"), QStringLiteral("find"));
@@ -928,6 +972,18 @@ void SettingsWindow::rebuildControlList()
         addAction(QStringLiteral("share"), QStringLiteral("分享文件"),
                   QStringLiteral("选择文件并发送到设备"), QStringLiteral("document-send"));
 
+    if (loaded.contains(QStringLiteral("kdeconnect_sftp")))
+        addAction(QStringLiteral("sftp"), QStringLiteral("浏览此设备"),
+                  QStringLiteral("浏览设备上的文件"), QStringLiteral("system-file-manager"));
+
+    if (loaded.contains(QStringLiteral("kdeconnect_sms")))
+        addAction(QStringLiteral("sms"), QStringLiteral("短信"),
+                  QStringLiteral("在设备上打开短信应用"), QStringLiteral("mail-message-new"));
+
+    if (loaded.contains(QStringLiteral("kdeconnect_virtualmonitor")))
+        addAction(QStringLiteral("virtualmonitor"), QStringLiteral("使用设备作为外接监视器"),
+                  QStringLiteral("将设备作为本机的扩展显示器"), QStringLiteral("computer"));
+
     if (m_controlModel->rowCount() == 0) {
         m_controlHintLabel->setText(QStringLiteral("此设备没有可用的远程控制项。"));
         m_controlHintLabel->show();
@@ -943,7 +999,19 @@ void SettingsWindow::invokeControlAction(const QString &action)
     if (!m_currentDevice || action.isEmpty())
         return;
 
-    if (action == QLatin1String("findmyphone")) {
+    if (action == QLatin1String("multimedia")) {
+        PluginControlDialogs::openMultimediaControl(m_currentDeviceId, this);
+    } else if (action == QLatin1String("notifications")) {
+        PluginControlDialogs::openNotifications(m_currentDeviceId, this);
+    } else if (action == QLatin1String("remoteinput")) {
+        PluginControlDialogs::openRemoteInput(m_currentDeviceId, this);
+    } else if (action == QLatin1String("runcommand")) {
+        PluginControlDialogs::openRunCommands(m_currentDeviceId, this);
+    } else if (action == QLatin1String("presentation")) {
+        PluginControlDialogs::openPresentationRemote(m_currentDeviceId, this);
+    } else if (action == QLatin1String("volume")) {
+        PluginControlDialogs::openVolumeControl(m_currentDeviceId, this);
+    } else if (action == QLatin1String("findmyphone")) {
         m_currentDevice->pluginCall(QStringLiteral("findmyphone"), QStringLiteral("ring"));
     } else if (action == QLatin1String("clipboard")) {
         m_currentDevice->pluginCall(QStringLiteral("clipboard"), QStringLiteral("sendClipboard"));
@@ -954,5 +1022,17 @@ void SettingsWindow::invokeControlAction(const QString &action)
         const QString file = QFileDialog::getOpenFileName(this, QStringLiteral("选择要分享的文件"));
         if (!file.isEmpty() && m_shareDevice)
             m_shareDevice->shareUrl(QUrl::fromLocalFile(file).toString());
+    } else if (action == QLatin1String("sftp")) {
+        m_currentDevice->pluginCall(QStringLiteral("sftp"), QStringLiteral("startBrowsing"));
+    } else if (action == QLatin1String("sms")) {
+        m_currentDevice->pluginCall(QStringLiteral("sms"), QStringLiteral("launchApp"));
+    } else if (action == QLatin1String("virtualmonitor")) {
+        VirtualmonitorDbusInterface monitor(m_currentDeviceId, this);
+        QDBusPendingReply<bool> reply = monitor.requestVirtualMonitor();
+        reply.waitForFinished();
+        if (reply.isError() || !reply.value()) {
+            showWarningDialog(this, QStringLiteral("外接显示器"),
+                              QStringLiteral("无法启动外接显示器会话。请确认本机和设备都支持外接显示器功能。"));
+        }
     }
 }

@@ -39,7 +39,9 @@ Plasma 小组件及其 declarative plugin、独立 App、托盘指示灯、KCM �
 
 - 独立的 DTK 设置应用 `ddeconnect-settings`。主界面是与 KDE Connect 类似的
   设备控制页：设备连接状态、可用/已记住设备、配对/接受/拒绝、Ping，以及
-  查找此设备、锁定/解锁、发送剪贴板、分享文件等远程控制项；左上角“配置插件”
+  多媒体控制、通知、远程输入、运行命令、演示遥控、音量控制、查找此设备、
+  锁定/解锁、发送剪贴板、分享文件、使用设备作为外接监视器等远程控制项；
+  左上角“配置插件”
   按钮进入插件配置页，提供插件启停和 `clipboard`、`findthisdevice`、
   `pausemusic`、`runcommand`、`sendnotifications`、`share` 六种插件配置。
   本机重命名、刷新和连接方式开关保留在侧栏/控制页中。

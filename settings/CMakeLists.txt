@@ -4,6 +4,7 @@ add_executable(ddeconnect-settings
     main.cpp
     settingswindow.cpp
     pluginconfigdialogs.cpp
+    plugincontrolsdialogs.cpp
     ${CMAKE_SOURCE_DIR}/plugins/sendnotifications/notifyingapplication.cpp
     ${CMAKE_SOURCE_DIR}/plugins/sendnotifications/notifyingapplicationmodel.cpp
     ${CMAKE_SOURCE_DIR}/plugins/sendnotifications/notifyingapplicationmodel.h
