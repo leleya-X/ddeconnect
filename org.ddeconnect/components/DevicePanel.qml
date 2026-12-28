@@ -36,14 +36,6 @@ Rectangle {
         }
 
         var result = []
-        if (has("kdeconnect_mprisremote")) {
-            result.push({
-                key: "multimedia",
-                label: qsTr("多媒体控制"),
-                iconName: "media-playback-start",
-                action: "multimedia"
-            })
-        }
         if (has("kdeconnect_notifications")) {
             result.push({
                 key: "notifications",
@@ -128,12 +120,6 @@ Rectangle {
                 iconName: "edit-copy",
                 action: "shareText"
             })
-            result.push({
-                key: "shareLink",
-                label: qsTr("分享链接"),
-                iconName: "web-browser",
-                action: "shareLink"
-            })
         }
         if (has("kdeconnect_sftp")) {
             result.push({
@@ -141,14 +127,6 @@ Rectangle {
                 label: qsTr("浏览文件"),
                 iconName: "folder-remote",
                 action: "files"
-            })
-        }
-        if (has("kdeconnect_virtualmonitor")) {
-            result.push({
-                key: "virtualmonitor",
-                label: qsTr("使用设备作为外接监视器"),
-                iconName: "computer",
-                action: "virtualmonitor"
             })
         }
         if (has("kdeconnect_sms")) {
@@ -308,6 +286,16 @@ Rectangle {
             Layout.bottomMargin: 8
             spacing: 2
 
+            DeviceMedia {
+                id: mediaView
+                Layout.fillWidth: true
+                Layout.topMargin: 4
+                Layout.leftMargin: 6
+                Layout.rightMargin: 6
+                device: root.device
+                backend: root.backend
+            }
+
             Repeater {
                 model: root.actions
 
@@ -321,18 +309,8 @@ Rectangle {
                 }
             }
 
-            DeviceMedia {
-                visible: root.mediaSupported
-                Layout.fillWidth: true
-                Layout.topMargin: 4
-                Layout.leftMargin: 6
-                Layout.rightMargin: 6
-                device: root.device
-                backend: root.backend
-            }
-
             D.Label {
-                visible: root.actions.length === 0 && !root.mediaSupported
+                visible: root.actions.length === 0 && !mediaView.visible
                 text: qsTr("此设备没有可用操作")
                 font: D.DTK.fontManager.t9
                 color: D.DTK.palette.windowText

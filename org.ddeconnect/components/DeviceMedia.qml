@@ -14,12 +14,12 @@ ColumnLayout {
         var current = root.media
         if (!current)
             return false
-        return !!(current.title
-            || (current.playerList && current.playerList.length > 0))
+        return !!(current.title || current.artist || current.isPlaying)
     }
     readonly property bool canControl: !!device && !!device.reachable && !!backend
 
     spacing: 4
+    visible: hasMedia
 
     RowLayout {
         visible: root.hasMedia
@@ -129,33 +129,4 @@ ColumnLayout {
         }
     }
 
-    RowLayout {
-        visible: !root.hasMedia
-        Layout.fillWidth: true
-        Layout.preferredHeight: 34
-        spacing: 12
-
-        Image {
-            source: "image://ddeconnecticon/audio-x-generic"
-            sourceSize.width: 18
-            sourceSize.height: 18
-            Layout.preferredWidth: 18
-            Layout.preferredHeight: 18
-            Layout.alignment: Qt.AlignVCenter
-            fillMode: Image.PreserveAspectFit
-            asynchronous: false
-            smooth: true
-            opacity: 0.45
-        }
-
-        D.Label {
-            text: qsTr("无媒体播放")
-            font: D.DTK.fontManager.t9
-            color: D.DTK.palette.windowText
-            opacity: 0.55
-            textFormat: Text.PlainText
-            Layout.fillWidth: true
-            Layout.alignment: Qt.AlignVCenter
-        }
-    }
 }
