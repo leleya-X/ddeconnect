@@ -9,6 +9,8 @@
 #include <QClipboard>
 #include <QObject>
 
+class KSystemClipboard;
+
 #ifdef Q_OS_MAC
 #include <QTimer>
 #endif
@@ -54,5 +56,5 @@ private:
 #ifdef Q_OS_MAC
     QTimer m_clipboardMonitorTimer;
 #endif
-    QClipboard *clipboard;
+    KSystemClipboard *clipboard;
 };

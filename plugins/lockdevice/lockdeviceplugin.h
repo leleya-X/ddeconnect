@@ -7,6 +7,7 @@
 #pragma once
 
 #include <QObject>
+#include <QTimer>
 
 #include <core/kdeconnectplugin.h>
 
@@ -37,9 +38,12 @@ Q_SIGNALS:
 
 private:
     void sendState();
+    void finishLockReply(bool success);
 
     bool m_remoteLocked;
     bool m_localLocked = false;
+    bool m_lockReplyPending = false;
+    QTimer m_lockReplyTimer;
 
     OrgFreedesktopLogin1SessionInterface m_login1Interface;
     OrgFreedesktopDBusPropertiesInterface m_propertiesInterface;

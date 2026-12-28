@@ -11,6 +11,8 @@
 
 #include "plugin_lockdevice_debug.h"
 #include <QDebug>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 
 #include <core/daemon.h>
 #include <core/device.h>
@@ -47,10 +49,23 @@ LockDevicePlugin::LockDevicePlugin(QObject *parent, const QVariantList &args)
                 }
 
                 m_localLocked = properties.value(QStringLiteral("LockedHint")).toBool();
+                if (m_lockReplyPending && m_localLocked) {
+                    finishLockReply(true);
+                }
                 sendState();
             });
 
     m_localLocked = m_login1Interface.lockedHint();
+
+    m_lockReplyTimer.setSingleShot(true);
+    m_lockReplyTimer.setInterval(5000);
+    connect(&m_lockReplyTimer, &QTimer::timeout, this, [this]() {
+        if (!m_lockReplyPending) {
+            return;
+        }
+        finishLockReply(m_localLocked || m_login1Interface.lockedHint());
+        sendState();
+    });
 }
 
 bool LockDevicePlugin::isLocked() const
@@ -97,18 +112,38 @@ void LockDevicePlugin::receivePacket(const NetworkPacket &np)
 
     if (np.has(QStringLiteral("setLocked"))) {
         const bool lock = np.get<bool>(QStringLiteral("setLocked"));
-        bool success = false;
         if (lock) {
-            m_login1Interface.Lock();
-            success = m_login1Interface.lockedHint();
-            NetworkPacket np(PACKET_TYPE_LOCK, {{QStringLiteral("lockResult"), success}});
-            sendPacket(np);
+            if (m_localLocked) {
+                finishLockReply(true);
+                sendState();
+            } else {
+                m_lockReplyPending = true;
+                m_lockReplyTimer.start();
+                auto *watcher = new QDBusPendingCallWatcher(m_login1Interface.Lock(), this);
+                connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
+                    const QDBusPendingReply<> reply = *watcher;
+                    if (reply.isError() && m_lockReplyPending) {
+                        finishLockReply(false);
+                        sendState();
+                    }
+                    watcher->deleteLater();
+                });
+            }
         } else {
+            m_lockReplyPending = false;
+            m_lockReplyTimer.stop();
             m_login1Interface.Unlock();
+            sendState();
         }
-
-        sendState();
     }
+}
+
+void LockDevicePlugin::finishLockReply(bool success)
+{
+    m_lockReplyPending = false;
+    m_lockReplyTimer.stop();
+    NetworkPacket np(PACKET_TYPE_LOCK, {{QStringLiteral("lockResult"), success}});
+    sendPacket(np);
 }
 
 void LockDevicePlugin::sendState()

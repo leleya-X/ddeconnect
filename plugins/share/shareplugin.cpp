@@ -10,6 +10,7 @@
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QMimeData>
 #include <QStandardPaths>
@@ -195,12 +196,32 @@ void SharePlugin::finished(KJob *job, const qint64 dateModified, const qint64 da
 {
     FileTransferJob *ftjob = qobject_cast<FileTransferJob *>(job);
     if (ftjob && !job->error()) {
-        Q_EMIT shareReceived(ftjob->destination().toString());
-        setDateCreated(ftjob->destination(), dateCreated);
-        setDateModified(ftjob->destination(), dateModified);
-        qCDebug(KDECONNECT_PLUGIN_SHARE) << "File transfer finished." << ftjob->destination();
+        const QUrl destination = ftjob->destination();
+        Q_EMIT shareReceived(destination.toString());
+        setDateCreated(destination, dateCreated);
+        setDateModified(destination, dateModified);
+        qCDebug(KDECONNECT_PLUGIN_SHARE) << "File transfer finished." << destination;
+
+        DdeNotification *notif = new DdeNotification(QStringLiteral("fileShareReceived"), DdeNotification::CloseOnTimeout, this);
+        notif->setComponentName(QStringLiteral("org.ddeconnect.daemon"));
+        notif->setIconName(QStringLiteral("document-save"));
+        notif->setTitle(i18n("File received from %1", device()->name()));
+        notif->setText(destination.toLocalFile());
+
+        DdeNotificationAction *openAction = notif->addDefaultAction(i18n("Open"));
+        connect(openAction, &DdeNotificationAction::activated, this, [destination]() {
+            QDesktopServices::openUrl(destination);
+        });
+
+        const QUrl folder = QUrl::fromLocalFile(QFileInfo(destination.toLocalFile()).absolutePath());
+        DdeNotificationAction *folderAction = notif->addAction(i18n("Open Folder"));
+        connect(folderAction, &DdeNotificationAction::activated, this, [folder]() {
+            Dtk::Gui::DDesktopServices::showFolder(folder);
+        });
+        notif->sendEvent();
+
         if (open) {
-            QDesktopServices::openUrl(ftjob->destination());
+            QDesktopServices::openUrl(destination);
         }
     } else {
         qCDebug(KDECONNECT_PLUGIN_SHARE) << "File transfer failed." << (ftjob ? ftjob->destination() : QUrl());
