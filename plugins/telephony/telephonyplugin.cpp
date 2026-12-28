@@ -12,7 +12,6 @@
 #include <QDebug>
 
 #include "plugin_telephony_debug.h"
-#include <KNotification>
 #include <KPluginFactory>
 
 K_PLUGIN_CLASS_WITH_JSON(TelephonyPlugin, "kdeconnect_telephony.json")
@@ -46,7 +45,7 @@ void TelephonyPlugin::createNotification(const NetworkPacket &np)
     qCDebug(KDECONNECT_PLUGIN_TELEPHONY) << "Creating notification with type:" << type;
 
     if (!m_currentCallNotification) {
-        m_currentCallNotification = new KNotification(type, KNotification::Persistent);
+        m_currentCallNotification = new DdeNotification(type, DdeNotification::Persistent);
     }
 
     if (!phoneThumbnail.isEmpty()) {
@@ -56,14 +55,14 @@ void TelephonyPlugin::createNotification(const NetworkPacket &np)
     } else {
         m_currentCallNotification->setIconName(icon);
     }
-    m_currentCallNotification->setComponentName(QStringLiteral("kdeconnect"));
+    m_currentCallNotification->setComponentName(QStringLiteral("org.ddeconnect.daemon"));
     m_currentCallNotification->setTitle(device()->name());
     m_currentCallNotification->setText(content);
 
     if (event == QLatin1String("ringing")) {
         m_currentCallNotification->clearActions();
-        KNotificationAction *muteAction = m_currentCallNotification->addAction(i18n("Mute Call"));
-        connect(muteAction, &KNotificationAction::activated, this, &TelephonyPlugin::sendMutePacket);
+        DdeNotificationAction *muteAction = m_currentCallNotification->addAction(i18n("Mute Call"));
+        connect(muteAction, &DdeNotificationAction::activated, this, &TelephonyPlugin::sendMutePacket);
     }
 
     m_currentCallNotification->sendEvent();

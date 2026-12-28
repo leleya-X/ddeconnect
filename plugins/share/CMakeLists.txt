@@ -2,11 +2,9 @@ kdeconnect_add_plugin(kdeconnect_share SOURCES shareplugin.cpp)
 target_link_libraries(kdeconnect_share
     ddeconnectcore
     Qt::DBus
-    KF6::Notifications
+    Qt::Gui
     KF6::I18n
-    KF6::GuiAddons
-    KF6::KIOWidgets
-    KF6::Service
+    Dtk6::Gui
 )
 
 kdeconnect_add_kcm(kdeconnect_share_config SOURCES share_config.cpp)

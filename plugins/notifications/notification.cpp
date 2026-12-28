@@ -8,8 +8,6 @@
 #include "plugin_notifications_debug.h"
 
 #include <KLocalizedString>
-#include <KNotification>
-#include <KNotificationReplyAction>
 #include <QFile>
 #include <QIcon>
 #include <QJsonArray>
@@ -17,7 +15,6 @@
 #include <QString>
 #include <QUrl>
 #include <QtGlobal>
-#include <knotifications_version.h>
 
 #include <core/filetransferjob.h>
 #include <core/notificationserverinfo.h>
@@ -43,7 +40,7 @@ Notification::Notification(const NetworkPacket &np, const Device *device, QObjec
     m_ready = false;
 
     parseNetworkPacket(np);
-    createKNotification(np);
+    createDdeNotification(np);
 }
 
 void Notification::dismiss()
@@ -65,16 +62,16 @@ void Notification::show()
 void Notification::update(const NetworkPacket &np)
 {
     parseNetworkPacket(np);
-    createKNotification(np);
+    createDdeNotification(np);
 }
 
-void Notification::createKNotification(const NetworkPacket &np)
+void Notification::createDdeNotification(const NetworkPacket &np)
 {
     if (!m_notification) {
-        m_notification = new KNotification(QStringLiteral("notification"), KNotification::CloseOnTimeout, this);
-        m_notification->setComponentName(QStringLiteral("kdeconnect"));
+        m_notification = new DdeNotification(QStringLiteral("notification"), DdeNotification::CloseOnTimeout, this);
+        m_notification->setComponentName(QStringLiteral("org.ddeconnect.daemon"));
         m_notification->setHint(QStringLiteral("resident"),
-                                true); // This means the notification won't be deleted automatically, but only with KNotifications 5.81
+                                true); // Keep the mirrored notification until it is dismissed or cancelled.
     }
 
     QString escapedTitle = m_title.toHtmlEscaped();
@@ -104,24 +101,17 @@ void Notification::createKNotification(const NetworkPacket &np)
 
     m_notification->setHint(QStringLiteral("x-kde-origin-name"), m_device->name());
 
-    if (!m_requestReplyId.isEmpty()) {
-        auto replyAction = std::make_unique<KNotificationReplyAction>(i18nc("@action:button", "Reply"));
-        replyAction->setPlaceholderText(i18nc("@info:placeholder", "Reply to %1...", m_appName));
-        replyAction->setFallbackBehavior(KNotificationReplyAction::FallbackBehavior::UseRegularAction);
-        QObject::connect(replyAction.get(), &KNotificationReplyAction::replied, this, &Notification::replied);
-        QObject::connect(replyAction.get(), &KNotificationReplyAction::activated, this, &Notification::reply);
-        m_notification->setReplyAction(std::move(replyAction));
-    } else {
-        m_notification->setReplyAction({});
-    }
-
     m_notification->clearActions();
     for (const QString &actionId : std::as_const(m_actions)) {
-        KNotificationAction *action = m_notification->addAction(actionId);
+        DdeNotificationAction *action = m_notification->addAction(actionId);
 
-        connect(action, &KNotificationAction::activated, this, [this, actionId] {
+        connect(action, &DdeNotificationAction::activated, this, [this, actionId] {
             Q_EMIT actionTriggered(m_internalId, actionId);
         });
+    }
+    if (!m_requestReplyId.isEmpty()) {
+        DdeNotificationAction *replyAction = m_notification->addAction(i18nc("@action:button", "Reply"));
+        connect(replyAction, &DdeNotificationAction::activated, this, &Notification::reply);
     }
 
     m_hasIcon = m_hasIcon && !m_payloadHash.isEmpty();

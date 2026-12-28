@@ -10,8 +10,7 @@ target_link_libraries(kdeconnect_sendnotifications
     ddeconnectcore
     KF6::I18n
     Qt::Gui
-    KF6::IconThemes
-    KF6::ConfigCore
+    Dtk6::Gui
 )
 
 

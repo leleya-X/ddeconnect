@@ -26,6 +26,9 @@ include(ECMAddTests)
 include(ECMSetupVersion)
 include(ECMInstallIcons)
 include(ECMQtDeclareLoggingCategory)
+include(ECMGenerateQmlTypes)
+include(ECMFindQmlModule)
+include(ECMQmlModule)
 include(FeatureSummary)
 include(GenerateExportHeader)
 include(ECMDeprecationSettings)
@@ -49,12 +52,31 @@ target_include_directories(kdeconnectversion INTERFACE ${CMAKE_CURRENT_BINARY_DI
 add_definitions(-DQT_NO_URL_CAST_FROM_STRING -DQT_NO_KEYWORDS -DQT_NO_CAST_FROM_ASCII)
 
 # Deepin DDE implementation: the desktop frontend is the DDE widget org.ddeconnect.
-# Only build the headless daemon, the four device plugins that the widget
-# consumes, the D-Bus interfaces and the CLI used for pairing.
-find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS DBus Gui Network Widgets)
+# Build the complete device-plugin backend; DDE-specific frontend integration
+# lives outside these upstream GUI subdirectories.
+find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS
+    DBus Gui Network Widgets Quick QuickWidgets QuickControls2 Multimedia Qml)
 find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
-    CoreAddons Config DBusAddons I18n KIO Notifications Solid
-    WindowSystem Crash ColorScheme)
+    CoreAddons Config ConfigWidgets DBusAddons I18n KIO Notifications Solid
+    WindowSystem Crash ColorScheme GuiAddons IconThemes ItemModels KCMUtils Service)
+find_package(Dtk6 REQUIRED COMPONENTS Core Gui)
+
+if (UNIX AND NOT APPLE)
+    option(WITH_X11 "Build with X11 support" ON)
+    option(WITH_PULSEAUDIO "Build with Pulseaudio support" ON)
+    if (WITH_PULSEAUDIO)
+        find_package(KF6PulseAudioQt REQUIRED)
+    endif()
+    find_package(KF6ModemManagerQt ${KF_MIN_VERSION})
+    find_package(Wayland 1.9 REQUIRED Client)
+    find_package(Qt6 REQUIRED COMPONENTS WaylandClient)
+    find_package(PkgConfig QUIET REQUIRED)
+    pkg_check_modules(XkbCommon IMPORTED_TARGET xkbcommon)
+    pkg_check_modules(DBus REQUIRED IMPORTED_TARGET dbus-1)
+else()
+    set(WITH_X11 OFF)
+    set(WITH_PULSEAUDIO OFF)
+endif()
 
 if (WIN32)
     get_filename_component(WINDOWS_KITS_DIR
@@ -66,6 +88,7 @@ if (WIN32)
 endif()
 
 add_subdirectory(core)
+add_subdirectory(kcmplugin)
 add_subdirectory(plugins)
 add_subdirectory(interfaces)
 add_subdirectory(icons)

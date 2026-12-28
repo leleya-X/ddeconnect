@@ -13,8 +13,6 @@
 #include <QTimer>
 #endif
 
-class KSystemClipboard;
-
 /**
  * Wrapper around QClipboard, which emits clipboardChanged only when it really changed
  */
@@ -56,5 +54,5 @@ private:
 #ifdef Q_OS_MAC
     QTimer m_clipboardMonitorTimer;
 #endif
-    KSystemClipboard *clipboard;
+    QClipboard *clipboard;
 };

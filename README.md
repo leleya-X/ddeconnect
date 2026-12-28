@@ -10,8 +10,12 @@ ddeconnect 是 KDE Connect 在 DDE 桌面上的实现，可与 KDE Connect 设�
 - 配对/管理 CLI：`ddeconnect-cli`
 - 本地 D-Bus：`org.ddeconnect`，对象路径 `/modules/ddeconnect`
 - 配置目录：`~/.config/ddeconnect`（首次启动会迁移旧的 `~/.config/kdeconnect`）
+- 设备后端：构建完整的 KDE Connect 设备插件集合（Linux 下 28 个）
 - DDE 桌面组件：`org.ddeconnect`，源码在 `dde-desktop-widgets` 仓库
 - 后端原生 QML 桥源码：`widgets-backend/`
+
+桌面通知、图标和打开文件夹等有 DTK 等价能力的部分使用 DTK；没有 DTK 等价能力的
+协议、插件和文件任务继续使用 KF6/DKF。
 
 ## 设备兼容性
 
@@ -25,16 +29,20 @@ ddeconnect 是 KDE Connect 在 DDE 桌面上的实现，可与 KDE Connect 设�
 
 ## 构建与安装
 
-详细依赖、裁剪范围、构建、用户级和系统级安装说明见 [DDE-PORT.md](DDE-PORT.md)。
+当前 Deepin 27 构建依赖、完整插件范围、DTK/KF6 分工、系统包安装和已知限制见
+[DDE-PORT.md](DDE-PORT.md)。
 
 ```bash
 ./scripts/build-deepin.sh
-./scripts/install-user.sh
 ./scripts/package-deb.sh
+sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
 ```
+
+标准安装是系统 `.deb`。如果之前安装过旧用户级服务，应先卸载它，避免与系统包
+同时运行。
 
 ## 上游与许可证
 
 本实现以 KDE Connect 25.04.2 和 Debian 的相应安全补丁为基础。上游代码版权归
-KDE Connect 贡献者，许可证逐文件标注，完整文本见 `LICENSES/`。本仓库新增脚本
-和说明文档按 GPL-2.0-or-later 提供。
+KDE Connect 贡献者，许可证逐文件标注，完整文本见 `LICENSES/`。本仓库新增脚本、
+`core/ddenotification.*` 和说明文档按 GPL-2.0-or-later 提供。

@@ -8,10 +8,6 @@
 
 #include <QBuffer>
 #include <QImage>
-#include <QStandardPaths>
-
-#include <KConfig>
-#include <KConfigGroup>
 
 #include "notifyingapplication.h"
 #include "plugin_sendnotifications_debug.h"
@@ -35,18 +31,10 @@ NotificationsListener::~NotificationsListener()
 
 void NotificationsListener::setTranslatedAppName()
 {
-    QString filePath =
-        QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("knotifications5/kdeconnect.notifyrc"), QStandardPaths::LocateFile);
-    if (filePath.isEmpty()) {
-        qCDebug(KDECONNECT_PLUGIN_SENDNOTIFICATIONS)
-            << "Couldn't find kdeconnect.notifyrc to hide kdeconnect notifications on the devices. Using default name.";
-        m_translatedAppName = QStringLiteral("ddeconnect");
-        return;
-    }
-
-    KConfig config(filePath, KConfig::OpenFlag::SimpleConfig);
-    KConfigGroup globalgroup(&config, QStringLiteral("Global"));
-    m_translatedAppName = globalgroup.readEntry(QStringLiteral("Name"), QStringLiteral("ddeconnect"));
+    // DDE notifications carry the application name in the Notify call. Use the
+    // same name as our DdeNotification sender so our own notifications are not
+    // mirrored back to the remote device.
+    m_translatedAppName = QStringLiteral("org.ddeconnect.daemon");
 }
 
 void NotificationsListener::loadApplications()

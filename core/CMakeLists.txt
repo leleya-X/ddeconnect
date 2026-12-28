@@ -24,6 +24,7 @@ target_sources(ddeconnectcore PRIVATE
 
     kdeconnectplugin.cpp
     kdeconnectpluginconfig.cpp
+    ddenotification.cpp
     pluginloader.cpp
 
     kdeconnectconfig.cpp
@@ -52,14 +53,15 @@ find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 target_link_libraries(ddeconnectcore
 PUBLIC
     Qt::Network
+    Qt::Gui
     KF6::CoreAddons
     KF6::KIOCore
     KF6::KIOGui
     OpenSSL::Crypto
 PRIVATE
     Qt::DBus
+    Dtk6::Core
     KF6::I18n
-    KF6::ConfigCore
 )
 
 if(WIN32)

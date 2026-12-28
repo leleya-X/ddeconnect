@@ -12,9 +12,9 @@
 #include <QBuffer>
 #include <QFile>
 #include <QImage>
+#include <QIcon>
 
-#include <kiconloader.h>
-#include <kicontheme.h>
+#include <DIconTheme>
 
 #include "plugin_sendnotifications_debug.h"
 #include <core/kdeconnectplugin.h>
@@ -398,31 +398,22 @@ QSharedPointer<QIODevice> DBusNotificationsListener::iconForImageData(const QVar
 
 QSharedPointer<QIODevice> DBusNotificationsListener::iconForIconName(const QString &iconName) const
 {
-    int size = KIconLoader::SizeHuge; // use big size to allow for good quality on high-DPI mobile devices
-    QString iconPath = iconName;
-    if (!QFile::exists(iconName)) {
-        const KIconTheme *iconTheme = KIconLoader::global()->theme();
-        if (iconTheme) {
-            iconPath = iconTheme->iconPath(iconName + QLatin1String(".png"), size, KIconLoader::MatchBest);
-            if (iconPath.isEmpty()) {
-                iconPath = iconTheme->iconPath(iconName + QLatin1String(".svg"), size, KIconLoader::MatchBest);
-                if (iconPath.isEmpty()) {
-                    iconPath = iconTheme->iconPath(iconName + QLatin1String(".svgz"), size, KIconLoader::MatchBest);
-                }
-            }
-        } else {
-            qCWarning(KDECONNECT_PLUGIN_SENDNOTIFICATIONS) << "KIconLoader has no theme set";
-        }
+    if (QFile::exists(iconName)) {
+        return iconFromQImage(QImage(iconName));
     }
-    if (iconPath.isEmpty()) {
+
+    const QIcon icon = Dtk::Gui::DIconTheme::findQIcon(iconName);
+    if (icon.isNull()) {
         qCWarning(KDECONNECT_PLUGIN_SENDNOTIFICATIONS) << "Could not find notification icon:" << iconName;
         return QSharedPointer<QIODevice>();
-    } else if (iconPath.endsWith(QLatin1String(".png"))) {
-        return QSharedPointer<QIODevice>(new QFile(iconPath));
-    } else {
-        // TODO: cache icons
-        return iconFromQImage(QImage(iconPath));
     }
+
+    const QImage image = icon.pixmap(128, 128).toImage();
+    if (image.isNull()) {
+        qCWarning(KDECONNECT_PLUGIN_SENDNOTIFICATIONS) << "Could not render notification icon:" << iconName;
+        return QSharedPointer<QIODevice>();
+    }
+    return iconFromQImage(image);
 }
 
 #include "moc_dbusnotificationslistener.cpp"

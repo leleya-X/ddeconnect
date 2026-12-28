@@ -11,11 +11,12 @@
 #include <QDir>
 #include <QStandardPaths>
 
-#include <KIO/OpenUrlJob>
+#include <DDesktopServices>
+
 #include <KLocalizedString>
-#include <KNotification>
-#include <KNotificationJobUiDelegate>
 #include <KPluginFactory>
+
+#include <core/ddenotification.h>
 
 #include "mounter.h"
 #include "plugin_sftp_debug.h"
@@ -27,36 +28,12 @@ SftpPlugin::SftpPlugin(QObject *parent, const QVariantList &args)
     , m_mounter(nullptr)
     , deviceId(device()->id())
 {
-    addToDolphin();
     qCDebug(KDECONNECT_PLUGIN_SFTP) << "Created device:" << device()->name();
 }
 
 SftpPlugin::~SftpPlugin()
 {
-    removeFromDolphin();
     unmount();
-}
-
-void SftpPlugin::addToDolphin()
-{
-    removeFromDolphin();
-
-    QUrl kioUrl(QStringLiteral("kdeconnect://") + deviceId + QStringLiteral("/"));
-    m_placesModel.addPlace(device()->name(), kioUrl, QStringLiteral("kdeconnect"));
-    qCDebug(KDECONNECT_PLUGIN_SFTP) << "add to dolphin";
-}
-
-void SftpPlugin::removeFromDolphin()
-{
-    QUrl kioUrl(QStringLiteral("kdeconnect://") + deviceId + QStringLiteral("/"));
-    for (int i = 0; i < m_placesModel.rowCount(); ++i) {
-        QModelIndex index = m_placesModel.index(i, 0);
-        QUrl url = m_placesModel.url(index);
-        if (url == kioUrl) {
-            m_placesModel.removePlace(index);
-            --i;
-        }
-    }
 }
 
 void SftpPlugin::mount()
@@ -102,9 +79,7 @@ QString SftpPlugin::getMountError()
 bool SftpPlugin::startBrowsing()
 {
     if (mountAndWait()) {
-        auto *job = new KIO::OpenUrlJob(QUrl(QStringLiteral("kdeconnect://") + deviceId));
-        job->setUiDelegate(new KNotificationJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled));
-        job->start();
+        Dtk::Gui::DDesktopServices::showFolder(QUrl::fromLocalFile(mountPoint()));
         return true;
     }
     return false;
@@ -170,7 +145,7 @@ void SftpPlugin::onUnmounted()
 void SftpPlugin::onFailed(const QString &message)
 {
     mountError = message;
-    KNotification::event(KNotification::Error, device()->name(), message);
+    DdeNotification::event(DdeNotification::Error, device()->name(), message);
 
     unmount();
 

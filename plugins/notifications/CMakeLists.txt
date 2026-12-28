@@ -5,9 +5,7 @@ target_link_libraries(kdeconnect_notifications
     ddeconnectcore
     Qt::DBus
     Qt::Widgets
-    KF6::Notifications
     KF6::I18n
-    KF6::WindowSystem
 )
 
 if (UNIX AND NOT APPLE)

@@ -6,13 +6,13 @@
 
 #pragma once
 
-#include <KNotification>
 #include <QDir>
 #include <QObject>
 #include <QPointer>
 #include <QString>
 
 #include <core/device.h>
+#include <core/ddenotification.h>
 #include <core/networkpacket.h>
 
 class Notification : public QObject
@@ -79,7 +79,7 @@ public:
     {
         return m_ready;
     }
-    void createKNotification(const NetworkPacket &np);
+    void createDdeNotification(const NetworkPacket &np);
 
 public Q_SLOTS:
     Q_SCRIPTABLE void dismiss();
@@ -103,7 +103,7 @@ private:
     QString m_requestReplyId;
     bool m_dismissable;
     bool m_hasIcon;
-    QPointer<KNotification> m_notification;
+    QPointer<DdeNotification> m_notification;
     QDir m_imagesDir;
     bool m_silent;
     QString m_payloadHash;

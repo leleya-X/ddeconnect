@@ -11,10 +11,6 @@
 #include <dbushelper.h>
 
 #include <KPluginFactory>
-#if !defined(Q_OS_WIN) && !defined(Q_OS_MAC)
-#include <KStartupInfo>
-#include <private/qtx11extras_p.h>
-#endif
 
 K_PLUGIN_CLASS_WITH_JSON(NotificationsPlugin, "kdeconnect_notifications.json")
 
@@ -152,12 +148,6 @@ void NotificationsPlugin::replyRequested(Notification *noti)
     SendReplyDialog *dialog = new SendReplyDialog(originalMessage, replyId, appName);
     connect(dialog, &SendReplyDialog::sendReply, this, &NotificationsPlugin::sendReply);
     dialog->show();
-#if !defined(Q_OS_WIN) && !defined(Q_OS_MAC)
-    auto window = qobject_cast<QWindow *>(dialog->windowHandle());
-    if (window && QX11Info::isPlatformX11()) {
-        KStartupInfo::setNewStartupId(window, QX11Info::nextStartupId());
-    }
-#endif
     dialog->raise();
 }
 

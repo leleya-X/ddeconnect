@@ -9,8 +9,7 @@
 
 #include <QPointer>
 
-#include <KNotification>
-
+#include <core/ddenotification.h>
 #include <core/kdeconnectplugin.h>
 
 /**
@@ -55,5 +54,5 @@ private:
      */
     void createNotification(const NetworkPacket &np);
 
-    QPointer<KNotification> m_currentCallNotification;
+    QPointer<DdeNotification> m_currentCallNotification;
 };

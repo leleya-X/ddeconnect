@@ -6,9 +6,8 @@
 
 #include "clipboardlistener.h"
 
-#include <KSystemClipboard>
-
 #include <QDateTime>
+#include <QGuiApplication>
 #include <QMimeData>
 
 QString ClipboardListener::currentContent()
@@ -43,7 +42,7 @@ void ClipboardListener::refreshContent(const QString &content, ClipboardListener
 }
 
 ClipboardListener::ClipboardListener()
-    : clipboard(KSystemClipboard::instance())
+    : clipboard(QGuiApplication::clipboard())
 {
 #ifdef Q_OS_MAC
     connect(&m_clipboardMonitorTimer, &QTimer::timeout, this, [this]() {
@@ -51,7 +50,7 @@ ClipboardListener::ClipboardListener()
     });
     m_clipboardMonitorTimer.start(1000); // Refresh 1s
 #endif
-    connect(clipboard, &KSystemClipboard::changed, this, &ClipboardListener::updateClipboard);
+    connect(clipboard, &QClipboard::changed, this, &ClipboardListener::updateClipboard);
 }
 
 void ClipboardListener::updateClipboard(QClipboard::Mode mode)

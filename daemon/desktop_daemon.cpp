@@ -15,9 +15,9 @@
 #include <KIO/Global>
 #include <KIO/JobTracker>
 #include <KLocalizedString>
-#include <KNotification>
 
 #include "core/backends/pairinghandler.h"
+#include "core/ddenotification.h"
 #include "core/device.h"
 #include "core/openconfig.h"
 
@@ -29,27 +29,26 @@ DesktopDaemon::DesktopDaemon(QObject *parent)
 
 void DesktopDaemon::askPairingConfirmation(Device *device)
 {
-    KNotification *notification = new KNotification(QStringLiteral("pairingRequest"), KNotification::NotificationFlag::Persistent);
-    QTimer::singleShot(PairingHandler::pairingTimeoutMsec, notification, &KNotification::close);
+    DdeNotification *notification = new DdeNotification(QStringLiteral("pairingRequest"), DdeNotification::Persistent);
+    QTimer::singleShot(PairingHandler::pairingTimeoutMsec, notification, &DdeNotification::close);
     notification->setIconName(QStringLiteral("dialog-information"));
-    notification->setComponentName(QStringLiteral("kdeconnect"));
+    notification->setComponentName(QStringLiteral("org.ddeconnect.daemon"));
     notification->setTitle(QStringLiteral("ddeconnect"));
     notification->setText(i18n("Pairing request from %1\nKey: %2", device->name().toHtmlEscaped(), device->verificationKey()));
     QString deviceId = device->id();
-    auto openSettings = [deviceId, notification] {
+    auto openSettings = [deviceId] {
         OpenConfig oc;
-        oc.setXdgActivationToken(notification->xdgActivationToken());
         oc.openConfiguration(deviceId);
     };
 
-    KNotificationAction *openSettingsAction = notification->addDefaultAction(i18n("Open"));
-    connect(openSettingsAction, &KNotificationAction::activated, openSettings);
+    DdeNotificationAction *openSettingsAction = notification->addDefaultAction(i18n("Open"));
+    connect(openSettingsAction, &DdeNotificationAction::activated, openSettings);
 
-    KNotificationAction *acceptAction = notification->addAction(i18n("Accept"));
-    connect(acceptAction, &KNotificationAction::activated, device, &Device::acceptPairing);
+    DdeNotificationAction *acceptAction = notification->addAction(i18n("Accept"));
+    connect(acceptAction, &DdeNotificationAction::activated, device, &Device::acceptPairing);
 
-    KNotificationAction *rejectAction = notification->addAction(i18n("Reject"));
-    connect(rejectAction, &KNotificationAction::activated, device, &Device::cancelPairing);
+    DdeNotificationAction *rejectAction = notification->addAction(i18n("Reject"));
+    connect(rejectAction, &DdeNotificationAction::activated, device, &Device::cancelPairing);
 
     notification->sendEvent();
 }
@@ -57,7 +56,7 @@ void DesktopDaemon::askPairingConfirmation(Device *device)
 void DesktopDaemon::reportError(const QString &title, const QString &description)
 {
     qWarning() << title << ":" << description;
-    KNotification::event(KNotification::Error, title, description);
+    DdeNotification::event(DdeNotification::Error, title, description);
 }
 
 KJobTrackerInterface *DesktopDaemon::jobTracker()
@@ -67,9 +66,9 @@ KJobTrackerInterface *DesktopDaemon::jobTracker()
 
 Q_SCRIPTABLE void DesktopDaemon::sendSimpleNotification(const QString &eventId, const QString &title, const QString &text, const QString &iconName)
 {
-    KNotification *notification = new KNotification(eventId); // KNotification::Persistent
+    DdeNotification *notification = new DdeNotification(eventId);
     notification->setIconName(iconName);
-    notification->setComponentName(QStringLiteral("kdeconnect"));
+    notification->setComponentName(QStringLiteral("org.ddeconnect.daemon"));
     notification->setTitle(title);
     notification->setText(text);
     notification->sendEvent();

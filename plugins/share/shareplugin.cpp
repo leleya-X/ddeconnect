@@ -10,21 +10,21 @@
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
+#include <QGuiApplication>
 #include <QMimeData>
-#include <QProcess>
 #include <QStandardPaths>
 #include <QTemporaryFile>
+#include <QClipboard>
 
-#include <KApplicationTrader>
-#include <KIO/Job>
-#include <KIO/MkpathJob>
+#include <DDesktopServices>
+
+#include <KJob>
 #include <KJobTrackerInterface>
 #include <KLocalizedString>
-#include <KNotification>
 #include <KPluginFactory>
-#include <KSystemClipboard>
 
 #include "core/daemon.h"
+#include "core/ddenotification.h"
 #include "core/filetransferjob.h"
 #include "plugin_share_debug.h"
 
@@ -45,9 +45,7 @@ QUrl SharePlugin::destinationDir() const
         dir.setPath(dir.path().arg(device()->name()));
     }
 
-    KJob *job = KIO::mkpath(dir);
-    bool ret = job->exec();
-    if (!ret) {
+    if (!QDir().mkpath(dir.toLocalFile())) {
         qWarning() << "couldn't create" << dir;
     }
 
@@ -146,7 +144,7 @@ void SharePlugin::receivePacket(const NetworkPacket &np)
 
         auto mimeData = new QMimeData;
         mimeData->setText(text);
-        KSystemClipboard::instance()->setMimeData(mimeData, QClipboard::Clipboard);
+        QGuiApplication::clipboard()->setMimeData(mimeData, QClipboard::Clipboard);
 
         QUrl url;
         QStringList lines = text.split(QStringLiteral("\n"), Qt::SkipEmptyParts);
@@ -154,33 +152,22 @@ void SharePlugin::receivePacket(const NetworkPacket &np)
             url.setUrl(lines[lines.count() - 1].trimmed());
         }
 
-        KNotification *notif = new KNotification(QStringLiteral("textShareReceived"));
-        notif->setComponentName(QStringLiteral("kdeconnect"));
+        DdeNotification *notif = new DdeNotification(QStringLiteral("textShareReceived"));
+        notif->setComponentName(QStringLiteral("org.ddeconnect.daemon"));
         notif->setText(text);
         notif->setTitle(i18nc("@info Some piece of text was received from a connected device", "Shared text from %1 copied to clipboard", device()->name()));
 
         auto openTextEditor = [this, text] {
-            KService::Ptr service = KApplicationTrader::preferredService(QStringLiteral("text/plain"));
-            const QString defaultApp = service ? service->desktopEntryName() : QString();
+            QTemporaryFile tmpFile;
+            tmpFile.setFileTemplate(QStringLiteral("ddeconnect-XXXXXX.txt"));
+            tmpFile.setAutoRemove(false);
+            tmpFile.open();
+            tmpFile.write(text.toUtf8());
+            tmpFile.close();
 
-            if (defaultApp == QLatin1String("org.kde.kate") || defaultApp == QLatin1String("org.kde.kwrite")) {
-                QProcess *proc = new QProcess();
-                connect(proc, &QProcess::finished, proc, &QObject::deleteLater);
-                proc->start(defaultApp.section(QStringLiteral("."), 2, 2), QStringList(QStringLiteral("--stdin")));
-                proc->write(text.toUtf8());
-                proc->closeWriteChannel();
-            } else {
-                QTemporaryFile tmpFile;
-                tmpFile.setFileTemplate(QStringLiteral("kdeconnect-XXXXXX.txt"));
-                tmpFile.setAutoRemove(false);
-                tmpFile.open();
-                tmpFile.write(text.toUtf8());
-                tmpFile.close();
-
-                const QString fileName = tmpFile.fileName();
-                QDesktopServices::openUrl(QUrl::fromLocalFile(fileName));
-                Q_EMIT shareReceived(fileName);
-            }
+            const QString fileName = tmpFile.fileName();
+            QDesktopServices::openUrl(QUrl::fromLocalFile(fileName));
+            Q_EMIT shareReceived(fileName);
         };
 
         auto openUrl = [this, url] {
@@ -188,12 +175,12 @@ void SharePlugin::receivePacket(const NetworkPacket &np)
             Q_EMIT shareReceived(url.toString());
         };
 
-        KNotificationAction *textEditorAction = notif->addAction(i18nc("@action:button Edit text with default text editor", "Open in Text Editor"));
-        connect(textEditorAction, &KNotificationAction::activated, this, openTextEditor);
+        DdeNotificationAction *textEditorAction = notif->addAction(i18nc("@action:button Edit text with default text editor", "Open in Text Editor"));
+        connect(textEditorAction, &DdeNotificationAction::activated, this, openTextEditor);
 
         if (url.isValid() && (url.scheme() == QStringLiteral("http") || url.scheme() == QStringLiteral("https"))) {
-            KNotificationAction *openLinkAction = notif->addAction(i18nc("@action:button Open URL with default app", "Open Link"));
-            connect(openLinkAction, &KNotificationAction::activated, this, openUrl);
+            DdeNotificationAction *openLinkAction = notif->addAction(i18nc("@action:button Open URL with default app", "Open Link"));
+            connect(openLinkAction, &DdeNotificationAction::activated, this, openUrl);
         }
         notif->sendEvent();
 
@@ -224,7 +211,7 @@ void SharePlugin::finished(KJob *job, const qint64 dateModified, const qint64 da
 
 void SharePlugin::openDestinationFolder()
 {
-    QDesktopServices::openUrl(destinationDir());
+    Dtk::Gui::DDesktopServices::showFolder(destinationDir());
 }
 
 void SharePlugin::shareUrl(const QUrl &url, bool open)

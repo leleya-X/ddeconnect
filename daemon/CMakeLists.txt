@@ -12,7 +12,6 @@ target_link_libraries(ddeconnectd
     KF6::ColorScheme
     KF6::KIOWidgets
     KF6::DBusAddons
-    KF6::Notifications
     KF6::I18n
     KF6::WindowSystem
     KF6::Crash

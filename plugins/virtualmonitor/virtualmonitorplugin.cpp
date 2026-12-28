@@ -19,8 +19,6 @@
 
 #if defined(Q_OS_WIN)
 #include <QSettings>
-#else
-#include <KApplicationTrader>
 #endif
 
 K_PLUGIN_CLASS_WITH_JSON(VirtualMonitorPlugin, "kdeconnect_virtualmonitor.json")
@@ -209,9 +207,18 @@ bool VirtualMonitorPlugin::checkDefaultSchemeHandler(const QString &scheme) cons
     QSettings command(QS("HKEY_CLASSES_ROOT\\") + scheme + QS("\\shell\\open\\command"), QSettings::Registry64Format);
     return !command.value("Default").isNull();
 #else
-    KService::Ptr service = KApplicationTrader::preferredService(QS("x-scheme-handler/") + scheme);
-    const QString defaultApp = service ? service->desktopEntryName() : QString();
-    return !defaultApp.isEmpty();
+    const QString xdgMime = QStandardPaths::findExecutable(QStringLiteral("xdg-mime"));
+    if (xdgMime.isEmpty()) {
+        return false;
+    }
+    QProcess process;
+    process.start(xdgMime, {QStringLiteral("query"), QStringLiteral("default"), QS("x-scheme-handler/") + scheme});
+    if (!process.waitForStarted(1000) || !process.waitForFinished(2000)) {
+        process.kill();
+        process.waitForFinished(500);
+        return false;
+    }
+    return process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0 && !process.readAllStandardOutput().trimmed().isEmpty();
 #endif
 }
 

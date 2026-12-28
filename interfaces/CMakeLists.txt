@@ -102,7 +102,6 @@ target_link_libraries(kdeconnectinterfaces
 LINK_PUBLIC
     Qt::Gui
     Qt::DBus
-    KF6::ConfigCore
 LINK_PRIVATE
     ddeconnectcore
     KF6::I18n

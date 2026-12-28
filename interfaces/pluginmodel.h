@@ -10,9 +10,10 @@
 #include <QAbstractListModel>
 
 #include <KPluginMetaData>
-#include <KSharedConfig>
 
 #include "interfaces/dbusinterfaces.h"
+
+class QSettings;
 
 class KDECONNECTINTERFACES_EXPORT PluginModel : public QAbstractListModel
 {
@@ -46,7 +47,7 @@ Q_SIGNALS:
 private:
     QVector<KPluginMetaData> m_plugins;
     QString m_deviceId;
-    KSharedConfigPtr m_config;
+    QSettings *m_config = nullptr;
 };
 
 #endif // KPLUGINSELECTOR_P_H

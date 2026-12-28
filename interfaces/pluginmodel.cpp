@@ -7,9 +7,8 @@
 #include "pluginmodel.h"
 
 #include <QDebug>
-
-#include "kcoreaddons_version.h"
-#include <KConfigGroup>
+#include <QSettings>
+#include <QStandardPaths>
 
 PluginModel::PluginModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -21,6 +20,7 @@ PluginModel::PluginModel(QObject *parent)
 
 PluginModel::~PluginModel()
 {
+    delete m_config;
 }
 
 void PluginModel::setDeviceId(const QString &deviceId)
@@ -30,7 +30,8 @@ void PluginModel::setDeviceId(const QString &deviceId)
 
     m_deviceId = deviceId;
     DeviceDbusInterface *device = new DeviceDbusInterface(m_deviceId);
-    m_config = KSharedConfig::openConfig(device->pluginsConfigFile());
+    delete m_config;
+    m_config = new QSettings(device->pluginsConfigFile(), QSettings::IniFormat);
 
     Q_EMIT deviceIdChanged(deviceId);
 }
@@ -45,8 +46,7 @@ QVariant PluginModel::data(const QModelIndex &index, int role) const
 
     switch (role) {
     case Qt::CheckStateRole: {
-        const QString def = pluginEntry.isEnabledByDefault() ? QStringLiteral("true") : QStringLiteral("false");
-        return m_config->group(QStringLiteral("Plugins")).readEntry(QStringLiteral("%1Enabled").arg(pluginEntry.pluginId()), def) == QStringLiteral("true");
+        return m_config && m_config->value(QStringLiteral("Plugins/%1Enabled").arg(pluginEntry.pluginId()), pluginEntry.isEnabledByDefault()).toBool();
     }
     case Qt::DisplayRole:
         return pluginEntry.name();
@@ -91,11 +91,15 @@ bool PluginModel::setData(const QModelIndex &index, const QVariant &value, int r
 
     if (role == Qt::CheckStateRole) {
         const KPluginMetaData &pluginEntry = m_plugins[index.row()];
-        m_config->group(QStringLiteral("Plugins")).writeEntry(QStringLiteral("%1Enabled").arg(pluginEntry.pluginId()), value);
+        if (m_config) {
+            m_config->setValue(QStringLiteral("Plugins/%1Enabled").arg(pluginEntry.pluginId()), value.toBool());
+        }
         ret = true;
     }
 
-    m_config->sync();
+    if (m_config) {
+        m_config->sync();
+    }
 
     if (ret) {
         Q_EMIT dataChanged(index, index);

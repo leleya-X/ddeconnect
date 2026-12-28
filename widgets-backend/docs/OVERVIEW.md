@@ -23,11 +23,11 @@ D-Bus 接口，显示已配对手机/平板的在线状态、电量、移动网�
 
 - Deepin 27 / dde-shell，Qt 6（QML、QtDBus）。
 - **ddeconnect 守护进程** `ddeconnectd`，提供会话总线服务 `org.ddeconnect`。
-  本插件不重新实现 ddeconnect 协议，也不启动守护进程。
+  本插件不重新实现 ddeconnect 协议；守护进程未注册时会通过 D-Bus 请求激活它。
 - 插件包内含已构建的 x86_64 原生 QML 后端；Deepin 上需要 Qt 6.8 运行时。
 
-> 这台 Deepin 27 当前默认 apt 源和应用商店索引中未找到 `kdeconnect` 包；
-> 如果没有守护进程，小组件会显示 “ddeconnect 未运行”，这是预期行为。
+> 如果没有安装 ddeconnect 系统包，小组件会显示 “ddeconnect 未运行”，这是
+> 预期行为。
 
 构建：
 
@@ -64,7 +64,7 @@ sudo ./scripts/install.sh --system
 - **显示离线设备**（默认开启）：关闭后只显示在线设备
 - **显示移动网络**（默认开启）：显示 ddeconnect 上报的蜂窝网络类型和信号强度
 
-设置保存在实例状态文件的 `config.kdeconnect.display.*` 下，每个实例独立。
+设置保存在实例状态文件的 `config.ddeconnect.display.*` 下，每个实例独立。
 
 ## 实现说明
 

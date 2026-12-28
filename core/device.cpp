@@ -7,13 +7,12 @@
 #include "device.h"
 
 #include <QSet>
+#include <QSettings>
 #include <QSslCertificate>
 #include <QSslKey>
 #include <QVector>
 
-#include <KConfigGroup>
 #include <KLocalizedString>
-#include <KSharedConfig>
 
 #include "backends/devicelink.h"
 #include "backends/lan/landevicelink.h"
@@ -433,20 +432,23 @@ void Device::setPluginEnabled(const QString &pluginName, bool enabled)
         return;
     }
 
-    KConfigGroup pluginStates = KSharedConfig::openConfig(pluginsConfigFile())->group(QStringLiteral("Plugins"));
-
     const QString enabledKey = pluginName + QStringLiteral("Enabled");
-    pluginStates.writeEntry(enabledKey, enabled);
+    QSettings pluginStates(pluginsConfigFile(), QSettings::IniFormat);
+    pluginStates.beginGroup(QStringLiteral("Plugins"));
+    pluginStates.setValue(enabledKey, enabled);
+    pluginStates.endGroup();
+    pluginStates.sync();
     reloadPlugins();
 }
 
 bool Device::isPluginEnabled(const QString &pluginName) const
 {
     const QString enabledKey = pluginName + QStringLiteral("Enabled");
-    KConfigGroup pluginStates = KSharedConfig::openConfig(pluginsConfigFile())->group(QStringLiteral("Plugins"));
+    QSettings pluginStates(pluginsConfigFile(), QSettings::IniFormat);
+    pluginStates.beginGroup(QStringLiteral("Plugins"));
 
-    return (pluginStates.hasKey(enabledKey) ? pluginStates.readEntry(enabledKey, false)
-                                            : PluginLoader::instance()->getPluginInfo(pluginName).isEnabledByDefault());
+    return (pluginStates.contains(enabledKey) ? pluginStates.value(enabledKey).toBool()
+                                              : PluginLoader::instance()->getPluginInfo(pluginName).isEnabledByDefault());
 }
 
 QString Device::encryptionInfo() const

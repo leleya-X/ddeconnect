@@ -10,9 +10,8 @@
 #include <QDebug>
 #include <QSizeF>
 
-#include <KConfigGroup>
 #include <KLocalizedString>
-#include <KSharedConfig>
+#include <QSettings>
 #include <QDBusPendingCallWatcher>
 
 #include <linux/input.h>
@@ -117,8 +116,8 @@ void RemoteDesktopSession::handleXdpSessionCreated(uint code, const QVariantMap 
         {QLatin1String("persist_mode"), QVariant::fromValue<uint>(2)}, // Persist permission until explicitly revoked by user
     };
 
-    KConfigGroup stateConfig = KSharedConfig::openStateConfig()->group(QStringLiteral("mousepad"));
-    QString restoreToken = stateConfig.readEntry(QStringLiteral("RestoreToken"), QString());
+    QSettings stateConfig(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("ddeconnect"), QStringLiteral("mousepad-state"));
+    QString restoreToken = stateConfig.value(QStringLiteral("RestoreToken"), QString()).toString();
     if (restoreToken.length() > 0) {
         startParameters[QLatin1String("restore_token")] = restoreToken;
     }
@@ -186,8 +185,9 @@ void RemoteDesktopSession::handleXdpSessionStarted(uint code, const QVariantMap 
 {
     Q_UNUSED(code);
 
-    KConfigGroup stateConfig = KSharedConfig::openStateConfig()->group(QStringLiteral("mousepad"));
-    stateConfig.writeEntry(QStringLiteral("RestoreToken"), results[QStringLiteral("restore_token")].toString());
+    QSettings stateConfig(QSettings::IniFormat, QSettings::UserScope, QStringLiteral("ddeconnect"), QStringLiteral("mousepad-state"));
+    stateConfig.setValue(QStringLiteral("RestoreToken"), results[QStringLiteral("restore_token")].toString());
+    stateConfig.sync();
 }
 
 void RemoteDesktopSession::handleXdpSessionFinished(uint /*code*/, const QVariantMap & /*results*/)
