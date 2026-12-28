@@ -1,9 +1,8 @@
 # Deepin / DDE 适配分支
 
 本目录（仓库 **ddeconnect**）是 **KDE Connect 25.04.2** 的 Deepin 27 专用分支。
-它只提供 KDE Connect 的
-会话 D-Bus 后端，前端由 DDE 桌面小组件
-`dde-kdeconnect-widget`（插件 ID `org.example.kdeconnect`）承担。
+它只提供 KDE Connect 的会话 D-Bus 后端，前端由 DDE 桌面小组件插件
+`org.example.kdeconnect` 承担（源码位于 `dde-desktop-widgets` 仓库）。
 
 本分支不构建 KDE Connect 的 Plasma 小组件、独立 App、KCM 等 GUI 前端。DDE 上的
 唯一前端是已经可以放置到桌面上的那个小组件。

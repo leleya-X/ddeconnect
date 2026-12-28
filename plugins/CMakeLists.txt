@@ -1,6 +1,6 @@
 add_definitions(-DTRANSLATION_DOMAIN=\"kdeconnect-plugins\")
 
-# dde-kdeconnect-widget only consumes these device interfaces.
+# The DDE KDE Connect widget only consumes these device interfaces.
 add_subdirectory(ping)
 add_subdirectory(connectivity-report)
 if(NOT WIN32)

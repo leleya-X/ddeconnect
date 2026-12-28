@@ -48,7 +48,7 @@ target_include_directories(kdeconnectversion INTERFACE ${CMAKE_CURRENT_BINARY_DI
 
 add_definitions(-DQT_NO_URL_CAST_FROM_STRING -DQT_NO_KEYWORDS -DQT_NO_CAST_FROM_ASCII)
 
-# Deepin DDE backend fork: the desktop frontend is dde-kdeconnect-widget.
+# Deepin DDE backend fork: the desktop frontend is the DDE widget org.example.kdeconnect.
 # Only build the headless daemon, the four device plugins that the widget
 # consumes, the D-Bus interfaces and the CLI used for pairing.
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS DBus Gui Network Widgets)
