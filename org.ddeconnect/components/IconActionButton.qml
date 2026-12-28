@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 import QtQuick
-import org.deepin.dtk 1.0 as D
+import org.deepin.dtk as D
 
 Item {
     id: root

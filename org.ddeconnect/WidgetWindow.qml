@@ -2,9 +2,9 @@
 // 共享的桌面组件窗口背景：与 dde-shell PanelPopupWindow 一致的 DTK 毛玻璃风格
 import QtQuick
 import QtQuick.Window
-import org.deepin.ds 1.0
-import org.deepin.dtk 1.0 as D
-import org.deepin.dtk.style 1.0 as DStyle
+import org.deepin.ds
+import org.deepin.dtk as D
+import org.deepin.dtk.style as DStyle
 
 Window {
     id: window

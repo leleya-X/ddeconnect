@@ -5,8 +5,8 @@ import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Dialogs as QD
 
-import org.deepin.ds 1.0
-import org.deepin.dtk 1.0 as D
+import org.deepin.ds
+import org.deepin.dtk as D
 import "backend"
 import "components"
 
