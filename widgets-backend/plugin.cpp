@@ -28,7 +28,14 @@ public:
         if (icon.isNull())
             icon = QIcon::fromTheme(id);
         if (icon.isNull())
-            return {};
+            icon = Dtk::Gui::DIconTheme::findQIcon(QStringLiteral("image-missing"));
+        if (icon.isNull()) {
+            QPixmap empty(target);
+            empty.fill(Qt::transparent);
+            if (size)
+                *size = empty.size();
+            return empty;
+        }
 
         const QPixmap pixmap = icon.pixmap(target);
         if (size)
