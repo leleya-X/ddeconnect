@@ -19,7 +19,6 @@
 #include <DDesktopServices>
 
 #include <KJob>
-#include <KJobTrackerInterface>
 #include <KLocalizedString>
 #include <KPluginFactory>
 
@@ -120,7 +119,6 @@ void SharePlugin::receivePacket(const NetworkPacket &np)
                 m_compositeJob = new CompositeFileTransferJob(device(), this);
                 m_compositeJob->setProperty("destUrl", destinationDir().toString());
                 m_compositeJob->setProperty("immediateProgressReporting", true);
-                Daemon::instance()->jobTracker()->registerJob(m_compositeJob);
             }
 
             FileTransferJob *job = np.createPayloadTransferJob(destination);

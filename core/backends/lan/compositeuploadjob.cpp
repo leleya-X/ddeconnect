@@ -7,13 +7,12 @@
 #include "compositeuploadjob.h"
 #include "lanlinkprovider.h"
 #include "plugins/share/shareplugin.h"
-#include <KJobTrackerInterface>
 #include <KLocalizedString>
 #include <core_debug.h>
 #include <daemon.h>
 #include <device.h>
 
-CompositeUploadJob::CompositeUploadJob(Device *device, bool displayNotification)
+CompositeUploadJob::CompositeUploadJob(Device *device)
     : KCompositeJob(device)
     , m_server(new Server(this))
     , m_socket(nullptr)
@@ -30,10 +29,6 @@ CompositeUploadJob::CompositeUploadJob(Device *device, bool displayNotification)
     , m_updatePacketPending(false)
 {
     setCapabilities(Killable);
-
-    if (displayNotification) {
-        Daemon::instance()->jobTracker()->registerJob(this);
-    }
 }
 
 bool CompositeUploadJob::isRunning()

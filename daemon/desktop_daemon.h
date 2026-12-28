@@ -12,7 +12,6 @@
 #include "daemon.h"
 
 class Device;
-class KJobTrackerInterface;
 
 class DesktopDaemon : public Daemon
 {
@@ -23,7 +22,6 @@ public:
 
     void askPairingConfirmation(Device *device) override;
     void reportError(const QString &title, const QString &description) override;
-    KJobTrackerInterface *jobTracker() override;
     Q_SCRIPTABLE void sendSimpleNotification(const QString &eventId, const QString &title, const QString &text, const QString &iconName) override;
     void quit() override;
 };

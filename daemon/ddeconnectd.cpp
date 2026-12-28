@@ -19,7 +19,6 @@
 #endif
 
 #include <KAboutData>
-#include <KCrash>
 #include <KDBusService>
 #include <KLocalizedString>
 
@@ -83,8 +82,6 @@ int main(int argc, char *argv[])
 #else
     QIcon::setFallbackThemeName(QStringLiteral("breeze"));
 #endif
-
-    KCrash::initialize();
 
     QCommandLineParser parser;
     QCommandLineOption replaceOption({QStringLiteral("replace")}, i18n("Replace an existing instance"));

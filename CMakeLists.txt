@@ -57,7 +57,7 @@ add_definitions(-DQT_NO_URL_CAST_FROM_STRING -DQT_NO_KEYWORDS -DQT_NO_CAST_FROM_
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS
     DBus Gui Network Widgets Quick QuickWidgets QuickControls2 Multimedia Qml)
 find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
-    CoreAddons DBusAddons I18n KIO Solid Crash)
+    CoreAddons DBusAddons I18n Solid)
 find_package(Dtk6 REQUIRED COMPONENTS Core Gui Widget)
 
 if (UNIX AND NOT APPLE)

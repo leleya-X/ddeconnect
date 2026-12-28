@@ -12,7 +12,6 @@
 #include <QTimer>
 
 #include <KDBusService>
-#include <KIO/JobTracker>
 #include <KLocalizedString>
 
 #include "core/backends/pairinghandler.h"
@@ -56,11 +55,6 @@ void DesktopDaemon::reportError(const QString &title, const QString &description
 {
     qWarning() << title << ":" << description;
     DdeNotification::event(DdeNotification::Error, title, description);
-}
-
-KJobTrackerInterface *DesktopDaemon::jobTracker()
-{
-    return KIO::getJobTracker();
 }
 
 Q_SCRIPTABLE void DesktopDaemon::sendSimpleNotification(const QString &eventId, const QString &title, const QString &text, const QString &iconName)

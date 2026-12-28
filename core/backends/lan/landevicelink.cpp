@@ -65,7 +65,7 @@ bool LanDeviceLink::sendPacket(NetworkPacket &np)
         // FIXME: Remove packet-type-specific logic from the link
         if (np.type() == PACKET_TYPE_SHARE_REQUEST && np.payloadSize() >= 0) {
             if (!m_compositeUploadJob || !m_compositeUploadJob->isRunning()) {
-                m_compositeUploadJob = new CompositeUploadJob(device, true);
+                m_compositeUploadJob = new CompositeUploadJob(device);
             }
 
             m_compositeUploadJob->addSubjob(new UploadJob(np));
@@ -74,7 +74,7 @@ bool LanDeviceLink::sendPacket(NetworkPacket &np)
                 m_compositeUploadJob->start();
             }
         } else { // Infinite stream
-            CompositeUploadJob *fireAndForgetJob = new CompositeUploadJob(device, false);
+            CompositeUploadJob *fireAndForgetJob = new CompositeUploadJob(device);
             fireAndForgetJob->addSubjob(new UploadJob(np));
             fireAndForgetJob->start();
         }

@@ -9,7 +9,6 @@ target_link_libraries(ddeconnect-cli
     kdeconnectversion
     KF6::CoreAddons
     KF6::I18n
-    KF6::Crash
 )
 
 install(TARGETS ddeconnect-cli ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

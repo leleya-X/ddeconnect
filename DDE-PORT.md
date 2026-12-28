@@ -78,6 +78,11 @@ KF6/DKF，不做为了去除 KF6 而进行的核心重写。**
   现有配置文件语义；小组件设置继续使用 DTK `DSettingsDialog`。
 - X11 `KStartupInfo` 启动 ID 逻辑已移除；DDE 会话使用 Wayland 时不需要这段
   X11 专用代码。
+- 启动设置应用：`KIO::CommandLauncherJob` → Qt `QProcess`，并保留
+  `XDG_ACTIVATION_TOKEN` 传递；不再使用 KIO 的 Kuiserver 任务跟踪器，
+  上传任务和分享任务的 `jobTracker()->registerJob()` 调用已移除。
+- 崩溃处理：移除 `KCrash::initialize()`（`drkonqi` 是 KDE 专用组件，DDE
+  会话没有对应宿主）。
 - 设置界面：`ddeconnect-settings` 使用 DTK `DApplication`、`DMainWindow`、
   `DDialog`、`DFileDialog`、`DLineEdit`、`DLabel`、`DListView`、
   `DTableView`、`DCheckBox`、`DGroupBox`、`DRadioButton`、
@@ -93,8 +98,8 @@ KF6/DKF，不做为了去除 KF6 而进行的核心重写。**
 仍然保留 KF6/DKF 的部分：
 
 - 插件系统（`KPluginFactory`、`KPluginMetaData`）、本地化（`KLocalizedString`）。
-- `KJob`/`KIO` 的文件任务和任务跟踪服务。
-- `KDBusService`、`KCrash`、`KAboutData`。
+- `KJob`（KF6 CoreAddons）的文件任务进度信号。
+- `KDBusService`、`KAboutData`。
 - `KF6::Solid`、`KF6::PulseAudioQt`、`KF6::ModemManagerQt`（可用时用于
   `mmtelephony`）。
 - 上游插件配置 KCM 源码已随 KCM 前端一起移除；DDE 的等效配置界面由 DTK
@@ -105,7 +110,7 @@ KF6/DKF，不做为了去除 KF6 而进行的核心重写。**
 1. `CMakeLists.txt`：恢复完整设备插件的 Qt/KF6 查找，加入 DTK、PulseAudioQt、
    Wayland、xkbcommon、DBus；重新加入完整插件目录。设置应用作为新的
    `settings/` 子目录构建。KF6 只查找仍在使用的组件：
-   `CoreAddons DBusAddons I18n KIO Solid Crash`；PulseAudioQt 和 ModemManagerQt
+   `CoreAddons DBusAddons I18n Solid`；PulseAudioQt 和 ModemManagerQt
    仍按平台/插件需要单独查找。上游 Plasma/App/indicator/KCM 等 GUI 子目录已移除。
 2. `plugins/CMakeLists.txt`：恢复上游插件列表；`mmtelephony` 在
    `KF6::ModemManagerQt` 可用时自动启用。
@@ -189,11 +194,8 @@ sudo apt-get install -y --no-install-recommends \
   qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-declarative-dev \
   qt6-multimedia-dev qt6-wayland-dev libwayland-dev wayland-protocols \
   libdtk6core-dev libdtk6gui-dev libdtk6widget-dev \
-  libkf6coreaddons-dev libkf6config-dev libkf6configwidgets-dev \
-  libkf6i18n-dev libkf6kio-dev libkf6dbusaddons-dev libkf6notifications-dev \
-  libkf6solid-dev libkf6windowsystem-dev libkf6crash-dev libkf6colorscheme-dev \
-  libkf6service-dev libkf6guiaddons-dev libkf6iconthemes-dev \
-  libkf6itemmodels-dev libkf6pulseaudioqt-dev \
+  libkf6coreaddons-dev libkf6i18n-dev libkf6dbusaddons-dev \
+  libkf6solid-dev libkf6pulseaudioqt-dev \
   libssl-dev libdbus-1-dev libxkbcommon-dev libfakekey-dev libxtst-dev \
   libmm-glib-dev
 ```
@@ -295,9 +297,9 @@ ddeconnect-cli -d <设备ID> --pair
 - 用户实测：在 CachyOS 端触发 Ping 时，Deepin 通过新的
   `DdeNotification`/`DNotifySender` 路径收到通知；CachyOS 桌面通知也能经
   KDE Connect 的 `sendnotifications`/`notifications` 链路转发到 Deepin。
-- KNotification、KIconLoader、KSystemClipboard 已不再出现在 Linux 构建路径的
-  设备插件和守护进程中；Qt/KF6 的 D-Bus、插件系统、KJob/KIO、Solid、
-  PulseAudioQt 等没有 DTK 直接等价物的依赖继续保留。
+- KNotification、KIconLoader、KSystemClipboard、KIO 与 KCrash 已不再出现在
+  Linux 构建路径的设备插件和守护进程中；Qt/KF6 的 D-Bus、插件系统、KJob、
+  Solid、PulseAudioQt 等没有 DTK 直接等价物的依赖继续保留。
 - 前端桥接已增加设备能力、远程命令、媒体和远程输入状态，以及分享、剪贴板、
   文件、命令、媒体和远程键盘动作；同时增加基于 DTK `DIconTheme` 的 QML 图标
   提供器。设备条目使用原地展开布局，媒体在展开区内直接显示；管理器重载后没有

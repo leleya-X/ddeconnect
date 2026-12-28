@@ -59,8 +59,6 @@ PUBLIC
 PRIVATE
     Qt::DBus
     Dtk6::Core
-    KF6::KIOCore
-    KF6::KIOGui
     KF6::I18n
 )
 

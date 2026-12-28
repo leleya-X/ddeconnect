@@ -19,7 +19,7 @@ class KDECONNECTCORE_EXPORT CompositeUploadJob : public KCompositeJob
     Q_OBJECT
 
 public:
-    explicit CompositeUploadJob(Device *device, bool displayNotification);
+    explicit CompositeUploadJob(Device *device);
 
     void start() override;
     QVariantMap transferInfo();

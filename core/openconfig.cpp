@@ -7,8 +7,8 @@
 #include "openconfig.h"
 
 #include <QDebug>
-
-#include <KIO/CommandLauncherJob>
+#include <QProcess>
+#include <QProcessEnvironment>
 
 void OpenConfig::setXdgActivationToken(const QString &token)
 {
@@ -32,10 +32,16 @@ void OpenConfig::openConfiguration(const QString &deviceId, const QString &plugi
         args << argument;
     }
 
-    auto job = new KIO::CommandLauncherJob(QStringLiteral("ddeconnect-settings"), args);
-    job->setDesktopName(QStringLiteral("org.ddeconnect-settings"));
-    job->setStartupId(m_currentToken.toUtf8());
-    job->start();
+    QProcess process;
+    process.setProgram(QStringLiteral("ddeconnect-settings"));
+    process.setArguments(args);
+    if (!m_currentToken.isEmpty()) {
+        QProcessEnvironment environment = QProcessEnvironment::systemEnvironment();
+        environment.insert(QStringLiteral("XDG_ACTIVATION_TOKEN"), m_currentToken);
+        process.setProcessEnvironment(environment);
+    }
+    if (!process.startDetached())
+        qWarning() << "Failed to launch ddeconnect-settings";
 
     m_currentToken = QString();
 }
