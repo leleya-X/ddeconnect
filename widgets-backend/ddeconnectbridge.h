@@ -29,6 +29,15 @@ public:
     Q_INVOKABLE void refresh();
     Q_INVOKABLE void ping(const QString &deviceId, const QString &deviceName);
     Q_INVOKABLE void ring(const QString &deviceId, const QString &deviceName);
+    Q_INVOKABLE void shareFiles(const QString &deviceId, const QStringList &fileUrls);
+    Q_INVOKABLE void shareText(const QString &deviceId, const QString &text);
+    Q_INVOKABLE void shareUrl(const QString &deviceId, const QString &url);
+    Q_INVOKABLE void sendClipboard(const QString &deviceId);
+    Q_INVOKABLE void browseFiles(const QString &deviceId);
+    Q_INVOKABLE void triggerRemoteCommand(const QString &deviceId, const QString &key);
+    Q_INVOKABLE void requestRemoteMedia(const QString &deviceId);
+    Q_INVOKABLE void remoteMediaAction(const QString &deviceId, const QString &action);
+    Q_INVOKABLE void sendRemoteKey(const QString &deviceId, int key, int modifiers, const QString &text);
 
 signals:
     void activeChanged();
@@ -40,6 +49,12 @@ signals:
 private:
     void poll();
     void runAction(bool isPing, const QString &deviceId, const QString &deviceName);
+    void invokeAction(const QString &deviceId, const QString &pathSuffix,
+                      const QString &interfaceName, const QString &method,
+                      const QVariantList &arguments, const QString &successMessage,
+                      const QString &failureMessage, int timeoutMs = 3000);
+    QVariantList parseRemoteCommands(const QVariant &value) const;
+    QString deviceName(const QString &deviceId) const;
     QVariantList buildDevices(const QStringList &ids) const;
     QVariantMap readProperties(const QString &path, const QString &interfaceName) const;
     QDBusMessage callBlocking(const QString &path, const QString &interfaceName,

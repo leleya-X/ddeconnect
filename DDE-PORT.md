@@ -129,9 +129,9 @@ org.ddeconnect
 ```
 
 `battery.hasBattery` 是本实现回移的属性。后端现在还会加载其余设备插件，
-`device.supportedPlugins` 可列出它们，对端设备据此识别能力；这些额外能力的
-DDE 操作入口仍在小组件之外。`ddeconnect-cli` 和完整 D-Bus 接口可用于诊断和
-配置。
+`device.supportedPlugins` 可列出它们，对端设备据此识别能力。设备展开页按能力
+继续使用 `/share`、`/clipboard`、`/sftp`、`/remotecommands`、`/mprisremote`
+和 `/remotekeyboard` 子接口；`ddeconnect-cli` 和完整 D-Bus 接口仍可用于诊断。
 
 ## 小组件原生 QML 桥
 
@@ -223,8 +223,12 @@ sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
 
 ## 配对和前端
 
-DDE 小组件目前显示已配对设备的在线状态、电量、移动网络和 Ping/响铃按钮；
-配对界面和所有插件操作界面还没有做进小组件。配对可以先用 CLI：
+点击小组件中的设备条目会进入设备展开页。页头显示设备名、在线状态、电量和移动
+网络，操作条目按对端能力显示：**Ping、响铃、分享（文件/文本/链接）、发送剪贴板、
+浏览文件、执行远程命令、媒体控制、远程输入**。分享文本/链接和远程键盘输入使用
+独立输入窗口；分享文件使用文件选择窗口。设备离线时条目显示为不可用。
+
+配对界面、SMS 会话、联系人和通知列表还没有做进小组件。配对可以先用 CLI：
 
 ```bash
 ddeconnect-cli -l
@@ -250,6 +254,10 @@ ddeconnect-cli -d <设备ID> --pair
 - KNotification、KIconLoader、KSystemClipboard 已不再出现在 Linux 构建路径的
   设备插件和守护进程中；Qt/KF6 的 D-Bus、插件系统、KJob/KIO、Solid、
   PulseAudioQt 等没有 DTK 直接等价物的依赖继续保留。
+- 前端桥接已增加设备展开页所需的设备能力、远程命令、媒体和远程输入状态，以及
+  分享、剪贴板、文件、命令、媒体和远程键盘动作；同时增加基于 DTK `DIconTheme`
+  的 QML 图标提供器。前端桥接在 Deepin 上编译通过，管理器重载后没有 QML 启动
+  错误。
 - 系统包安装后 `ddeconnectd` 可由 D-Bus 激活；`org.ddeconnect` 小组件在
   daemon 停止后也会请求 D-Bus 激活。
 - 使用真实联调数据和 DDE 小组件的 QML 离屏渲染，确认前端显示设备、电量、
@@ -260,9 +268,9 @@ ddeconnect-cli -d <设备ID> --pair
 ## 已知限制
 
 - `mmtelephony` 未构建：Deepin 27 当前缺少 `KF6ModemManagerQt` 开发包。
-- DDE 小组件当前只做状态展示、电量/网络和 Ping/响铃；通知镜像、剪贴板、
-  文件传输、SMS、媒体控制、远程输入等能力虽然由后端插件提供，但还没有完整的
-  DDE 操作界面。
+- DDE 小组件已增加设备展开页、Ping/响铃、分享、发送剪贴板、浏览文件、远程命令、
+  媒体控制和远程键盘输入；SMS 会话、联系人、通知中心及完整的插件设置界面仍未
+  接入。操作条目按对端 `supportedPlugins` 显示。
 - 小组件没有配对 UI；配对仍通过 CLI、D-Bus 方法或通知中的接受/拒绝动作。
 - 6 个插件配置 KCM 仍是 KF6 KCM，尚未接入 DDE 的 DTK 设置界面。
 - 不构建 KDE Connect 的独立设置 App；配对通知的“Open”动作依赖这个未构建的

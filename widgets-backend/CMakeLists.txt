@@ -5,7 +5,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core DBus Qml)
+find_package(Qt6 REQUIRED COMPONENTS Core DBus Gui Qml Quick)
+find_package(Dtk6 REQUIRED COMPONENTS Gui)
 
 add_library(ddeconnectbackend SHARED
     ddeconnectbridge.cpp
@@ -14,7 +15,10 @@ add_library(ddeconnectbackend SHARED
 target_link_libraries(ddeconnectbackend PRIVATE
     Qt6::Core
     Qt6::DBus
+    Qt6::Gui
     Qt6::Qml
+    Qt6::Quick
+    Dtk6::Gui
 )
 
 add_executable(ddeconnect-probe
