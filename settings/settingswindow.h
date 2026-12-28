@@ -65,6 +65,7 @@ private:
     void openPluginConfig(const QString &pluginId);
     void rebuildControlList();
     void invokeControlAction(const QString &action);
+    void expandToContents();
     void updatePairControls(int state);
     void setMessage(const QString &message);
 
