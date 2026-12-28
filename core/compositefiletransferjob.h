@@ -7,7 +7,7 @@
 #ifndef COMPOSITEFILETRANSFERJOB_H
 #define COMPOSITEFILETRANSFERJOB_H
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 #include <KCompositeJob>
 #include <QElapsedTimer>
 

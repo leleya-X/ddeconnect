@@ -8,7 +8,7 @@
 #define CORE_DEBUG_H
 
 #include "kdeconnect_debug.h"
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 void logBacktrace();
 

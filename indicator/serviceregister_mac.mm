@@ -26,13 +26,13 @@ static void cleanup_service()
 }
 
 void registerServices() {
-    NSLog(@"Registering KDE Connect Send File Service");
+    NSLog(@"Registering ddeconnect Send File Service");
     KDEConnectSendFileService *sendFileService = [[KDEConnectSendFileService alloc] init]; 
     qAddPostRoutine(cleanup_service);   // Remove after quit
 
     NSRegisterServicesProvider(sendFileService, @"SendViaKDEConnect");
 
-    NSLog(@"KDE Connect Send File Service registered");
+    NSLog(@"ddeconnect Send File Service registered");
 }
 
 @implementation KDEConnectSendFileService

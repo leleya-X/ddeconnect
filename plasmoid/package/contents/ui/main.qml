@@ -11,7 +11,7 @@ import QtQuick
 
 import org.kde.config as KConfig
 import org.kde.kcmutils as KCMUtils
-import org.kde.kdeconnect as KDEConnect
+import org.ddeconnect as KDEConnect
 import org.kde.kquickcontrolsaddons as KQuickControlsAddons
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
@@ -52,7 +52,7 @@ PlasmoidItem {
 
     PlasmaCore.Action {
         id: configureAction
-        text: i18n("KDE Connect Settings…")
+        text: i18n("ddeconnect Settings…")
         icon.name: "configure"
         visible: KConfig.KAuthorized.authorizeControlModule("kcm_kdeconnect")
         onTriggered: checked => {

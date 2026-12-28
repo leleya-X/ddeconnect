@@ -28,7 +28,7 @@ void ClipboardPlugin::connected()
 
 QString ClipboardPlugin::dbusPath() const
 {
-    return QLatin1String("/modules/kdeconnect/devices/%1/clipboard").arg(device()->id());
+    return QLatin1String("/modules/ddeconnect/devices/%1/clipboard").arg(device()->id());
 }
 
 void ClipboardPlugin::clipboardChanged(const QString &content, ClipboardListener::ClipboardContentType contentType)

@@ -16,7 +16,7 @@
 #include "compositeuploadjob.h"
 #include "deviceinfo.h"
 #include "uploadjob.h"
-#include <kdeconnectcore_export.h>
+#include <ddeconnectcore_export.h>
 
 class LanLinkProvider;
 

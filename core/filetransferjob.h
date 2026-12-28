@@ -16,7 +16,7 @@
 #include <QSharedPointer>
 #include <QUrl>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 class NetworkPacket;
 /**

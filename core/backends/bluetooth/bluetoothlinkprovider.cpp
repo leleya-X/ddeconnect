@@ -54,7 +54,7 @@ void BluetoothLinkProvider::tryToInitialise()
         connect(mBluetoothServer, &QBluetoothServer::newConnection, this, &BluetoothLinkProvider::serverNewConnection);
 
         qCDebug(KDECONNECT_CORE) << "BluetoothLinkProvider::onNetworkChange About to start server listen";
-        mKdeconnectService = mBluetoothServer->listen(mServiceUuid, QStringLiteral("KDE Connect"));
+        mKdeconnectService = mBluetoothServer->listen(mServiceUuid, QStringLiteral("ddeconnect"));
     }
 }
 

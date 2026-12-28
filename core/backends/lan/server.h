@@ -10,7 +10,7 @@
 #include <QSslSocket>
 #include <QTcpServer>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 // This class overrides QTcpServer to bind QSslSocket to native socket descriptor instead of QTcpSocket
 class KDECONNECTCORE_EXPORT Server : public QTcpServer

@@ -1,12 +1,12 @@
-#compdef kdeconnect-cli
+#compdef ddeconnect-cli
 
-_kdeconnect_device-ids() {
+_ddeconnect_device-ids() {
   local devices=''
-  devices="$(kdeconnect-cli --shell-device-autocompletion=zsh 2>/dev/null)"
+  devices="$(ddeconnect-cli --shell-device-autocompletion=zsh 2>/dev/null)"
   if [[ $? -eq 0 ]]; then
-    _values "KDE Connect device id" "${(f)devices}"
+    _values "ddeconnect device id" "${(f)devices}"
   else
-    _message -r "No KDE Connect devices reachable."
+    _message -r "No ddeconnect devices reachable."
   fi
 }
 
@@ -22,7 +22,7 @@ _arguments -s \
   $blockoperations{-l,--list-devices}'[list all devices]' \
   $blockoperations{-a,--list-available}'[list available (paired and reachable) devices]' \
   $blockoperations'--refresh[search for devices in the network and re-establish connections]' \
-  {-d=,--device=}'[specify device ID]:id:_kdeconnect_device-ids' \
+  {-d=,--device=}'[specify device ID]:id:_ddeconnect_device-ids' \
   {-n=,--name=}'[specify device name]:name' \
   $blockoperations''{-v,--version}'[display version information]' \
   $blockoperations'--author[show author information and exit]' \

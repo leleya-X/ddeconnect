@@ -66,10 +66,10 @@ int main(int argc, char *argv[])
     QGuiApplication::setQuitLockEnabled(false);
 
     QApplication app(argc, argv);
-    KAboutData aboutData(QStringLiteral("kdeconnect.daemon"),
-                         i18n("KDE Connect Daemon"),
+    KAboutData aboutData(QStringLiteral("ddeconnect.daemon"),
+                         i18n("ddeconnect Daemon"),
                          QStringLiteral(KDECONNECT_VERSION_STRING),
-                         i18n("KDE Connect Daemon"),
+                         i18n("ddeconnect Daemon"),
                          KAboutLicense::GPL);
     KAboutData::setApplicationData(aboutData);
     app.setQuitOnLastWindowClosed(false);
@@ -99,7 +99,7 @@ int main(int argc, char *argv[])
 
     aboutData.processCommandLine(&parser);
     if (parser.isSet(replaceOption)) {
-        auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
+        auto message = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
                                                       QStringLiteral("/MainApplication"),
                                                       QStringLiteral("org.qtproject.Qt.QCoreApplication"),
                                                       QStringLiteral("quit"));
@@ -115,7 +115,7 @@ int main(int argc, char *argv[])
     QProcess::startDetached(QStringLiteral("kdeconnect-indicator.exe"), QStringList());
 #endif
 
-    // kdeconnectd is autostarted, so disable session management to speed up startup
+    // ddeconnectd is autostarted, so disable session management to speed up startup
     auto disableSessionManagement = [](QSessionManager &sm) {
         sm.setRestartHint(QSessionManager::RestartNever);
     };

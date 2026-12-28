@@ -16,7 +16,7 @@
 #include <QUrl>
 #include <QVariant>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 class FileTransferJob;
 

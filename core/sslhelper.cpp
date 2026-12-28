@@ -183,7 +183,7 @@ QSslCertificate generateSelfSignedCertificate(const QSslKey &qtPrivateKey, const
         return QSslCertificate();
     }
 
-    const unsigned char *organizationalUnitCStr = reinterpret_cast<const unsigned char *>("KDE Connect");
+    const unsigned char *organizationalUnitCStr = reinterpret_cast<const unsigned char *>("ddeconnect");
     if (!X509_NAME_add_entry_by_txt(name, "OU", MBSTRING_ASC, organizationalUnitCStr, -1, -1, 0)) { // Organizational Unit
         qCWarning(KDECONNECT_CORE) << "Generate Self Signed Certificate failed to set organizational unit " << getSslError();
         return QSslCertificate();

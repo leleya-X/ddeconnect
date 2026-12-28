@@ -24,9 +24,9 @@ int main(int argc, char **argv)
     QApplication app(argc, argv);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("kdeconnect")));
     KAboutData about(QStringLiteral("kdeconnect-settings"),
-                     i18n("KDE Connect Settings"),
+                     i18n("ddeconnect Settings"),
                      QStringLiteral(KDECONNECT_VERSION_STRING),
-                     i18n("KDE Connect Settings"),
+                     i18n("ddeconnect Settings"),
                      KAboutLicense::GPL,
                      i18n("(C) 2018-2020 Nicolas Fella"));
     KAboutData::setApplicationData(about);

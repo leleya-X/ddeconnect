@@ -8,8 +8,8 @@
 
 import QtQuick
 import org.kde.kirigami as Kirigami
-import org.kde.kdeconnect
-import org.kde.kdeconnect.sms
+import org.ddeconnect
+import org.ddeconnect.sms
 import org.kde.kirigamiaddons.formcard as FormCard
 import org.kde.config as KConfig
 
@@ -70,7 +70,7 @@ Kirigami.ApplicationWindow
     }
 
     pageStack.initialPage: ConversationList {
-        title: i18nd("kdeconnect-sms", "KDE Connect SMS")
+        title: i18nd("kdeconnect-sms", "ddeconnect SMS")
         devicesCount: root.devicesCount;
     }
 

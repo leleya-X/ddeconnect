@@ -209,7 +209,7 @@ Attachment SmsPlugin::createAttachmentFromUrl(const QString &url)
 
 QString SmsPlugin::dbusPath() const
 {
-    return QLatin1String("/modules/kdeconnect/devices/%1/sms").arg(device()->id());
+    return QLatin1String("/modules/ddeconnect/devices/%1/sms").arg(device()->id());
 }
 
 void SmsPlugin::launchApp()

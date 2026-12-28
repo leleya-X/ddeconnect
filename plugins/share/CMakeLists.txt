@@ -1,6 +1,6 @@
 kdeconnect_add_plugin(kdeconnect_share SOURCES shareplugin.cpp)
 target_link_libraries(kdeconnect_share
-    kdeconnectcore
+    ddeconnectcore
     Qt::DBus
     KF6::Notifications
     KF6::I18n

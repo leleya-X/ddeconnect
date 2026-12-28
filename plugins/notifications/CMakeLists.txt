@@ -2,7 +2,7 @@ kdeconnect_add_plugin(kdeconnect_notifications SOURCES sendreplydialog.cpp notif
 
 ki18n_wrap_ui(kdeconnect_notifications sendreplydialog.ui)
 target_link_libraries(kdeconnect_notifications
-    kdeconnectcore
+    ddeconnectcore
     Qt::DBus
     Qt::Widgets
     KF6::Notifications

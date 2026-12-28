@@ -6,7 +6,7 @@ set (RELEASE_SERVICE_VERSION_MINOR "04")
 set (RELEASE_SERVICE_VERSION_MICRO "2")
 set (RELEASE_SERVICE_VERSION "${RELEASE_SERVICE_VERSION_MAJOR}.${RELEASE_SERVICE_VERSION_MINOR}.${RELEASE_SERVICE_VERSION_MICRO}")
 
-project(kdeconnect VERSION ${RELEASE_SERVICE_VERSION})
+project(ddeconnect VERSION ${RELEASE_SERVICE_VERSION})
 
 set(KF_MIN_VERSION "6.0.0")
 set(QT_MIN_VERSION "6.7.0")
@@ -48,7 +48,7 @@ target_include_directories(kdeconnectversion INTERFACE ${CMAKE_CURRENT_BINARY_DI
 
 add_definitions(-DQT_NO_URL_CAST_FROM_STRING -DQT_NO_KEYWORDS -DQT_NO_CAST_FROM_ASCII)
 
-# Deepin DDE backend fork: the desktop frontend is the DDE widget org.example.kdeconnect.
+# Deepin DDE implementation: the desktop frontend is the DDE widget org.ddeconnect.
 # Only build the headless daemon, the four device plugins that the widget
 # consumes, the D-Bus interfaces and the CLI used for pairing.
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS DBus Gui Network Widgets)

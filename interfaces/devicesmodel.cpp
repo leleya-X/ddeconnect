@@ -27,9 +27,9 @@ DevicesModel::DevicesModel(QObject *parent)
     connect(this, &QAbstractItemModel::rowsRemoved, this, &DevicesModel::rowsChanged);
     connect(this, &QAbstractItemModel::rowsInserted, this, &DevicesModel::rowsChanged);
 
-    connect(m_dbusInterface, &OrgKdeKdeconnectDaemonInterface::deviceAdded, this, &DevicesModel::deviceAdded);
-    connect(m_dbusInterface, &OrgKdeKdeconnectDaemonInterface::deviceVisibilityChanged, this, &DevicesModel::deviceUpdated);
-    connect(m_dbusInterface, &OrgKdeKdeconnectDaemonInterface::deviceRemoved, this, &DevicesModel::deviceRemoved);
+    connect(m_dbusInterface, &OrgDdeconnectDaemonInterface::deviceAdded, this, &DevicesModel::deviceAdded);
+    connect(m_dbusInterface, &OrgDdeconnectDaemonInterface::deviceVisibilityChanged, this, &DevicesModel::deviceUpdated);
+    connect(m_dbusInterface, &OrgDdeconnectDaemonInterface::deviceRemoved, this, &DevicesModel::deviceRemoved);
 
     QDBusServiceWatcher *watcher =
         new QDBusServiceWatcher(DaemonDbusInterface::activatedService(), QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForOwnerChange, this);
@@ -101,7 +101,7 @@ void DevicesModel::deviceUpdated(const QString &id)
     if (row < 0) {
         // FIXME: when m_dbusInterface is not valid refreshDeviceList() does
         // nothing and we can miss some devices.
-        // Someone can reproduce this problem by restarting kdeconnectd while
+        // Someone can reproduce this problem by restarting ddeconnectd while
         // kdeconnect's plasmoid is still running.
         // Another reason for this branch is that we removed the device previously
         // because of the filter settings.
@@ -178,7 +178,7 @@ void DevicesModel::receivedDeviceList(QDBusPendingCallWatcher *watcher)
 void DevicesModel::appendDevice(DeviceDbusInterface *dev)
 {
     m_deviceList.append(dev);
-    connect(dev, &OrgKdeKdeconnectDeviceInterface::nameChanged, this, [this, dev]() {
+    connect(dev, &OrgDdeconnectDeviceInterface::nameChanged, this, [this, dev]() {
         Q_ASSERT(rowForDevice(dev->id()) >= 0);
         deviceUpdated(dev->id());
     });

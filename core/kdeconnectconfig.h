@@ -11,7 +11,7 @@
 #include <QSslKey>
 
 #include "deviceinfo.h"
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 class QSslCertificate;
 

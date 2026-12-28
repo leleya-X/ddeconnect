@@ -107,7 +107,7 @@ KdeConnectKcm::KdeConnectKcm(QObject *parent, const KPluginMetaData &md, const Q
         [this](bool error, const QString &announcedName) {
             kcmUi.renameShow_button->setEnabled(!error);
             if (error) {
-                kcmUi.rename_label->setText(i18n("Error: KDE Connect is not running"));
+                kcmUi.rename_label->setText(i18n("Error: ddeconnect is not running"));
             } else {
                 kcmUi.rename_label->setText(announcedName);
                 kcmUi.rename_edit->setText(announcedName);
@@ -131,14 +131,14 @@ KdeConnectKcm::KdeConnectKcm(QObject *parent, const KPluginMetaData &md, const Q
                     const QString providerId = linkProvider.at(0);
                     QString displayName;
                     if (providerId == QLatin1StringView("BluetoothLinkProvider")) {
-                        displayName = i18nc("@info KDE Connect provider name", "Bluetooth");
+                        displayName = i18nc("@info ddeconnect provider name", "Bluetooth");
                     } else if (providerId == QLatin1StringView("LoopbackLinkProvider")) {
-                        displayName = i18nc("@info KDE Connect provider name", "Loopback");
+                        displayName = i18nc("@info ddeconnect provider name", "Loopback");
                     } else if (providerId == QLatin1StringView("LanLinkProvider")) {
-                        displayName = i18nc("@info KDE Connect provider name", "Network");
+                        displayName = i18nc("@info ddeconnect provider name", "Network");
                     } else {
                         Q_ASSERT_X(false, Q_FUNC_INFO, "Unknow provider given");
-                        displayName = i18nc("@info KDE Connect provider name", "Unknown");
+                        displayName = i18nc("@info ddeconnect provider name", "Unknown");
                     }
                     QString providerStatus = linkProvider.at(1);
 

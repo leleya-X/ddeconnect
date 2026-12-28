@@ -13,10 +13,10 @@
 class BatteryPlugin : public KdeConnectPlugin
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.device.battery")
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.device.battery")
     Q_PROPERTY(int charge READ charge NOTIFY refreshed)
     Q_PROPERTY(bool isCharging READ isCharging NOTIFY refreshed)
-    // Backported from newer KDE Connect for the DDE KDE Connect widget.
+    // Backported from newer ddeconnect for the DDE ddeconnect widget.
     Q_PROPERTY(bool hasBattery READ hasBattery NOTIFY refreshed)
     Q_PROPERTY(QString iconName READ iconName NOTIFY refreshed)
 

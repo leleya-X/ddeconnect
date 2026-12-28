@@ -155,8 +155,16 @@ QSsl::KeyAlgorithm KdeConnectConfig::privateKeyAlgorithm()
 QDir KdeConnectConfig::baseConfigDir()
 {
     QString configPath = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation);
-    QString kdeconnectConfigPath = QDir(configPath).absoluteFilePath(QStringLiteral("kdeconnect"));
-    return QDir(kdeconnectConfigPath);
+    const QDir currentConfigPath = QDir(configPath).absoluteFilePath(QStringLiteral("ddeconnect"));
+    const QDir legacyConfigPath = QDir(configPath).absoluteFilePath(QStringLiteral("kdeconnect"));
+
+    if (!currentConfigPath.exists() && legacyConfigPath.exists()) {
+        if (!QDir().rename(legacyConfigPath.path(), currentConfigPath.path())) {
+            qCWarning(KDECONNECT_CORE) << "Could not migrate legacy config directory, continuing to use" << legacyConfigPath.path();
+            return legacyConfigPath;
+        }
+    }
+    return currentConfigPath;
 }
 
 QStringList KdeConnectConfig::trustedDevices()
@@ -331,10 +339,10 @@ void KdeConnectConfig::loadOrGeneratePrivateKeyAndCertificate(const QString &key
 
     // Extra security check
     if (QFile::permissions(keyPath) != strictPermissions) {
-        qCWarning(KDECONNECT_CORE) << "Warning: KDE Connect private key file has too open permissions " << keyPath;
+        qCWarning(KDECONNECT_CORE) << "Warning: ddeconnect private key file has too open permissions " << keyPath;
     }
     if (QFile::permissions(certPath) != strictPermissions) {
-        qCWarning(KDECONNECT_CORE) << "Warning: KDE Connect certificate file has too open permissions " << certPath;
+        qCWarning(KDECONNECT_CORE) << "Warning: ddeconnect certificate file has too open permissions " << certPath;
     }
 }
 
@@ -345,7 +353,7 @@ void KdeConnectConfig::generatePrivateKey(const QString &keyPath)
     d->m_privateKey = SslHelper::generateEcPrivateKey();
     if (d->m_privateKey.isNull()) {
         qCritical() << "Could not generate the private key";
-        Daemon::instance()->reportError(i18n("KDE Connect failed to start"), i18n("Could not generate the private key."));
+        Daemon::instance()->reportError(i18n("ddeconnect failed to start"), i18n("Could not generate the private key."));
     }
 
     QFile privKey(keyPath);
@@ -364,7 +372,7 @@ void KdeConnectConfig::generatePrivateKey(const QString &keyPath)
     d->m_config->sync();
 
     if (error) {
-        Daemon::instance()->reportError(QStringLiteral("KDE Connect"), i18n("Could not store private key file: %1", keyPath));
+        Daemon::instance()->reportError(QStringLiteral("ddeconnect"), i18n("Could not store private key file: %1", keyPath));
     }
 }
 
@@ -379,7 +387,7 @@ void KdeConnectConfig::generateCertificate(const QString &certPath)
     d->m_certificate = SslHelper::generateSelfSignedCertificate(d->m_privateKey, uuid);
     if (d->m_certificate.isNull()) {
         qCritical() << "Could not generate a certificate";
-        Daemon::instance()->reportError(i18n("KDE Connect failed to start"), i18n("Could not generate the device certificate."));
+        Daemon::instance()->reportError(i18n("ddeconnect failed to start"), i18n("Could not generate the device certificate."));
     }
 
     QFile cert(certPath);
@@ -395,6 +403,6 @@ void KdeConnectConfig::generateCertificate(const QString &certPath)
     }
 
     if (error) {
-        Daemon::instance()->reportError(QStringLiteral("KDE Connect"), i18n("Could not store certificate file: %1", certPath));
+        Daemon::instance()->reportError(QStringLiteral("ddeconnect"), i18n("Could not store certificate file: %1", certPath));
     }
 }

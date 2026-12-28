@@ -7,7 +7,7 @@
 
 <article id="kdeconnect" lang="&language;">
 <articleinfo>
-<title>KDE Connect</title>
+<title>ddeconnect</title>
 <authorgroup>
 <author>&Aleix.Pol;</author>
 <!-- TRANS:ROLES_OF_TRANSLATORS -->
@@ -28,7 +28,7 @@
 
 <sect1 id="kdeconnect-kcm">
 
-<title>KDE Connect</title>
+<title>ddeconnect</title>
 
 <para>You can use this dialog to configure which devices we're paired to and what we're sharing. The UI is divided in 2 main parts:</para>
 
@@ -47,7 +47,7 @@
 <sect2>
 <title>General interaction with the devices</title>
 
-<para>KDE Connect doesn't offer a central place to interact with your devices. It's designed to integrate properly with your operating system, making it possible to share files from the different applications or integrating with the notification system to display information.</para>
+<para>ddeconnect doesn't offer a central place to interact with your devices. It's designed to integrate properly with your operating system, making it possible to share files from the different applications or integrating with the notification system to display information.</para>
 </sect2>
 
 </sect1>

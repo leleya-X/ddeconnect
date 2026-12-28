@@ -26,10 +26,10 @@
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
-    KAboutData about(QStringLiteral("kdeconnect-cli"),
-                     QStringLiteral("kdeconnect-cli"),
+    KAboutData about(QStringLiteral("ddeconnect-cli"),
+                     QStringLiteral("ddeconnect-cli"),
                      QStringLiteral(KDECONNECT_VERSION_STRING),
-                     i18n("KDE Connect CLI tool"),
+                     i18n("ddeconnect CLI tool"),
                      KAboutLicense::GPL,
                      i18n("(C) 2015 Aleix Pol Gonzalez"));
     KAboutData::setApplicationData(about);
@@ -172,9 +172,9 @@ int main(int argc, char **argv)
         // Exit with 1 if we didn't find a device
         return int(devices.isEmpty());
     } else if (parser.isSet(QStringLiteral("refresh"))) {
-        QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                          QStringLiteral("/modules/kdeconnect"),
-                                                          QStringLiteral("org.kde.kdeconnect.daemon"),
+        QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                          QStringLiteral("/modules/ddeconnect"),
+                                                          QStringLiteral("org.ddeconnect.daemon"),
                                                           QStringLiteral("forceOnNetworkChange"));
         blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
     } else if (parser.isSet(QStringLiteral("enable-backend"))) {
@@ -194,7 +194,7 @@ int main(int argc, char **argv)
         }
         if (device.isEmpty()) {
             QTextStream(stderr) << i18n(
-                "No device specified: Use -d <Device ID> or -n <Device Name> to specify a device. \nDevice ID's and names may be found using \"kdeconnect-cli "
+                "No device specified: Use -d <Device ID> or -n <Device Name> to specify a device. \nDevice ID's and names may be found using \"ddeconnect-cli "
                 "-l\" \nView complete help with --help option")
                                 << Qt::endl;
             return 1;
@@ -220,9 +220,9 @@ int main(int argc, char **argv)
                 urls.append(url.toString());
             }
 
-            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                              QLatin1String("/modules/kdeconnect/devices/%1/share").arg(device),
-                                                              QStringLiteral("org.kde.kdeconnect.device.share"),
+            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                              QLatin1String("/modules/ddeconnect/devices/%1/share").arg(device),
+                                                              QStringLiteral("org.ddeconnect.device.share"),
                                                               QStringLiteral("shareUrls"));
 
             msg.setArguments(QVariantList{QVariant(urls)});
@@ -232,9 +232,9 @@ int main(int argc, char **argv)
                 QTextStream(stdout) << i18n("Shared %1", url) << Qt::endl;
             }
         } else if (parser.isSet(QStringLiteral("share-text"))) {
-            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                              QLatin1String("/modules/kdeconnect/devices/%1/share").arg(device),
-                                                              QStringLiteral("org.kde.kdeconnect.device.share"),
+            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                              QLatin1String("/modules/ddeconnect/devices/%1/share").arg(device),
+                                                              QStringLiteral("org.ddeconnect.device.share"),
                                                               QStringLiteral("shareText"));
             msg.setArguments(QVariantList{parser.value(QStringLiteral("share-text"))});
             blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
@@ -283,15 +283,15 @@ int main(int argc, char **argv)
                 blockOnReply(dev.unpair());
             }
         } else if (parser.isSet(QStringLiteral("send-clipboard"))) {
-            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                              QLatin1String("/modules/kdeconnect/devices/%1/clipboard").arg(device),
-                                                              QStringLiteral("org.kde.kdeconnect.device.clipboard"),
+            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                              QLatin1String("/modules/ddeconnect/devices/%1/clipboard").arg(device),
+                                                              QStringLiteral("org.ddeconnect.device.clipboard"),
                                                               QStringLiteral("sendClipboard"));
             blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
         } else if (parser.isSet(QStringLiteral("ping")) || parser.isSet(QStringLiteral("ping-msg"))) {
-            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                              QLatin1String("/modules/kdeconnect/devices/%1/ping").arg(device),
-                                                              QStringLiteral("org.kde.kdeconnect.device.ping"),
+            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                              QLatin1String("/modules/ddeconnect/devices/%1/ping").arg(device),
+                                                              QStringLiteral("org.ddeconnect.device.ping"),
                                                               QStringLiteral("sendPing"));
             if (parser.isSet(QStringLiteral("ping-msg"))) {
                 QString message = parser.value(QStringLiteral("ping-msg"));
@@ -329,16 +329,16 @@ int main(int argc, char **argv)
                 return 1;
             }
         } else if (parser.isSet(QStringLiteral("ring"))) {
-            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                              QLatin1String("/modules/kdeconnect/devices/%1/findmyphone").arg(device),
-                                                              QStringLiteral("org.kde.kdeconnect.device.findmyphone"),
+            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                              QLatin1String("/modules/ddeconnect/devices/%1/findmyphone").arg(device),
+                                                              QStringLiteral("org.ddeconnect.device.findmyphone"),
                                                               QStringLiteral("ring"));
             blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));
         } else if (parser.isSet(QStringLiteral("send-keys"))) {
             QString seq = parser.value(QStringLiteral("send-keys"));
-            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                              QLatin1String("/modules/kdeconnect/devices/%1/remotekeyboard").arg(device),
-                                                              QStringLiteral("org.kde.kdeconnect.device.remotekeyboard"),
+            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                              QLatin1String("/modules/ddeconnect/devices/%1/remotekeyboard").arg(device),
+                                                              QStringLiteral("org.ddeconnect.device.remotekeyboard"),
                                                               QStringLiteral("sendKeyPress"));
             if (seq.trimmed() == QLatin1String("-")) {
                 // from stdin

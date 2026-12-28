@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Deepin Plugin Research Contributors
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Print runtime package dependencies for one staged KDE Connect package root."""
+"""Print runtime package dependencies for one staged ddeconnect package root."""
 
 import os
 import re
@@ -72,7 +72,7 @@ def main():
     library_paths = ldconfig_paths()
     owners = set()
     for soname in sorted(sonames):
-        if soname.startswith("libkdeconnectcore.so."):
+        if soname.startswith("libddeconnectcore.so."):
             continue
 
         library = library_paths.get(soname)

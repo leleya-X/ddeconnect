@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include "kdeconnectbridge.h"
+#include "ddeconnectbridge.h"
 
 #include <QDBusArgument>
 #include <QDBusConnection>
@@ -16,11 +16,11 @@
 
 namespace {
 
-const QString kService = QStringLiteral("org.kde.kdeconnect");
-const QString kDaemonPath = QStringLiteral("/modules/kdeconnect");
-const QString kDaemonInterface = QStringLiteral("org.kde.kdeconnect.daemon");
-const QString kDevicePathPrefix = QStringLiteral("/modules/kdeconnect/devices/");
-const QString kDeviceInterface = QStringLiteral("org.kde.kdeconnect.device");
+const QString kService = QStringLiteral("org.ddeconnect");
+const QString kDaemonPath = QStringLiteral("/modules/ddeconnect");
+const QString kDaemonInterface = QStringLiteral("org.ddeconnect.daemon");
+const QString kDevicePathPrefix = QStringLiteral("/modules/ddeconnect/devices/");
+const QString kDeviceInterface = QStringLiteral("org.ddeconnect.device");
 const QString kPropertiesInterface = QStringLiteral("org.freedesktop.DBus.Properties");
 
 constexpr int kPollIntervalMs = 2000;
@@ -34,16 +34,16 @@ QStringList toStringList(const QVariant &value)
 
 } // namespace
 
-KdeConnectBridge::KdeConnectBridge(QObject *parent)
+DdeConnectBridge::DdeConnectBridge(QObject *parent)
     : QObject(parent)
     , m_timer(new QTimer(this))
 {
     m_timer->setInterval(kPollIntervalMs);
     m_timer->setSingleShot(false);
-    connect(m_timer, &QTimer::timeout, this, &KdeConnectBridge::poll);
+    connect(m_timer, &QTimer::timeout, this, &DdeConnectBridge::poll);
 }
 
-void KdeConnectBridge::setActive(bool active)
+void DdeConnectBridge::setActive(bool active)
 {
     if (m_active == active)
         return;
@@ -63,7 +63,7 @@ void KdeConnectBridge::setActive(bool active)
     }
 }
 
-void KdeConnectBridge::refresh()
+void DdeConnectBridge::refresh()
 {
     if (!m_active)
         return;
@@ -74,7 +74,7 @@ void KdeConnectBridge::refresh()
 
     if (!registered) {
         if (!m_reportedUnavailable) {
-            qWarning().noquote() << "kdeconnect-bridge: D-Bus service org.kde.kdeconnect is not running";
+            qWarning().noquote() << "ddeconnect-bridge: D-Bus service org.ddeconnect is not running";
             m_reportedUnavailable = true;
         }
         setDevices({});
@@ -88,7 +88,7 @@ void KdeConnectBridge::refresh()
                                             QVariantList{false, true});
     if (reply.type() != QDBusMessage::ReplyMessage || reply.arguments().isEmpty()) {
         if (!m_reportedUnavailable) {
-            qWarning().noquote() << "kdeconnect-bridge: cannot list devices:"
+            qWarning().noquote() << "ddeconnect-bridge: cannot list devices:"
                                  << reply.errorName() << reply.errorMessage();
             m_reportedUnavailable = true;
         }
@@ -105,12 +105,12 @@ void KdeConnectBridge::refresh()
     setReady(true);
 }
 
-void KdeConnectBridge::poll()
+void DdeConnectBridge::poll()
 {
     refresh();
 }
 
-QVariantMap KdeConnectBridge::readProperties(const QString &path,
+QVariantMap DdeConnectBridge::readProperties(const QString &path,
                                               const QString &interfaceName) const
 {
     const QDBusMessage reply = callBlocking(path, kPropertiesInterface,
@@ -121,7 +121,7 @@ QVariantMap KdeConnectBridge::readProperties(const QString &path,
     return qdbus_cast<QVariantMap>(reply.arguments().constFirst());
 }
 
-QVariantList KdeConnectBridge::buildDevices(const QStringList &ids) const
+QVariantList DdeConnectBridge::buildDevices(const QStringList &ids) const
 {
     QVariantList result;
 
@@ -162,7 +162,7 @@ QVariantList KdeConnectBridge::buildDevices(const QStringList &ids) const
         if (reachable && supportedPlugins.contains(QStringLiteral("kdeconnect_battery"))) {
             const QVariantMap battery = readProperties(
                     path + QStringLiteral("/battery"),
-                    QStringLiteral("org.kde.kdeconnect.device.battery"));
+                    QStringLiteral("org.ddeconnect.device.battery"));
             if (!battery.isEmpty()
                     && battery.value(QStringLiteral("hasBattery")).toBool()
                     && battery.contains(QStringLiteral("charge"))) {
@@ -178,7 +178,7 @@ QVariantList KdeConnectBridge::buildDevices(const QStringList &ids) const
                 && supportedPlugins.contains(QStringLiteral("kdeconnect_connectivity_report"))) {
             const QVariantMap connectivity = readProperties(
                     path + QStringLiteral("/connectivity_report"),
-                    QStringLiteral("org.kde.kdeconnect.device.connectivity_report"));
+                    QStringLiteral("org.ddeconnect.device.connectivity_report"));
             if (!connectivity.isEmpty()) {
                 const QString networkType =
                         connectivity.value(QStringLiteral("cellularNetworkType")).toString();
@@ -218,7 +218,7 @@ QVariantList KdeConnectBridge::buildDevices(const QStringList &ids) const
     return result;
 }
 
-QDBusMessage KdeConnectBridge::callBlocking(const QString &path,
+QDBusMessage DdeConnectBridge::callBlocking(const QString &path,
                                             const QString &interfaceName,
                                             const QString &method,
                                             const QVariantList &arguments) const
@@ -229,24 +229,24 @@ QDBusMessage KdeConnectBridge::callBlocking(const QString &path,
     return QDBusConnection::sessionBus().call(message, QDBus::Block, kCallTimeoutMs);
 }
 
-void KdeConnectBridge::ping(const QString &deviceId, const QString &deviceName)
+void DdeConnectBridge::ping(const QString &deviceId, const QString &deviceName)
 {
     runAction(true, deviceId, deviceName);
 }
 
-void KdeConnectBridge::ring(const QString &deviceId, const QString &deviceName)
+void DdeConnectBridge::ring(const QString &deviceId, const QString &deviceName)
 {
     runAction(false, deviceId, deviceName);
 }
 
-void KdeConnectBridge::runAction(bool isPing, const QString &deviceId,
+void DdeConnectBridge::runAction(bool isPing, const QString &deviceId,
                                  const QString &deviceName)
 {
     const QString path = kDevicePathPrefix + deviceId
             + (isPing ? QStringLiteral("/ping") : QStringLiteral("/findmyphone"));
     const QString interfaceName = isPing
-            ? QStringLiteral("org.kde.kdeconnect.device.ping")
-            : QStringLiteral("org.kde.kdeconnect.device.findmyphone");
+            ? QStringLiteral("org.ddeconnect.device.ping")
+            : QStringLiteral("org.ddeconnect.device.findmyphone");
     const QString method = isPing ? QStringLiteral("sendPing") : QStringLiteral("ring");
 
     QDBusMessage message = QDBusMessage::createMethodCall(kService, path,
@@ -259,7 +259,7 @@ void KdeConnectBridge::runAction(bool isPing, const QString &deviceId,
             [this, isPing, deviceName](QDBusPendingCallWatcher *self) {
                 const QString name = deviceName.isEmpty() ? tr("设备") : deviceName;
                 if (self->isError()) {
-                    qWarning().noquote() << "kdeconnect-bridge: action failed:"
+                    qWarning().noquote() << "ddeconnect-bridge: action failed:"
                                          << self->error().message();
                     emit actionMessage(
                             isPing ? tr("向 %1 发送 Ping 失败").arg(name)
@@ -275,7 +275,7 @@ void KdeConnectBridge::runAction(bool isPing, const QString &deviceId,
             });
 }
 
-void KdeConnectBridge::setReady(bool ready)
+void DdeConnectBridge::setReady(bool ready)
 {
     if (m_ready == ready)
         return;
@@ -283,7 +283,7 @@ void KdeConnectBridge::setReady(bool ready)
     emit readyChanged();
 }
 
-void KdeConnectBridge::setAvailable(bool available)
+void DdeConnectBridge::setAvailable(bool available)
 {
     if (m_available == available)
         return;
@@ -291,7 +291,7 @@ void KdeConnectBridge::setAvailable(bool available)
     emit availableChanged();
 }
 
-void KdeConnectBridge::setDevices(const QVariantList &devices)
+void DdeConnectBridge::setDevices(const QVariantList &devices)
 {
     if (m_devices == devices)
         return;

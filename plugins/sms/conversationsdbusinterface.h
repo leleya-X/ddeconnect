@@ -32,7 +32,7 @@ Q_DECLARE_LOGGING_CATEGORY(KDECONNECT_CONVERSATIONS)
 class ConversationsDbusInterface : public QDBusAbstractAdaptor
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.device.conversations")
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.device.conversations")
 
 public:
     explicit ConversationsDbusInterface(KdeConnectPlugin *plugin);

@@ -41,7 +41,7 @@ int main(int argc, char **argv)
 {
     QApplication app(argc, argv);
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("kdeconnect")));
-    const QString description = i18n("KDE Connect URL handler");
+    const QString description = i18n("ddeconnect URL handler");
     KAboutData about(QStringLiteral("kdeconnect.handler"),
                      description,
                      QStringLiteral(KDECONNECT_VERSION_STRING),
@@ -191,9 +191,9 @@ int main(int argc, char **argv)
             const QString device = proxyModel.index(currentDeviceIndex, 0).data(DevicesModel::IdModelRole).toString();
             const QString action = open && url.isLocalFile() ? QStringLiteral("openFile") : QStringLiteral("shareUrl");
 
-            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                              QLatin1String("/modules/kdeconnect/devices/%1/share").arg(device),
-                                                              QStringLiteral("org.kde.kdeconnect.device.share"),
+            QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                              QLatin1String("/modules/ddeconnect/devices/%1/share").arg(device),
+                                                              QStringLiteral("org.ddeconnect.device.share"),
                                                               action);
             msg.setArguments({url.toString()});
             blockOnReply(QDBusConnection::sessionBus().asyncCall(msg));

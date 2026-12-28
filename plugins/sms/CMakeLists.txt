@@ -12,7 +12,7 @@ ecm_qt_declare_logging_category(kdeconnect_sms
     EXPORT kdeconnect-kde DESCRIPTION "kdeconnect (conversations)")
 
 target_link_libraries(kdeconnect_sms
-    kdeconnectcore
+    ddeconnectcore
     kdeconnectinterfaces
     Qt::DBus
     KF6::I18n

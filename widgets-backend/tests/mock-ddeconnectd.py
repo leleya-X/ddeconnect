@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Test-only mock of the KDE Connect session D-Bus API.
+"""Test-only mock of the ddeconnect session D-Bus API.
 
-This is not a KDE Connect implementation and must only be used for UI
-development. Stop a real kdeconnectd before starting it.
+This is not a ddeconnect implementation and must only be used for UI
+development. Stop a real ddeconnectd before starting it.
 """
 
 import dbus
@@ -13,7 +13,7 @@ from gi.repository import GLib
 
 dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
 bus = dbus.SessionBus()
-name = dbus.service.BusName("org.kde.kdeconnect", bus=bus)
+name = dbus.service.BusName("org.ddeconnect", bus=bus)
 
 
 class Props(dbus.service.Object):
@@ -40,10 +40,10 @@ class Props(dbus.service.Object):
 
 class Daemon(dbus.service.Object):
     def __init__(self):
-        dbus.service.Object.__init__(self, name, "/modules/kdeconnect")
+        dbus.service.Object.__init__(self, name, "/modules/ddeconnect")
 
     @dbus.service.method(
-        "org.kde.kdeconnect.daemon",
+        "org.ddeconnect.daemon",
         in_signature="bb",
         out_signature="as",
     )
@@ -57,7 +57,7 @@ class Ping(dbus.service.Object):
         dbus.service.Object.__init__(self, name, path)
 
     @dbus.service.method(
-        "org.kde.kdeconnect.device.ping",
+        "org.ddeconnect.device.ping",
         in_signature="",
         out_signature="",
     )
@@ -70,7 +70,7 @@ class FindMyPhone(dbus.service.Object):
         dbus.service.Object.__init__(self, name, path)
 
     @dbus.service.method(
-        "org.kde.kdeconnect.device.findmyphone",
+        "org.ddeconnect.device.findmyphone",
         in_signature="",
         out_signature="",
     )
@@ -86,8 +86,8 @@ plugin_names = dbus.Array([
     "kdeconnect_findmyphone",
 ], signature="s")
 
-phone = "/modules/kdeconnect/devices/mockphone"
-tablet = "/modules/kdeconnect/devices/mocktablet"
+phone = "/modules/ddeconnect/devices/mockphone"
+tablet = "/modules/ddeconnect/devices/mocktablet"
 
 Props(phone, {
     "name": "Pixel 9",
@@ -122,5 +122,5 @@ Props(tablet, {
 Ping(tablet + "/ping")
 FindMyPhone(tablet + "/findmyphone")
 
-print("mock KDE Connect ready", flush=True)
+print("mock ddeconnect ready", flush=True)
 GLib.MainLoop().run()

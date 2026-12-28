@@ -44,7 +44,7 @@ MousepadPlugin::MousepadPlugin(QObject *parent, const QVariantList &args)
 #endif
 
     if (!m_impl) {
-        qDebug() << "KDE Connect was built without" << QGuiApplication::platformName() << "support";
+        qDebug() << "ddeconnect was built without" << QGuiApplication::platformName() << "support";
     }
 }
 

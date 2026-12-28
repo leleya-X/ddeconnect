@@ -9,7 +9,7 @@
 #include <QDBusConnection>
 #include <QString>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 namespace DBusHelper
 {

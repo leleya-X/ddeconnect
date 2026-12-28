@@ -33,7 +33,7 @@ void OpenConfig::openConfiguration(const QString &deviceId, const QString &plugi
     }
 
     auto job = new KIO::CommandLauncherJob(QStringLiteral("kdeconnect-settings"), args);
-    job->setDesktopName(QStringLiteral("org.kde.kdeconnect-settings"));
+    job->setDesktopName(QStringLiteral("org.ddeconnect-settings"));
     job->setStartupId(m_currentToken.toUtf8());
     job->start();
 

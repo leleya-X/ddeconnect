@@ -119,7 +119,7 @@ void VirtualMonitorPlugin::receivePacket(const NetworkPacket &received)
 
 QString VirtualMonitorPlugin::dbusPath() const
 {
-    return QLatin1String("/modules/kdeconnect/devices/%1/virtualmonitor").arg(device()->id());
+    return QLatin1String("/modules/ddeconnect/devices/%1/virtualmonitor").arg(device()->id());
 }
 
 bool VirtualMonitorPlugin::requestVirtualMonitor()

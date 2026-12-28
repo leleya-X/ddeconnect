@@ -54,9 +54,9 @@ int main(int argc, char **argv)
     helper.startDaemon();
 
     KAboutData about(QStringLiteral("kdeconnect-indicator"),
-                     i18n("KDE Connect Indicator"),
+                     i18n("ddeconnect Indicator"),
                      QStringLiteral(KDECONNECT_VERSION_STRING),
-                     i18n("KDE Connect Indicator tool"),
+                     i18n("ddeconnect Indicator tool"),
                      KAboutLicense::GPL,
                      i18n("(C) 2016 Aleix Pol Gonzalez"));
     KAboutData::setApplicationData(about);
@@ -137,7 +137,7 @@ int main(int argc, char **argv)
         // Add quit menu
 #if defined Q_OS_MAC
         menu->addAction(i18n("Quit"), []() {
-            auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect.daemon"),
+            auto message = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect.daemon"),
                                                           QStringLiteral("/MainApplication"),
                                                           QStringLiteral("org.qtproject.Qt.QCoreApplication"),
                                                           QStringLiteral("quit"));
@@ -162,7 +162,7 @@ int main(int argc, char **argv)
     QSystemTrayIcon systray;
     helper.systrayIconHook(systray);
     systray.setVisible(true);
-    systray.setToolTip(QStringLiteral("KDE Connect"));
+    systray.setToolTip(QStringLiteral("ddeconnect"));
     QObject::connect(&model, &DevicesModel::rowsChanged, &model, [&systray, &model]() {
         systray.setToolTip(i18np("%1 device connected", "%1 devices connected", model.rowCount()));
     });
@@ -179,7 +179,7 @@ int main(int argc, char **argv)
 #else
     KStatusNotifierItem systray;
     helper.systrayIconHook(systray);
-    systray.setToolTip(QStringLiteral("kdeconnect"), QStringLiteral("KDE Connect"), QStringLiteral("KDE Connect"));
+    systray.setToolTip(QStringLiteral("kdeconnect"), QStringLiteral("ddeconnect"), QStringLiteral("ddeconnect"));
     systray.setCategory(KStatusNotifierItem::Communications);
     systray.setStatus(KStatusNotifierItem::Passive);
     systray.setStandardActionsEnabled(false);
@@ -188,7 +188,7 @@ int main(int argc, char **argv)
 #ifndef Q_OS_MACOS // On MacOS, setting status to Active disables color theme syncing of the menu icon
         systray.setStatus(count == 0 ? KStatusNotifierItem::Passive : KStatusNotifierItem::Active);
 #endif
-        systray.setToolTip(QStringLiteral("kdeconnect"), QStringLiteral("KDE Connect"), i18np("%1 device connected", "%1 devices connected", count));
+        systray.setToolTip(QStringLiteral("kdeconnect"), QStringLiteral("ddeconnect"), i18np("%1 device connected", "%1 devices connected", count));
     });
 
     systray.setContextMenu(menu);

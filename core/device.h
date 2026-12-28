@@ -22,7 +22,7 @@ class KdeConnectPlugin;
 class KDECONNECTCORE_EXPORT Device : public QObject
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.device")
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.device")
     Q_PROPERTY(QString type READ typeAsString NOTIFY typeChanged)
     Q_PROPERTY(QString name READ name NOTIFY nameChanged)
     Q_PROPERTY(QString iconName READ iconName CONSTANT)
@@ -56,7 +56,7 @@ public:
     QString name() const;
     QString dbusPath() const
     {
-        return QStringLiteral("/modules/kdeconnect/devices/") + id();
+        return QStringLiteral("/modules/ddeconnect/devices/") + id();
     }
     DeviceType type() const;
     QString typeAsString() const

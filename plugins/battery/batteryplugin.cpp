@@ -147,7 +147,7 @@ void BatteryPlugin::receivePacket(const NetworkPacket &np)
 
 QString BatteryPlugin::dbusPath() const
 {
-    return QLatin1String("/modules/kdeconnect/devices/%1/battery").arg(device()->id());
+    return QLatin1String("/modules/ddeconnect/devices/%1/battery").arg(device()->id());
 }
 
 #include "batteryplugin.moc"

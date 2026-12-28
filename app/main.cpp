@@ -26,9 +26,9 @@ int main(int argc, char *argv[])
     KLocalizedString::setApplicationDomain("kdeconnect-app");
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("kdeconnect")));
     KAboutData aboutData(QStringLiteral("kdeconnect.app"),
-                         i18n("KDE Connect"),
+                         i18n("ddeconnect"),
                          QStringLiteral(KDE_CONNECT_VERSION_STRING),
-                         i18n("KDE Connect"),
+                         i18n("ddeconnect"),
                          KAboutLicense::GPL,
                          i18n("(c) 2015, Aleix Pol Gonzalez"));
     aboutData.addAuthor(i18n("Aleix Pol Gonzalez"), i18n("Maintainer"), QStringLiteral("aleixpol@kde.org"));
@@ -77,7 +77,7 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
-    engine.loadFromModule("org.kde.kdeconnect.app", "Main");
+    engine.loadFromModule("org.ddeconnect.app", "Main");
 
     return app.exec();
 }

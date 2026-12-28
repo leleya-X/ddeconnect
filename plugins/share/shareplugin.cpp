@@ -266,7 +266,7 @@ void SharePlugin::shareText(const QString &text)
 
 QString SharePlugin::dbusPath() const
 {
-    return QLatin1String("/modules/kdeconnect/devices/%1/share").arg(device()->id());
+    return QLatin1String("/modules/ddeconnect/devices/%1/share").arg(device()->id());
 }
 
 #include "moc_shareplugin.cpp"

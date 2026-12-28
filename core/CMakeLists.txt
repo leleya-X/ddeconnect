@@ -14,8 +14,8 @@ endif()
 
 option(LOOPBACK_ENABLED "Loopback backend enabled" OFF)
 
-add_library(kdeconnectcore)
-target_sources(kdeconnectcore PRIVATE
+add_library(ddeconnectcore)
+target_sources(ddeconnectcore PRIVATE
     ${backends_kdeconnect_SRCS}
 
     backends/linkprovider.cpp
@@ -38,18 +38,18 @@ target_sources(kdeconnectcore PRIVATE
     notificationserverinfo.cpp
     openconfig.cpp
 )
-ecm_qt_declare_logging_category(kdeconnectcore
+ecm_qt_declare_logging_category(ddeconnectcore
     HEADER kdeconnect_debug.h
     IDENTIFIER KDECONNECT_CORE CATEGORY_NAME kdeconnect.core
     DEFAULT_SEVERITY Warning
     EXPORT kdeconnect-kde DESCRIPTION "kdeconnect (core)")
 
 
-target_include_directories(kdeconnectcore PUBLIC ${PROJECT_SOURCE_DIR})
+target_include_directories(ddeconnectcore PUBLIC ${PROJECT_SOURCE_DIR})
 
 find_package(OpenSSL REQUIRED COMPONENTS Crypto)
 
-target_link_libraries(kdeconnectcore
+target_link_libraries(ddeconnectcore
 PUBLIC
     Qt::Network
     KF6::CoreAddons
@@ -63,27 +63,27 @@ PRIVATE
 )
 
 if(WIN32)
-    target_link_libraries(kdeconnectcore PRIVATE ws2_32.lib) # winsock2
+    target_link_libraries(ddeconnectcore PRIVATE ws2_32.lib) # winsock2
 endif()
 
 if (BLUETOOTH_ENABLED)
-    target_compile_definitions(kdeconnectcore PRIVATE -DKDECONNECT_BLUETOOTH)
-    target_link_libraries(kdeconnectcore PRIVATE Qt6::Bluetooth)
+    target_compile_definitions(ddeconnectcore PRIVATE -DKDECONNECT_BLUETOOTH)
+    target_link_libraries(ddeconnectcore PRIVATE Qt6::Bluetooth)
 endif()
 
 if (LOOPBACK_ENABLED)
-    target_compile_definitions(kdeconnectcore PRIVATE -DKDECONNECT_LOOPBACK)
+    target_compile_definitions(ddeconnectcore PRIVATE -DKDECONNECT_LOOPBACK)
 endif()
 
 if (MDNS_ENABLED)
-    target_compile_definitions(kdeconnectcore PRIVATE -DKDECONNECT_MDNS)
+    target_compile_definitions(ddeconnectcore PRIVATE -DKDECONNECT_MDNS)
 endif()
 
-set_target_properties(kdeconnectcore PROPERTIES
+set_target_properties(ddeconnectcore PROPERTIES
     VERSION ${KDECONNECT_VERSION}
     SOVERSION ${KDECONNECT_VERSION_MAJOR}
 )
 
-generate_export_header(kdeconnectcore EXPORT_FILE_NAME kdeconnectcore_export.h BASE_NAME KDEConnectCore)
+generate_export_header(ddeconnectcore EXPORT_FILE_NAME ddeconnectcore_export.h BASE_NAME KDEConnectCore)
 
-install(TARGETS kdeconnectcore EXPORT kdeconnectLibraryTargets ${KDE_INSTALL_TARGETS_DEFAULT_ARGS} LIBRARY NAMELINK_SKIP)
+install(TARGETS ddeconnectcore EXPORT kdeconnectLibraryTargets ${KDE_INSTALL_TARGETS_DEFAULT_ARGS} LIBRARY NAMELINK_SKIP)

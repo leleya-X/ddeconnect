@@ -33,7 +33,7 @@ void NotificationsPlugin::receivePacket(const NetworkPacket &np)
     if (np.get<bool>(QStringLiteral("isCancel"))) {
         QString id = np.get<QString>(QStringLiteral("id"));
         // cut off kdeconnect-android's prefix if there:
-        if (id.startsWith(QLatin1String("org.kde.kdeconnect_tp::")))
+        if (id.startsWith(QLatin1String("org.ddeconnect_tp::")))
             id = id.mid(id.indexOf(QLatin1String("::")) + 2);
         removeNotification(id);
         return;
@@ -184,7 +184,7 @@ QString NotificationsPlugin::newId()
 
 QString NotificationsPlugin::dbusPath() const
 {
-    return QLatin1String("/modules/kdeconnect/devices/%1/notifications").arg(device()->id());
+    return QLatin1String("/modules/ddeconnect/devices/%1/notifications").arg(device()->id());
 }
 
 #include "moc_notificationsplugin.cpp"

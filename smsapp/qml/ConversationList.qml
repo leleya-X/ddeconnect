@@ -11,7 +11,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kirigami.delegates as KirigamiDelegates
-import org.kde.kdeconnect.sms
+import org.ddeconnect.sms
 
 Kirigami.ScrollablePage
 {

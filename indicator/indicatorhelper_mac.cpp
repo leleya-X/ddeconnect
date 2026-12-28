@@ -44,18 +44,18 @@ int IndicatorHelper::startDaemon()
     int dbusStatus = DBusHelper::startDBusDaemon();
     if (dbusStatus) {
         QMessageBox::critical(nullptr,
-                              i18n("KDE Connect"),
+                              i18n("ddeconnect"),
                               i18n("Cannot connect to DBus\n"
-                                   "KDE Connect will quit"),
+                                   "ddeconnect will quit"),
                               QMessageBox::Abort,
                               QMessageBox::Abort);
         QApplication::exit(dbusStatus);
     }
 
-    // Start kdeconnectd, the daemon will not duplicate when there is already one
-    QString daemonPath = QCoreApplication::applicationDirPath() + QLatin1String("/kdeconnectd");
+    // Start ddeconnectd, the daemon will not duplicate when there is already one
+    QString daemonPath = QCoreApplication::applicationDirPath() + QLatin1String("/ddeconnectd");
     if (!QFile::exists(daemonPath)) {
-        QMessageBox::critical(nullptr, i18n("KDE Connect"), i18n("Cannot find kdeconnectd"), QMessageBox::Abort, QMessageBox::Abort);
+        QMessageBox::critical(nullptr, i18n("ddeconnect"), i18n("Cannot find ddeconnectd"), QMessageBox::Abort, QMessageBox::Abort);
         QApplication::exit(-10);
     }
     QProcess::startDetached(daemonPath);

@@ -9,7 +9,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-import org.kde.kdeconnect as KDEConnect
+import org.ddeconnect as KDEConnect
 
 QtObject {
     id: root

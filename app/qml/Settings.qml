@@ -6,8 +6,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard as FormCard
-import org.kde.kdeconnect
-import org.kde.kdeconnect.app
+import org.ddeconnect
+import org.ddeconnect.app
 
 FormCard.FormCardPage {
     title: i18nc("@title:window", "Settings")
@@ -51,11 +51,11 @@ FormCard.FormCardPage {
                 readonly property string linkProviderId: modelData.split('|')[0]
                 readonly property string displayName: switch (linkProviderId) {
                 case 'BluetoothLinkProvider':
-                    return i18nc("@info KDE Connect provider name", "Bluetooth")
+                    return i18nc("@info ddeconnect provider name", "Bluetooth")
                 case 'LoopbackLinkProvider':
-                    return i18nc("@info KDE Connect provider name", "Loopback")
+                    return i18nc("@info ddeconnect provider name", "Loopback")
                 case 'LanLinkProvider':
-                    return i18nc("@info KDE Connect provider name", "Network")
+                    return i18nc("@info ddeconnect provider name", "Network")
                 }
 
                 checked: modelData.split('|')[1] === 'enabled'
@@ -70,7 +70,7 @@ FormCard.FormCardPage {
         Layout.topMargin: Kirigami.Units.gridUnit
 
         FormCard.FormButtonDelegate {
-            text: i18n("About KDE Connect")
+            text: i18n("About ddeconnect")
             onClicked: applicationWindow().pageStack.layers.push(Qt.createComponent("org.kde.kirigamiaddons.formcard", "AboutPage"))
             icon.name: 'kdeconnect'
         }

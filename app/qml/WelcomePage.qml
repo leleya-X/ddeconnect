@@ -32,14 +32,14 @@ FormCard.FormCardPage {
     }
 
     Controls.Label {
-        text: i18nc("@info", "Make sure to install KDE Connect on your other devices.")
+        text: i18nc("@info", "Make sure to install ddeconnect on your other devices.")
         horizontalAlignment: Qt.AlignHCenter
 
         Layout.fillWidth: true
     }
 
     FormCard.FormHeader {
-        title: i18nc("@title:context", "KDE Connect Android App")
+        title: i18nc("@title:context", "ddeconnect Android App")
 
         Layout.topMargin: Kirigami.Units.gridUnit
     }
@@ -47,19 +47,19 @@ FormCard.FormCardPage {
     FormCard.FormCard {
         FormCard.FormButtonDelegate {
             text: i18nc("Android Application Store", "F-Droid")
-            onClicked: Qt.openUrlExternally("https://f-droid.org/repository/browse/?fdid=org.kde.kdeconnect_tp")
+            onClicked: Qt.openUrlExternally("https://f-droid.org/repository/browse/?fdid=org.ddeconnect_tp")
         }
 
         FormCard.FormDelegateSeparator {}
 
         FormCard.FormButtonDelegate {
             text: i18nc("Android Application Store", "Play Store")
-            onClicked: Qt.openUrlExternally("https://play.google.com/store/apps/details?id=org.kde.kdeconnect_tp")
+            onClicked: Qt.openUrlExternally("https://play.google.com/store/apps/details?id=org.ddeconnect_tp")
         }
     }
 
     FormCard.FormHeader {
-        title: i18nc("@title:context", "KDE Connect iOS App")
+        title: i18nc("@title:context", "ddeconnect iOS App")
     }
 
     FormCard.FormCard {
@@ -70,6 +70,6 @@ FormCard.FormCardPage {
     }
 
     FormCard.FormSectionText {
-        text: i18n("If you are having problems, visit the <a href=\"https://userbase.kde.org/KDEConnect\"><span style=\" text-decoration: underline;\">KDE Connect Community wiki</span></a> for help.")
+        text: i18n("If you are having problems, visit the <a href=\"https://userbase.kde.org/KDEConnect\"><span style=\" text-decoration: underline;\">ddeconnect Community wiki</span></a> for help.")
     }
 }

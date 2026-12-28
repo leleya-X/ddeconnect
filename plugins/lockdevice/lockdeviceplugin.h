@@ -19,7 +19,7 @@
 class LockDevicePlugin : public KdeConnectPlugin
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.device.lockdevice")
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.device.lockdevice")
     Q_PROPERTY(bool isLocked READ isLocked WRITE setLocked NOTIFY lockedChanged)
 
 public:

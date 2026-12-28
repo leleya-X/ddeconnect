@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
  */
 
-#include "kdeconnectdeclarativeplugin.h"
+#include "ddeconnectdeclarativeplugin.h"
 
 #include <QDBusPendingCall>
 #include <QDBusPendingReply>
@@ -99,7 +99,7 @@ void KdeConnectDeclarativePlugin::registerTypes(const char *uri)
     qmlRegisterSingletonType<DaemonDbusInterface>(uri, 1, 0, "DaemonDbusInterface", [](QQmlEngine *, QJSEngine *) -> QObject * {
         return new DaemonDbusInterface;
     });
-    qmlRegisterSingletonType<AbstractPointerLocker>("org.kde.kdeconnect", 1, 0, "PointerLocker", [](QQmlEngine *, QJSEngine *) -> QObject * {
+    qmlRegisterSingletonType<AbstractPointerLocker>("org.ddeconnect", 1, 0, "PointerLocker", [](QQmlEngine *, QJSEngine *) -> QObject * {
         AbstractPointerLocker *ret;
 #if defined(Q_OS_LINUX) || defined(Q_OS_FREEBSD)
         if (qGuiApp->platformName() == QLatin1String("wayland"))
@@ -143,4 +143,4 @@ void KdeConnectDeclarativePlugin::initializeEngine(QQmlEngine *engine, const cha
     engine->rootContext()->setContextProperty(QStringLiteral("DBusResponseWaiter"), DBusResponseWaiter::instance());
 }
 
-#include "moc_kdeconnectdeclarativeplugin.cpp"
+#include "moc_ddeconnectdeclarativeplugin.cpp"

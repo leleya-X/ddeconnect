@@ -14,7 +14,7 @@
 class FindThisDevicePlugin : public KdeConnectPlugin
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.device.findthisdevice")
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.device.findthisdevice")
 
 public:
     using KdeConnectPlugin::KdeConnectPlugin;

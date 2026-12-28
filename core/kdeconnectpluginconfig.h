@@ -13,7 +13,7 @@
 #include <QStringList>
 #include <QVariant>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 #include <memory>
 
 struct KdeConnectPluginConfigPrivate;

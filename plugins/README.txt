@@ -1,4 +1,4 @@
-Writing a plugin for KDE Connect
+Writing a plugin for ddeconnect
 =================================
 
 For the desktop client (this project):

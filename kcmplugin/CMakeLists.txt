@@ -3,7 +3,7 @@ add_definitions(-DTRANSLATION_DOMAIN=\"kdeconnect-core\")
 add_library(kdeconnectpluginkcm kdeconnectpluginkcm.cpp)
 target_link_libraries(kdeconnectpluginkcm
 PUBLIC
-    kdeconnectcore
+    ddeconnectcore
     KF6::KCMUtils
 PRIVATE
     Qt::DBus

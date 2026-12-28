@@ -1,7 +1,7 @@
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Test)
 
 set(kdeconnect_libraries
-    kdeconnectcore
+    ddeconnectcore
     kdeconnectinterfaces
     kdeconnectsmshelper
     kdeconnectversion

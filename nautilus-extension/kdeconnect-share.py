@@ -10,7 +10,7 @@
 __author__ = "Albert Vaca Cintora <albertvaka@gmail.com>"
 __version__ = "1.0"
 __appname__ = "kdeconnect-share"
-__app_disp_name__ = "Share files to your phone via KDE Connect"
+__app_disp_name__ = "Share files to your phone via ddeconnect"
 __website__ = "https://community.kde.org/KDEConnect"
 
 import gettext
@@ -27,7 +27,7 @@ except (IOError, OSError) as e:
     _ = i18n.gettext
 
 class KdeConnectShareExtension(GObject.GObject, Nautilus.MenuProvider):
-    """A context menu for sending files via KDE Connect."""
+    """A context menu for sending files via ddeconnect."""
 
     def refresh_devices_list(self, *args, **kwargs):
         try:
@@ -49,9 +49,9 @@ class KdeConnectShareExtension(GObject.GObject, Nautilus.MenuProvider):
             Gio.BusType.SESSION,
             Gio.DBusProxyFlags.NONE,
             None,
-            'org.kde.kdeconnect',
-            '/modules/kdeconnect',
-            'org.kde.kdeconnect.daemon',
+            'org.ddeconnect',
+            '/modules/ddeconnect',
+            'org.ddeconnect.daemon',
             None)
 
         connection = Gio.bus_get_sync(
@@ -59,9 +59,9 @@ class KdeConnectShareExtension(GObject.GObject, Nautilus.MenuProvider):
             None)
         connection.signal_subscribe(
             None,
-            'org.kde.kdeconnect.daemon',
+            'org.ddeconnect.daemon',
             'deviceListChanged',
-            "/modules/kdeconnect",
+            "/modules/ddeconnect",
             None,
             Gio.DBusSignalFlags.NONE,
             partial(self.refresh_devices_list, self),
@@ -74,9 +74,9 @@ class KdeConnectShareExtension(GObject.GObject, Nautilus.MenuProvider):
             Gio.BusType.SESSION,
             Gio.DBusProxyFlags.NONE,
             None,
-            'org.kde.kdeconnect',
-            '/modules/kdeconnect/devices/'+deviceId+'/share',
-            'org.kde.kdeconnect.device.share',
+            'org.ddeconnect',
+            '/modules/ddeconnect/devices/'+deviceId+'/share',
+            'org.ddeconnect.device.share',
             None)
 
         for file in files:
@@ -102,14 +102,14 @@ class KdeConnectShareExtension(GObject.GObject, Nautilus.MenuProvider):
             deviceId, deviceName = list(devices.items())[0]
             item = Nautilus.MenuItem(
                         name='KdeConnectShareExtension::Devices::' + deviceId,
-                        label=_("Send to %s via KDE Connect") % deviceName,
+                        label=_("Send to %s via ddeconnect") % deviceName,
                     )
             item.connect('activate', self.send_files, files, deviceId)
             return item,
         else:
             menu = Nautilus.MenuItem(
                 name='KdeConnectShareExtension::Devices',
-                label=_('Send via KDE Connect'),
+                label=_('Send via ddeconnect'),
             )
             submenu = Nautilus.Menu()
             menu.set_submenu(submenu)

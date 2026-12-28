@@ -17,7 +17,7 @@ class KJobTrackerInterface;
 class DesktopDaemon : public Daemon
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.daemon")
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.daemon")
 public:
     DesktopDaemon(QObject *parent = nullptr);
 

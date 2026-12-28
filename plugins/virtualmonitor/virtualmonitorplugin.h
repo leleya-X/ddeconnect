@@ -19,7 +19,7 @@ class QProcess;
 class VirtualMonitorPlugin : public KdeConnectPlugin
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.device.virtualmonitor")
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.device.virtualmonitor")
     Q_PROPERTY(bool hasRemoteVncClient READ hasRemoteVncClient CONSTANT)
     Q_PROPERTY(bool isVirtualMonitorAvailable READ isVirtualMonitorAvailable CONSTANT)
 

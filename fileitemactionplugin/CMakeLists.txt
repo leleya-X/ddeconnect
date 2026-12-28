@@ -12,6 +12,6 @@ target_link_libraries(
     KF6::KIOWidgets
     KF6::I18n
     kdeconnectinterfaces
-    kdeconnectcore
+    ddeconnectcore
 )
 install(TARGETS kdeconnectfileitemaction DESTINATION ${KDE_INSTALL_PLUGINDIR}/kf6/kfileitemaction)

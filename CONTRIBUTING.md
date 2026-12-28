@@ -1,9 +1,14 @@
-To file bugs, use the [kde bugtracker](https://bugs.kde.org/describecomponents.cgi?product=kdeconnect).
+# Contributing to ddeconnect
 
-To request features, join the discussion on the [mailing list](https://mail.kde.org/mailman/listinfo/kdeconnect) or [Telegram channel](https://t.me/joinchat/AOS6gA37orb2dZCLhqbZjg).
+ddeconnect source and issue tracker: https://github.com/leleya-X/ddeconnect
 
-Patches should be submitted to [KDE Connect's GitLab](https://invent.kde.org/network/kdeconnect-kde).
+ddeconnect is device-protocol compatible with KDE Connect. Changes that touch the
+device protocol must preserve the compatibility identifiers described in
+[README.md](README.md) and [DDE-PORT.md](DDE-PORT.md).
 
-A tutorial on how to build KDE Connect using KDevelop can be found [here](https://nicolasfella.wordpress.com/2018/03/30/building-kde-connect/).
+The upstream KDE Connect source is available at
+https://invent.kde.org/network/kdeconnect-kde. KDE Connect copyright and license
+notices are retained as required by the license.
 
-Patches should contain only one change, so if you fix a bug and some whitespace errors please do that in separate patches.
+Patches should contain only one change, so if you fix a bug and some whitespace
+errors please do that in separate patches.

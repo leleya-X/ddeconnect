@@ -8,7 +8,7 @@
 
 #include <QObject>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 class KDECONNECTCORE_EXPORT OpenConfig : public QObject
 {

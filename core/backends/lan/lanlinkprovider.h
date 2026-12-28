@@ -15,7 +15,7 @@
 #include <QUdpSocket>
 
 #include "backends/linkprovider.h"
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 #include "landevicelink.h"
 #include "server.h"
 #ifdef KDECONNECT_MDNS

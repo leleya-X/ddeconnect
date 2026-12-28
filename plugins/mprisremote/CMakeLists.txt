@@ -8,7 +8,7 @@ target_sources(kdeconnect_mprisremote PRIVATE
     mprisremoteplayermediaplayer2player.cpp
 )
 target_link_libraries(kdeconnect_mprisremote
-    kdeconnectcore
+    ddeconnectcore
     Qt::DBus
     Qt::Core # for hash
 )

@@ -43,7 +43,7 @@ ecm_qt_declare_logging_category(kdeconnect-indicator
 
 target_include_directories(kdeconnect-indicator PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/systray_actions)
 
-target_link_libraries(kdeconnect-indicator Qt::Widgets Qt::QuickControls2 KF6::CoreAddons KF6::I18n KF6::Notifications KF6::DBusAddons KF6::KCMUtils KF6::Crash kdeconnectinterfaces kdeconnectcore kdeconnectversion)
+target_link_libraries(kdeconnect-indicator Qt::Widgets Qt::QuickControls2 KF6::CoreAddons KF6::I18n KF6::Notifications KF6::DBusAddons KF6::KCMUtils KF6::Crash kdeconnectinterfaces ddeconnectcore kdeconnectversion)
 
 if (WIN32)
     target_link_libraries(kdeconnect-indicator windowsapp)
@@ -57,11 +57,11 @@ target_link_libraries(kdeconnect-indicator "-framework AppKit")
 # Apple app package
 set_target_properties(kdeconnect-indicator PROPERTIES MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/Info.plist)
 set_target_properties(kdeconnect-indicator PROPERTIES
-    MACOSX_BUNDLE_BUNDLE_NAME "KDE Connect"
+    MACOSX_BUNDLE_BUNDLE_NAME "ddeconnect"
     MACOSX_BUNDLE_LONG_VERSION_STRING "${KDECONNECT_VERSION_STRING}"
     MACOSX_BUNDLE_SHORT_VERSION_STRING "${KDECONNECT_VERSION_MAJOR}.${KDECONNECT_VERSION_MINOR}.${KDECONNECT_VERSION_PATCH}"
-    MACOSX_BUNDLE_GUI_IDENTIFIER "org.kde.kdeconnect")
+    MACOSX_BUNDLE_GUI_IDENTIFIER "org.ddeconnect")
 endif()
 
 install(TARGETS kdeconnect-indicator ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
-install(PROGRAMS org.kde.kdeconnect.nonplasma.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(PROGRAMS org.ddeconnect.nonplasma.desktop DESTINATION ${KDE_INSTALL_APPDIR})

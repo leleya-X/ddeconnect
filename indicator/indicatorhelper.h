@@ -19,7 +19,7 @@
 namespace processes
 {
 const QString dbus_daemon = QStringLiteral("dbus-daemon.exe");
-const QString kdeconnect_daemon = QStringLiteral("kdeconnectd.exe");
+const QString kdeconnect_daemon = QStringLiteral("ddeconnectd.exe");
 const QString kdeconnect_app = QStringLiteral("kdeconnect-app.exe");
 const QString kdeconnect_handler = QStringLiteral("kdeconnect-handler.exe");
 const QString kdeconnect_settings = QStringLiteral("kdeconnect-settings.exe");
@@ -45,10 +45,10 @@ public:
 
 private:
 #ifdef Q_OS_WIN
-    QProcess kdeconnectd;
+    QProcess ddeconnectd;
 
     /**
-     * Terminate processes of KDE Connect like kdeconnectd.exe and dbus-daemon.exe
+     * Terminate processes of ddeconnect like ddeconnectd.exe and dbus-daemon.exe
      *
      * @return True if termination was successful, false otherwise
      */

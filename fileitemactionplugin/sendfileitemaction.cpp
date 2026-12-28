@@ -57,9 +57,9 @@ QList<QAction *> SendFileItemAction::actions(const KFileItemListProperties &file
         const QList<QUrl> urls = fileItemInfos.urlList();
         connect(action, &QAction::triggered, this, [id, urls]() {
             for (const QUrl &url : urls) {
-                QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kdeconnect"),
-                                                                  QLatin1String("/modules/kdeconnect/devices/%1/share").arg(id),
-                                                                  QStringLiteral("org.kde.kdeconnect.device.share"),
+                QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.ddeconnect"),
+                                                                  QLatin1String("/modules/ddeconnect/devices/%1/share").arg(id),
+                                                                  QStringLiteral("org.ddeconnect.device.share"),
                                                                   QStringLiteral("shareUrl"));
                 msg.setArguments(QVariantList{url.toString()});
                 QDBusConnection::sessionBus().asyncCall(msg);
@@ -69,14 +69,14 @@ QList<QAction *> SendFileItemAction::actions(const KFileItemListProperties &file
     }
 
     if (actions.count() > 1) {
-        QAction *menuAction = new QAction(QIcon::fromTheme(QStringLiteral("kdeconnect")), i18n("Send via KDE Connect"), parentWidget);
+        QAction *menuAction = new QAction(QIcon::fromTheme(QStringLiteral("kdeconnect")), i18n("Send via ddeconnect"), parentWidget);
         QMenu *menu = new QMenu(parentWidget);
         menu->addActions(actions);
         menuAction->setMenu(menu);
         return QList<QAction *>() << menuAction;
     } else {
         if (actions.count() == 1) {
-            actions.first()->setText(i18n("Send to '%1' via KDE Connect", actions.first()->text()));
+            actions.first()->setText(i18n("Send to '%1' via ddeconnect", actions.first()->text()));
         }
         return actions;
     }

@@ -10,7 +10,7 @@ import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import QtQuick.Dialogs
-import org.kde.kdeconnect.sms
+import org.ddeconnect.sms
 
 ColumnLayout {
     id: root

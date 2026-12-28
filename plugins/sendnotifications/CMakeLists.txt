@@ -7,7 +7,7 @@ target_sources(kdeconnect_sendnotifications PRIVATE
 )
 
 target_link_libraries(kdeconnect_sendnotifications
-    kdeconnectcore
+    ddeconnectcore
     KF6::I18n
     Qt::Gui
     KF6::IconThemes
@@ -34,7 +34,7 @@ target_sources(kdeconnect_sendnotifications_config PRIVATE
 )
 
 target_link_libraries(kdeconnect_sendnotifications_config
-    kdeconnectcore
+    ddeconnectcore
     kdeconnectpluginkcm
     KF6::I18n
     KF6::KCMUtils

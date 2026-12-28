@@ -6,7 +6,7 @@ else ()
     target_sources(kdeconnect_lockdevice PRIVATE lockdeviceplugin.cpp)
 endif()
 target_link_libraries(kdeconnect_lockdevice
-    kdeconnectcore
+    ddeconnectcore
     kdeconnectinterfaces
     Qt::DBus
     KF6::I18n

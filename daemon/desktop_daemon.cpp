@@ -33,7 +33,7 @@ void DesktopDaemon::askPairingConfirmation(Device *device)
     QTimer::singleShot(PairingHandler::pairingTimeoutMsec, notification, &KNotification::close);
     notification->setIconName(QStringLiteral("dialog-information"));
     notification->setComponentName(QStringLiteral("kdeconnect"));
-    notification->setTitle(QStringLiteral("KDE Connect"));
+    notification->setTitle(QStringLiteral("ddeconnect"));
     notification->setText(i18n("Pairing request from %1\nKey: %2", device->name().toHtmlEscaped(), device->verificationKey()));
     QString deviceId = device->id();
     auto openSettings = [deviceId, notification] {

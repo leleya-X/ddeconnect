@@ -9,7 +9,7 @@ add_executable(kdeconnect-handler kdeconnect-handler.cpp ${telhandler_SRCS} ${kd
 
 target_link_libraries(kdeconnect-handler
     kdeconnectinterfaces
-    kdeconnectcore
+    ddeconnectcore
     kdeconnectversion
     Qt::Widgets
     Qt::QuickControls2
@@ -24,4 +24,4 @@ target_link_libraries(kdeconnect-handler
 )
 
 install(TARGETS kdeconnect-handler ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
-install(PROGRAMS org.kde.kdeconnect.handler.desktop DESTINATION ${KDE_INSTALL_APPDIR} )
+install(PROGRAMS org.ddeconnect.handler.desktop DESTINATION ${KDE_INSTALL_APPDIR} )

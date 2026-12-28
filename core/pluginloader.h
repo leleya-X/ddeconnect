@@ -13,7 +13,7 @@
 
 #include <KPluginMetaData>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 class Device;
 class KdeConnectPlugin;

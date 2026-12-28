@@ -47,7 +47,7 @@ int main(int argc, char *argv[])
     KLocalizedString::setApplicationDomain("kdeconnect-sms");
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral("kdeconnect")));
     KAboutData aboutData(QStringLiteral("kdeconnect.sms"),
-                         i18n("KDE Connect SMS"),
+                         i18n("ddeconnect SMS"),
                          QStringLiteral(KDECONNECT_VERSION_STRING),
                          i18n("SMS Instant Messaging"),
                          KAboutLicense::GPL_V3,
@@ -103,18 +103,18 @@ int main(int argc, char *argv[])
         Q_EMIT data.initialMessageChanged();
     });
 
-    qmlRegisterType<ConversationsSortFilterProxyModel>("org.kde.kdeconnect.sms", 1, 0, "QSortFilterProxyModel");
-    qmlRegisterType<ConversationModel>("org.kde.kdeconnect.sms", 1, 0, "ConversationModel");
-    qmlRegisterType<ConversationListModel>("org.kde.kdeconnect.sms", 1, 0, "ConversationListModel");
+    qmlRegisterType<ConversationsSortFilterProxyModel>("org.ddeconnect.sms", 1, 0, "QSortFilterProxyModel");
+    qmlRegisterType<ConversationModel>("org.ddeconnect.sms", 1, 0, "ConversationModel");
+    qmlRegisterType<ConversationListModel>("org.ddeconnect.sms", 1, 0, "ConversationListModel");
 
-    qmlRegisterSingletonType<SmsHelper>("org.kde.kdeconnect.sms", 1, 0, "SmsHelper", SmsHelper::singletonProvider);
+    qmlRegisterSingletonType<SmsHelper>("org.ddeconnect.sms", 1, 0, "SmsHelper", SmsHelper::singletonProvider);
 
-    qmlRegisterSingletonInstance<AppData>("org.kde.kdeconnect.sms", 1, 0, "AppData", &data);
+    qmlRegisterSingletonInstance<AppData>("org.ddeconnect.sms", 1, 0, "AppData", &data);
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
     engine.addImageProvider(QStringLiteral("thumbnailsProvider"), new ThumbnailsProvider);
-    engine.loadFromModule("org.kde.kdeconnect.sms", "Main");
+    engine.loadFromModule("org.ddeconnect.sms", "Main");
 
     return app.exec();
 }

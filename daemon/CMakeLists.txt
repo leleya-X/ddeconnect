@@ -1,13 +1,13 @@
 add_definitions(-DTRANSLATION_DOMAIN="kdeconnect-kded")
 
-add_executable(kdeconnectd kdeconnectd.cpp desktop_daemon.cpp ${CMAKE_SOURCE_DIR}/icons/custom_icons.qrc)
-ecm_qt_declare_logging_category(kdeconnectd
-    HEADER kdeconnectd_debug.h
-    IDENTIFIER KDECONNECT_DAEMON CATEGORY_NAME kdeconnect.daemon
+add_executable(ddeconnectd ddeconnectd.cpp desktop_daemon.cpp ${CMAKE_SOURCE_DIR}/icons/custom_icons.qrc)
+ecm_qt_declare_logging_category(ddeconnectd
+    HEADER ddeconnectd_debug.h
+    IDENTIFIER KDECONNECT_DAEMON CATEGORY_NAME ddeconnect.daemon
     DEFAULT_SEVERITY Warning
     EXPORT kdeconnect-kde DESCRIPTION "kdeconnect (daemon)")
-target_link_libraries(kdeconnectd
-    kdeconnectcore
+target_link_libraries(ddeconnectd
+    ddeconnectcore
     kdeconnectversion
     KF6::ColorScheme
     KF6::KIOWidgets
@@ -18,16 +18,16 @@ target_link_libraries(kdeconnectd
     KF6::Crash
     Qt::Widgets)
 
-ecm_mark_nongui_executable(kdeconnectd)
+ecm_mark_nongui_executable(ddeconnectd)
 
-configure_file(org.kde.kdeconnect.daemon.desktop.cmake ${CMAKE_CURRENT_BINARY_DIR}/org.kde.kdeconnect.daemon.desktop)
+configure_file(org.ddeconnect.daemon.desktop.cmake ${CMAKE_CURRENT_BINARY_DIR}/org.ddeconnect.daemon.desktop)
 
 if (UNIX AND NOT APPLE)
-    set(kdeconnectd_prefix "${KDE_INSTALL_FULL_BINDIR}/")
+    set(ddeconnectd_prefix "${KDE_INSTALL_FULL_BINDIR}/")
 endif()
-configure_file(org.kde.kdeconnect.service.in ${CMAKE_CURRENT_BINARY_DIR}/org.kde.kdeconnect.service)
+configure_file(org.ddeconnect.service.in ${CMAKE_CURRENT_BINARY_DIR}/org.ddeconnect.service)
 
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.kdeconnect.daemon.desktop DESTINATION ${KDE_INSTALL_AUTOSTARTDIR})
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.kdeconnect.daemon.desktop DESTINATION ${KDE_INSTALL_APPDIR})
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.kdeconnect.service DESTINATION ${KDE_INSTALL_DBUSSERVICEDIR})
-install(TARGETS kdeconnectd ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.ddeconnect.daemon.desktop DESTINATION ${KDE_INSTALL_AUTOSTARTDIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.ddeconnect.daemon.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.ddeconnect.service DESTINATION ${KDE_INSTALL_DBUSSERVICEDIR})
+install(TARGETS ddeconnectd ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

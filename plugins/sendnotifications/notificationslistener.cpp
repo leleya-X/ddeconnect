@@ -40,13 +40,13 @@ void NotificationsListener::setTranslatedAppName()
     if (filePath.isEmpty()) {
         qCDebug(KDECONNECT_PLUGIN_SENDNOTIFICATIONS)
             << "Couldn't find kdeconnect.notifyrc to hide kdeconnect notifications on the devices. Using default name.";
-        m_translatedAppName = QStringLiteral("KDE Connect");
+        m_translatedAppName = QStringLiteral("ddeconnect");
         return;
     }
 
     KConfig config(filePath, KConfig::OpenFlag::SimpleConfig);
     KConfigGroup globalgroup(&config, QStringLiteral("Global"));
-    m_translatedAppName = globalgroup.readEntry(QStringLiteral("Name"), QStringLiteral("KDE Connect"));
+    m_translatedAppName = globalgroup.readEntry(QStringLiteral("Name"), QStringLiteral("ddeconnect"));
 }
 
 void NotificationsListener::loadApplications()

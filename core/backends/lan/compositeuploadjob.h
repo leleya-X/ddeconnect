@@ -7,7 +7,7 @@
 #ifndef COMPOSITEUPLOADJOB_H
 #define COMPOSITEUPLOADJOB_H
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 #include "server.h"
 #include "uploadjob.h"
 #include <KCompositeJob>

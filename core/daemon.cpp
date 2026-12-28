@@ -67,8 +67,8 @@ void Daemon::init()
     // the absolute minimum amount of blocking on logon/autostart
 
     qDBusRegisterMetaType<QMap<QString, QString>>();
-    QDBusConnection::sessionBus().registerService(QStringLiteral("org.kde.kdeconnect"));
-    QDBusConnection::sessionBus().registerObject(QStringLiteral("/modules/kdeconnect"), this, QDBusConnection::ExportScriptableContents);
+    QDBusConnection::sessionBus().registerService(QStringLiteral("org.ddeconnect"));
+    QDBusConnection::sessionBus().registerObject(QStringLiteral("/modules/ddeconnect"), this, QDBusConnection::ExportScriptableContents);
 
     qCDebug(KDECONNECT_CORE) << "DBus registration complete";
 

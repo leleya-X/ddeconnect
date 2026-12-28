@@ -76,7 +76,7 @@ void SftpPlugin::receivePacket(const NetworkPacket &np)
 
     if (!QDesktopServices::openUrl(QUrl(url_string))) {
         QMessageBox::critical(nullptr,
-                              i18n("KDE Connect"),
+                              i18n("ddeconnect"),
                               i18n("Cannot handle SFTP protocol. Apologies for the inconvenience"),
                               QMessageBox::Abort,
                               QMessageBox::Abort);

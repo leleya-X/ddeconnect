@@ -44,7 +44,7 @@ void IndicatorHelper::iconPathHook()
 
 int IndicatorHelper::startDaemon()
 {
-    kdeconnectd.start(processes::kdeconnect_daemon, QStringList());
+    ddeconnectd.start(processes::kdeconnect_daemon, QStringList());
     return 0;
 }
 

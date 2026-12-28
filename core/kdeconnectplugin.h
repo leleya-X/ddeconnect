@@ -11,7 +11,7 @@
 #include <QVariantList>
 
 #include "device.h"
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 #include "kdeconnectpluginconfig.h"
 #include "networkpacket.h"
 

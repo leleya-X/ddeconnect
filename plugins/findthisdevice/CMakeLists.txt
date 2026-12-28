@@ -1,7 +1,7 @@
 # Target kdeconnect_findthisdevice_qmlhelper
 
 ecm_add_qml_module(kdeconnect_findthisdevice_qmlhelper
-    URI "org.kde.kdeconnect.private.findthisdevice"
+    URI "org.ddeconnect.private.findthisdevice"
     GENERATE_PLUGIN_SOURCE
 )
 
@@ -18,7 +18,7 @@ ecm_finalize_qml_module(kdeconnect_findthisdevice_qmlhelper DESTINATION ${KDE_IN
 kdeconnect_add_plugin(kdeconnect_findthisdevice SOURCES findthisdeviceplugin.cpp findthisdevicehelper.cpp)
 
 target_link_libraries(kdeconnect_findthisdevice
-    kdeconnectcore
+    ddeconnectcore
     Qt::Core
     Qt::Multimedia
     Qt::DBus

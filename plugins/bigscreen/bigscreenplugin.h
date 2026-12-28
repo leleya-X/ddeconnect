@@ -14,7 +14,7 @@
 class BigscreenPlugin : public KdeConnectPlugin
 {
     Q_OBJECT
-    Q_CLASSINFO("D-Bus Interface", "org.kde.kdeconnect.device.bigscreen")
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.device.bigscreen")
 
 public:
     using KdeConnectPlugin::KdeConnectPlugin;

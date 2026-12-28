@@ -3,7 +3,7 @@
 
 # Function to create the plugin and generate a logging category for it
 function(kdeconnect_add_plugin plugin_name)
-    kcoreaddons_add_plugin(${plugin_name} ${ARGN} INSTALL_NAMESPACE kdeconnect)
+    kcoreaddons_add_plugin(${plugin_name} ${ARGN} INSTALL_NAMESPACE ddeconnect)
 
     string(REPLACE "kdeconnect_" "" PlUGIN_WITHOUT_PREFIX "${plugin_name}") # For the file name and description, we don't want this
     string(TOUPPER "${PlUGIN_WITHOUT_PREFIX}" PLUGIN_UPPER) # The identifier is all capy
@@ -15,6 +15,6 @@ function(kdeconnect_add_plugin plugin_name)
 endfunction()
 
 function(kdeconnect_add_kcm plugin)
-    kcoreaddons_add_plugin(${plugin} ${ARGN} INSTALL_NAMESPACE kdeconnect/kcms)
+    kcoreaddons_add_plugin(${plugin} ${ARGN} INSTALL_NAMESPACE ddeconnect/kcms)
     install(FILES "${plugin}.qml" DESTINATION ${KDE_INSTALL_DATADIR}/kdeconnect)
 endfunction()

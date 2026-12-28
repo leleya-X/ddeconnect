@@ -6,7 +6,7 @@
 
 #pragma once
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 #include <QObject>
 
 class KDECONNECTCORE_EXPORT NotificationServerInfo : public QObject

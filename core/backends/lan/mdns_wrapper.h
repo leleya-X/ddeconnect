@@ -14,7 +14,7 @@
 #include <QString>
 #include <QVector>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 /**
  * A Qt wrapper for the mdns.h header-only library

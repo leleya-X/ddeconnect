@@ -43,7 +43,7 @@ add_executable(kdeconnect-sms
     ${kdeconnect_custom_icons_SRCS}
 )
 
-ecm_add_qml_module(kdeconnect-sms URI org.kde.kdeconnect.sms)
+ecm_add_qml_module(kdeconnect-sms URI org.ddeconnect.sms)
 
 ecm_target_qml_sources(kdeconnect-sms SOURCES
     qml/Main.qml
@@ -71,4 +71,4 @@ target_link_libraries(kdeconnect-sms PRIVATE
     )
 
 install(TARGETS kdeconnect-sms ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
-install(PROGRAMS org.kde.kdeconnect.sms.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(PROGRAMS org.ddeconnect.sms.desktop DESTINATION ${KDE_INSTALL_APPDIR})

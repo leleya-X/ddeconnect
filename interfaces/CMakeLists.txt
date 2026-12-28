@@ -41,7 +41,7 @@ set(interfaces_SRC
     commandsmodel.cpp
 )
 
-# KDE Connect interfaces
+# ddeconnect interfaces
 geninterface(${PROJECT_SOURCE_DIR}/core/daemon.h generated/daemoninterface)
 geninterface(${PROJECT_SOURCE_DIR}/core/device.h generated/deviceinterface)
 geninterface(${PROJECT_SOURCE_DIR}/plugins/battery/batteryplugin.h generated/batteryinterface)
@@ -104,9 +104,9 @@ LINK_PUBLIC
     Qt::DBus
     KF6::ConfigCore
 LINK_PRIVATE
-    kdeconnectcore
+    ddeconnectcore
     KF6::I18n
-    kdeconnectcore
+    ddeconnectcore
     KF6::CoreAddons
 )
 

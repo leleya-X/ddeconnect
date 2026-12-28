@@ -26,7 +26,7 @@ add_executable(kdeconnect-app
     ${kdeconnect_custom_icons_SRCS}
 )
 
-ecm_add_qml_module(kdeconnect-app URI org.kde.kdeconnect.app)
+ecm_add_qml_module(kdeconnect-app URI org.ddeconnect.app)
 
 ecm_target_qml_sources(kdeconnect-app SOURCES
     qml/Main.qml
@@ -46,4 +46,4 @@ ecm_target_qml_sources(kdeconnect-app SOURCES
 target_link_libraries(kdeconnect-app PRIVATE Qt::Quick Qt::QuickControls2 Qt::Widgets KF6::CoreAddons KF6::I18n KF6::KCMUtils KF6::Crash KF6::ItemModels)
 
 install(TARGETS kdeconnect-app ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
-install(PROGRAMS org.kde.kdeconnect.app.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(PROGRAMS org.ddeconnect.app.desktop DESTINATION ${KDE_INSTALL_APPDIR})

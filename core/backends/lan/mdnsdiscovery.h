@@ -9,7 +9,7 @@
 
 #include <QObject>
 
-#include "kdeconnectcore_export.h"
+#include "ddeconnectcore_export.h"
 
 #include "mdns_wrapper.h"
 

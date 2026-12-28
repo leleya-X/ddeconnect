@@ -9,7 +9,7 @@
 
 class QTimer;
 
-class KdeConnectBridge : public QObject
+class DdeConnectBridge : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(bool active READ active WRITE setActive NOTIFY activeChanged)
@@ -18,7 +18,7 @@ class KdeConnectBridge : public QObject
     Q_PROPERTY(QVariantList devices READ devices NOTIFY devicesChanged)
 
 public:
-    explicit KdeConnectBridge(QObject *parent = nullptr);
+    explicit DdeConnectBridge(QObject *parent = nullptr);
 
     bool active() const { return m_active; }
     void setActive(bool active);

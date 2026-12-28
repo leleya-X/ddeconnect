@@ -21,7 +21,7 @@ FileTransferJob::FileTransferJob(const NetworkPacket *np, const QUrl &destinatio
     : KJob()
     , m_origin(np->payload())
     , m_reply(nullptr)
-    , m_from(QStringLiteral("KDE Connect"))
+    , m_from(QStringLiteral("ddeconnect"))
     , m_destination(destination)
     , m_written(0)
     , m_size(np->payloadSize())

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include "kdeconnectbridge.h"
+#include "ddeconnectbridge.h"
 
 #include <QCoreApplication>
 #include <QDebug>
@@ -11,13 +11,13 @@
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
-    KdeConnectBridge bridge;
+    DdeConnectBridge bridge;
 
-    QObject::connect(&bridge, &KdeConnectBridge::readyChanged, &app,
+    QObject::connect(&bridge, &DdeConnectBridge::readyChanged, &app,
                      [&bridge]() { qInfo() << "ready" << bridge.ready(); });
-    QObject::connect(&bridge, &KdeConnectBridge::availableChanged, &app,
+    QObject::connect(&bridge, &DdeConnectBridge::availableChanged, &app,
                      [&bridge]() { qInfo() << "available" << bridge.available(); });
-    QObject::connect(&bridge, &KdeConnectBridge::devicesChanged, &app,
+    QObject::connect(&bridge, &DdeConnectBridge::devicesChanged, &app,
                      [&bridge]() {
                          QJsonArray array;
                          for (const QVariant &device : bridge.devices())
@@ -26,7 +26,7 @@ int main(int argc, char **argv)
                                  << "devices"
                                  << QJsonDocument(array).toJson(QJsonDocument::Compact);
                      });
-    QObject::connect(&bridge, &KdeConnectBridge::actionMessage, &app,
+    QObject::connect(&bridge, &DdeConnectBridge::actionMessage, &app,
                      [](const QString &message, bool success) {
                          qInfo().noquote() << (success ? "action ok:" : "action error:")
                                            << message;
