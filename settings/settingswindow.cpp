@@ -79,9 +79,6 @@ SettingsWindow::SettingsWindow(DWidget *parent)
         bar->setTitle(QStringLiteral("ddeconnect 设置"));
         bar->setIcon(windowIcon);
     }
-    setMinimumSize(900, 560);
-    resize(1040, 720);
-
     m_pluginMetadata = KPluginMetaData::findPlugins(QStringLiteral("ddeconnect"));
 
     m_daemon = new DaemonDbusInterface(this);
@@ -128,15 +125,12 @@ void SettingsWindow::buildUi()
 {
     auto *sidebar = new DWidget(this);
     auto *sidebarLayout = new QVBoxLayout(sidebar);
-    sidebarLayout->setContentsMargins(16, 14, 16, 14);
-    sidebarLayout->setSpacing(8);
 
     auto *localNameTitle = new DLabel(QStringLiteral("本机名称"), sidebar);
     localNameTitle->setTextFormat(Qt::PlainText);
     sidebarLayout->addWidget(localNameTitle);
 
     auto *nameRow = new QHBoxLayout;
-    nameRow->setSpacing(6);
 
     m_announcedNameLabel = new DLabel(sidebar);
     m_announcedNameLabel->setTextFormat(Qt::PlainText);
@@ -167,7 +161,6 @@ void SettingsWindow::buildUi()
     m_deviceModel = new QStandardItemModel(this);
     m_deviceList = new DListView(sidebar);
     m_deviceList->setModel(m_deviceModel);
-    m_deviceList->setIconSize(QSize(24, 24));
     m_deviceList->setSelectionMode(DListView::SingleSelection);
     m_deviceList->setEditTriggers(DListView::NoEditTriggers);
     m_deviceList->setFrameShape(DFrame::NoFrame);
@@ -194,10 +187,8 @@ void SettingsWindow::buildUi()
     sidebarLayout->addWidget(m_refreshButton);
 
     setSidebarWidget(sidebar);
-    setSidebarWidth(250);
+    setSidebarWidth(sidebar->sizeHint().width());
     setSidebarVisible(true);
-    setTranslucentBackground(false);
-    setAttribute(Qt::WA_TranslucentBackground, false);
 
     m_stack = new DStackedWidget(this);
     m_stack->setBackgroundRole(DPalette::Window);
@@ -207,7 +198,6 @@ void SettingsWindow::buildUi()
     noDevicePage->setBackgroundRole(DPalette::Window);
     noDevicePage->setAutoFillBackground(true);
     auto *noDeviceLayout = new QVBoxLayout(noDevicePage);
-    noDeviceLayout->setContentsMargins(40, 40, 40, 40);
     noDeviceLayout->addStretch();
 
     auto *noDeviceLabel = new DLabel(noDevicePage);
@@ -226,11 +216,8 @@ void SettingsWindow::buildUi()
     devicePage->setBackgroundRole(DPalette::Window);
     devicePage->setAutoFillBackground(true);
     auto *deviceLayout = new QVBoxLayout(devicePage);
-    deviceLayout->setContentsMargins(28, 24, 28, 24);
-    deviceLayout->setSpacing(10);
 
     auto *deviceHeader = new QHBoxLayout;
-    deviceHeader->setSpacing(10);
     m_deviceNameLabel = new DLabel(devicePage);
     m_deviceNameLabel->setTextFormat(Qt::PlainText);
     m_deviceNameLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
@@ -244,7 +231,6 @@ void SettingsWindow::buildUi()
     deviceLayout->addLayout(deviceHeader);
 
     auto *pairLayout = new QHBoxLayout;
-    pairLayout->setSpacing(8);
     m_pairButton = new DPushButton(QStringLiteral("配对"), devicePage);
     m_unpairButton = new DPushButton(QStringLiteral("解除配对"), devicePage);
     m_acceptButton = new DPushButton(QStringLiteral("接受"), devicePage);
@@ -269,7 +255,6 @@ void SettingsWindow::buildUi()
     m_pairingProgress = new DProgressBar(devicePage);
     m_pairingProgress->setRange(0, 0);
     m_pairingProgress->setTextVisible(false);
-    m_pairingProgress->setFixedHeight(6);
     m_pairingProgress->hide();
     deviceLayout->addWidget(m_pairingProgress);
 
@@ -287,7 +272,6 @@ void SettingsWindow::buildUi()
     m_pluginModel = new QStandardItemModel(this);
     m_pluginList = new DListView(devicePage);
     m_pluginList->setModel(m_pluginModel);
-    m_pluginList->setIconSize(QSize(24, 24));
     m_pluginList->setSelectionMode(DListView::SingleSelection);
     m_pluginList->setEditTriggers(DListView::NoEditTriggers);
     m_pluginList->setFrameShape(DFrame::NoFrame);
@@ -595,13 +579,11 @@ void SettingsWindow::updateLinkProviders(const QStringList &providers)
         item->setCheckState(parts.at(1) == QLatin1String("enabled") ? Qt::Checked : Qt::Unchecked);
         m_linkProvidersModel->appendRow(item);
     }
-    int rowHeight = 36;
-    if (m_linkProvidersModel->rowCount() > 0) {
-        const int hint = m_linkProvidersList->sizeHintForIndex(m_linkProvidersModel->index(0, 0)).height();
-        if (hint > 0)
-            rowHeight = hint;
-    }
-    m_linkProvidersList->setFixedHeight(m_linkProvidersModel->rowCount() * rowHeight + 8);
+    int rowHeight = 0;
+    if (m_linkProvidersModel->rowCount() > 0)
+        rowHeight = m_linkProvidersList->sizeHintForIndex(m_linkProvidersModel->index(0, 0)).height();
+    if (rowHeight > 0)
+        m_linkProvidersList->setFixedHeight(m_linkProvidersModel->rowCount() * rowHeight + 2 * m_linkProvidersList->frameWidth());
     m_updatingLinkProviders = false;
 }
 

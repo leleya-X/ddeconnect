@@ -157,8 +157,6 @@ public:
         , m_mode(mode)
     {
         auto *layout = new QHBoxLayout(this);
-        layout->setContentsMargins(0, 0, 0, 0);
-        layout->setSpacing(6);
         m_edit = new DLineEdit(this);
         layout->addWidget(m_edit, 1);
         m_button = new DPushButton(QStringLiteral("浏览…"), this);
@@ -219,7 +217,6 @@ public:
         : PluginConfigPage(config, parent)
     {
         auto *layout = new QVBoxLayout(this);
-        layout->setContentsMargins(12, 12, 12, 12);
 
         auto *group = new DGroupBox(QStringLiteral("自动同步"), this);
         auto *groupLayout = new QVBoxLayout(group);
@@ -268,7 +265,6 @@ public:
         : PluginConfigPage(config, parent)
     {
         auto *layout = new QVBoxLayout(this);
-        layout->setContentsMargins(12, 12, 12, 12);
 
         auto *group = new DGroupBox(QStringLiteral("发现工具"), this);
         auto *groupLayout = new QVBoxLayout(group);
@@ -314,7 +310,6 @@ public:
         : PluginConfigPage(config, parent)
     {
         auto *layout = new QVBoxLayout(this);
-        layout->setContentsMargins(12, 12, 12, 12);
 
         auto *conditionGroup = new DGroupBox(QStringLiteral("条件"), this);
         auto *conditionLayout = new QVBoxLayout(conditionGroup);
@@ -377,7 +372,6 @@ public:
         : PluginConfigPage(config, parent)
     {
         auto *layout = new QVBoxLayout(this);
-        layout->setContentsMargins(12, 12, 12, 12);
 
         auto *group = new DGroupBox(QStringLiteral("接收"), this);
         auto *groupLayout = new QVBoxLayout(group);
@@ -416,15 +410,12 @@ public:
         : PluginConfigPage(config, parent)
     {
         auto *layout = new QVBoxLayout(this);
-        layout->setContentsMargins(12, 12, 12, 12);
 
         m_model = new QStandardItemModel(this);
         m_model->setHorizontalHeaderLabels(QStringList{QStringLiteral("名称"), QStringLiteral("命令")});
         m_table = new DTableView(this);
         m_table->setModel(m_model);
         m_table->setSelectionBehavior(DTableView::SelectRows);
-        m_table->setMinimumHeight(260);
-        m_table->setMinimumWidth(560);
         m_table->verticalHeader()->hide();
         m_table->horizontalHeader()->setStretchLastSection(true);
         layout->addWidget(m_table, 1);
@@ -625,7 +616,6 @@ public:
         : PluginConfigPage(config, parent)
     {
         auto *layout = new QVBoxLayout(this);
-        layout->setContentsMargins(12, 12, 12, 12);
 
         auto *generalGroup = new DGroupBox(QStringLiteral("通用"), this);
         auto *generalLayout = new QVBoxLayout(generalGroup);
@@ -642,7 +632,6 @@ public:
         auto *urgencyRow = new QHBoxLayout;
         m_urgency = new DSpinBox(generalGroup);
         m_urgency->setRange(0, 2);
-        m_urgency->setMaximumWidth(60);
         m_urgency->setToolTip(QStringLiteral("通知的最低紧急程度"));
         auto *urgencyLabel = new DLabel(QStringLiteral("最低紧急程度"), generalGroup);
         urgencyRow->addWidget(m_urgency);
@@ -656,7 +645,6 @@ public:
         m_applicationModel = new ApplicationListModel(this);
         m_table = new DTableView(applicationsGroup);
         m_table->setModel(m_applicationModel);
-        m_table->setIconSize(QSize(32, 32));
         m_table->setAlternatingRowColors(true);
         m_table->setShowGrid(false);
         m_table->setSortingEnabled(true);
@@ -664,9 +652,6 @@ public:
         m_table->horizontalHeader()->setSectionResizeMode(0, DHeaderView::Fixed);
         m_table->horizontalHeader()->setSectionResizeMode(1, DHeaderView::Stretch);
         m_table->horizontalHeader()->setSectionResizeMode(2, DHeaderView::Stretch);
-        m_table->setColumnWidth(0, 32);
-        m_table->setMinimumHeight(180);
-        m_table->setMinimumWidth(480);
         applicationsLayout->addWidget(m_table);
         layout->addWidget(applicationsGroup, 1);
     }
@@ -758,9 +743,6 @@ bool openPluginConfigDialog(const QString &deviceId, const QString &pluginId, DW
     PluginConfigPage *page = createPage(id, &config, &dialog);
     if (!page)
         return false;
-    page->setMinimumWidth(420);
-    if (id == kRunCommandPlugin || id == kSendNotificationsPlugin)
-        page->setMinimumWidth(560);
     dialog.addContent(page);
     page->load();
 
