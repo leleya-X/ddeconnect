@@ -37,11 +37,12 @@ Plasma 小组件及其 declarative plugin、独立 App、托盘指示灯、KCM �
   `runcommand`、`screensaver_inhibit`、`sendnotifications`、`sftp`、`share`、
   `sms`、`systemvolume`、`telephony`、`virtualmonitor`。
 
-- 独立的 DTK 设置应用 `ddeconnect-settings`。主界面提供与 KDE Connect KCM
-  等价的设备管理功能：设备连接状态、可用/已记住设备、配对/接受/拒绝、Ping、
-  本机重命名、刷新、连接方式开关、插件启停；`clipboard`、`findthisdevice`、
-  `pausemusic`、`runcommand`、`sendnotifications`、`share` 六种插件配置页用
-  DTK 标准对话框实现。
+- 独立的 DTK 设置应用 `ddeconnect-settings`。主界面是与 KDE Connect 类似的
+  设备控制页：设备连接状态、可用/已记住设备、配对/接受/拒绝、Ping，以及
+  查找此设备、锁定/解锁、发送剪贴板、分享文件等远程控制项；左上角“配置插件”
+  按钮进入插件配置页，提供插件启停和 `clipboard`、`findthisdevice`、
+  `pausemusic`、`runcommand`、`sendnotifications`、`share` 六种插件配置。
+  本机重命名、刷新和连接方式开关保留在侧栏/控制页中。
   配套安装 `/usr/share/applications/org.ddeconnect-settings.desktop`。
 - 系统级桌面组件 `org.ddeconnect`：组件 QML、`metadata.json`、`settings.json`、
   预览图、`backend/qmldir` 和由顶层构建生成的 `libddeconnectbackend.so`，安装到

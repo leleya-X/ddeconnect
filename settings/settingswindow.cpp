@@ -26,11 +26,13 @@
 
 #include <QAction>
 #include <QCollator>
+#include <QFileDialog>
 #include <QFont>
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QSettings>
 #include <QStandardItemModel>
+#include <QUrl>
 #include <QVBoxLayout>
 
 #include <algorithm>
@@ -63,6 +65,16 @@ QString groupLabelForStatus(int status)
     default:
         return QStringLiteral("其他设备");
     }
+}
+
+DToolButton *makeToolButton(const QString &text, const QString &iconName, QWidget *parent)
+{
+    auto *button = new DToolButton(parent);
+    button->setText(text);
+    button->setIcon(DIconTheme::findQIcon(iconName));
+    button->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    button->setAutoRaise(true);
+    return button;
 }
 
 }
@@ -212,73 +224,115 @@ void SettingsWindow::buildUi()
     noDeviceLayout->addStretch();
     m_stack->addWidget(noDevicePage);
 
-    auto *devicePage = new DWidget(m_stack);
-    devicePage->setBackgroundRole(DPalette::Window);
-    devicePage->setAutoFillBackground(true);
-    auto *deviceLayout = new QVBoxLayout(devicePage);
+    auto *controlPage = new DWidget(m_stack);
+    controlPage->setBackgroundRole(DPalette::Window);
+    controlPage->setAutoFillBackground(true);
+    auto *controlLayout = new QVBoxLayout(controlPage);
 
     auto *deviceHeader = new QHBoxLayout;
-    m_deviceNameLabel = new DLabel(devicePage);
+    m_pluginConfigButton = makeToolButton(QStringLiteral("配置插件"),
+                                          QStringLiteral("settings-configure"),
+                                          controlPage);
+    m_pluginConfigButton->setToolTip(QStringLiteral("打开此设备的插件配置"));
+    deviceHeader->addWidget(m_pluginConfigButton);
+    deviceHeader->addSpacing(12);
+
+    m_deviceNameLabel = new DLabel(controlPage);
     m_deviceNameLabel->setTextFormat(Qt::PlainText);
     m_deviceNameLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
     DFontSizeManager::instance()->bind(m_deviceNameLabel, DFontSizeManager::T4, QFont::Bold);
     deviceHeader->addWidget(m_deviceNameLabel);
 
-    m_statusLabel = new DLabel(devicePage);
+    m_statusLabel = new DLabel(controlPage);
     m_statusLabel->setTextFormat(Qt::PlainText);
     deviceHeader->addWidget(m_statusLabel);
     deviceHeader->addStretch();
-    deviceLayout->addLayout(deviceHeader);
 
-    auto *pairLayout = new QHBoxLayout;
-    m_pairButton = new DPushButton(QStringLiteral("配对"), devicePage);
-    m_unpairButton = new DPushButton(QStringLiteral("解除配对"), devicePage);
-    m_acceptButton = new DPushButton(QStringLiteral("接受"), devicePage);
-    m_rejectButton = new DPushButton(QStringLiteral("拒绝"), devicePage);
-    m_cancelButton = new DPushButton(QStringLiteral("取消"), devicePage);
-    m_pingButton = new DPushButton(QStringLiteral("Ping"), devicePage);
-    pairLayout->addWidget(m_pairButton);
-    pairLayout->addWidget(m_unpairButton);
-    pairLayout->addWidget(m_acceptButton);
-    pairLayout->addWidget(m_rejectButton);
-    pairLayout->addWidget(m_cancelButton);
-    pairLayout->addWidget(m_pingButton);
-    pairLayout->addStretch();
-    deviceLayout->addLayout(pairLayout);
+    m_pairButton = makeToolButton(QStringLiteral("配对"), QStringLiteral("network-connect"), controlPage);
+    m_acceptButton = makeToolButton(QStringLiteral("接受"), QStringLiteral("dialog-ok"), controlPage);
+    m_rejectButton = makeToolButton(QStringLiteral("拒绝"), QStringLiteral("dialog-cancel"), controlPage);
+    m_cancelButton = makeToolButton(QStringLiteral("取消"), QStringLiteral("dialog-cancel"), controlPage);
+    m_pingButton = makeToolButton(QStringLiteral("Ping"), QStringLiteral("hands-free"), controlPage);
+    m_unpairButton = makeToolButton(QStringLiteral("解除配对"), QStringLiteral("network-disconnect"), controlPage);
+    deviceHeader->addWidget(m_pairButton);
+    deviceHeader->addWidget(m_acceptButton);
+    deviceHeader->addWidget(m_rejectButton);
+    deviceHeader->addWidget(m_cancelButton);
+    deviceHeader->addWidget(m_pingButton);
+    deviceHeader->addWidget(m_unpairButton);
+    controlLayout->addLayout(deviceHeader);
 
-    m_verificationKeyLabel = new DLabel(devicePage);
+    m_verificationKeyLabel = new DLabel(controlPage);
     m_verificationKeyLabel->setTextFormat(Qt::PlainText);
     m_verificationKeyLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
     m_verificationKeyLabel->hide();
-    deviceLayout->addWidget(m_verificationKeyLabel);
+    controlLayout->addWidget(m_verificationKeyLabel);
 
-    m_pairingProgress = new DProgressBar(devicePage);
+    m_pairingProgress = new DProgressBar(controlPage);
     m_pairingProgress->setRange(0, 0);
     m_pairingProgress->setTextVisible(false);
     m_pairingProgress->hide();
-    deviceLayout->addWidget(m_pairingProgress);
+    controlLayout->addWidget(m_pairingProgress);
 
-    m_messageLabel = new DLabel(devicePage);
+    m_messageLabel = new DLabel(controlPage);
     m_messageLabel->setTextFormat(Qt::PlainText);
     m_messageLabel->setWordWrap(true);
     m_messageLabel->setForegroundRole(DPalette::TextWarning);
     m_messageLabel->hide();
-    deviceLayout->addWidget(m_messageLabel);
+    controlLayout->addWidget(m_messageLabel);
 
-    m_pluginsLabel = new DLabel(QStringLiteral("可用插件"), devicePage);
+    auto *controlsLabel = new DLabel(QStringLiteral("远程控制"), controlPage);
+    controlsLabel->setTextFormat(Qt::PlainText);
+    controlLayout->addWidget(controlsLabel);
+
+    m_controlHintLabel = new DLabel(controlPage);
+    m_controlHintLabel->setTextFormat(Qt::PlainText);
+    m_controlHintLabel->setWordWrap(true);
+    m_controlHintLabel->setForegroundRole(DPalette::TextTips);
+    m_controlHintLabel->hide();
+    controlLayout->addWidget(m_controlHintLabel);
+
+    m_controlModel = new QStandardItemModel(this);
+    m_controlList = new DListView(controlPage);
+    m_controlList->setModel(m_controlModel);
+    m_controlList->setSelectionMode(DListView::NoSelection);
+    m_controlList->setEditTriggers(DListView::NoEditTriggers);
+    m_controlList->setFrameShape(DFrame::NoFrame);
+    m_controlList->setItemSpacing(1);
+    controlLayout->addWidget(m_controlList, 1);
+
+    m_stack->addWidget(controlPage);
+
+    auto *configPage = new DWidget(m_stack);
+    configPage->setBackgroundRole(DPalette::Window);
+    configPage->setAutoFillBackground(true);
+    auto *configLayout = new QVBoxLayout(configPage);
+
+    auto *configHeader = new QHBoxLayout;
+    m_backButton = makeToolButton(QStringLiteral("返回"), QStringLiteral("go-previous"), configPage);
+    configHeader->addWidget(m_backButton);
+    configHeader->addSpacing(8);
+    auto *configTitle = new DLabel(QStringLiteral("插件配置"), configPage);
+    configTitle->setTextFormat(Qt::PlainText);
+    DFontSizeManager::instance()->bind(configTitle, DFontSizeManager::T4, QFont::Bold);
+    configHeader->addWidget(configTitle);
+    configHeader->addStretch();
+    configLayout->addLayout(configHeader);
+
+    m_pluginsLabel = new DLabel(QStringLiteral("可用插件"), configPage);
     m_pluginsLabel->setTextFormat(Qt::PlainText);
-    deviceLayout->addWidget(m_pluginsLabel);
+    configLayout->addWidget(m_pluginsLabel);
 
     m_pluginModel = new QStandardItemModel(this);
-    m_pluginList = new DListView(devicePage);
+    m_pluginList = new DListView(configPage);
     m_pluginList->setModel(m_pluginModel);
     m_pluginList->setSelectionMode(DListView::SingleSelection);
     m_pluginList->setEditTriggers(DListView::NoEditTriggers);
     m_pluginList->setFrameShape(DFrame::NoFrame);
     m_pluginList->setItemSpacing(1);
-    deviceLayout->addWidget(m_pluginList, 1);
+    configLayout->addWidget(m_pluginList, 1);
 
-    m_stack->addWidget(devicePage);
+    m_stack->addWidget(configPage);
     setCentralWidget(m_stack);
 
     connect(m_announcedNameEdit, &DLineEdit::returnPressed, this, &SettingsWindow::saveAnnouncedName);
@@ -286,6 +340,12 @@ void SettingsWindow::buildUi()
     connect(m_renameSaveButton, &DPushButton::clicked, this, &SettingsWindow::saveAnnouncedName);
     connect(m_refreshButton, &DPushButton::clicked, this, &SettingsWindow::refreshDevices);
     connect(m_deviceList, QOverload<const QModelIndex &>::of(&DListView::currentChanged), this, &SettingsWindow::deviceSelectionChanged);
+    connect(m_pluginConfigButton, &DToolButton::clicked, this, &SettingsWindow::showPluginConfiguration);
+    connect(m_backButton, &DToolButton::clicked, this, &SettingsWindow::showControlPage);
+    connect(m_controlList, &DListView::clicked, this, [this](const QModelIndex &index) {
+        if (index.isValid())
+            invokeControlAction(index.data(Qt::UserRole).toString());
+    });
 
     connect(m_pluginModel, &QStandardItemModel::itemChanged, this, [this](QStandardItem *item) {
         if (m_updatingPlugins || !m_currentDevice || !item || !item->isCheckable())
@@ -305,29 +365,29 @@ void SettingsWindow::buildUi()
         m_daemon->setLinkProviderState(providerId, item->checkState() == Qt::Checked);
     });
 
-    connect(m_pairButton, &DPushButton::clicked, this, [this]() {
+    connect(m_pairButton, &DToolButton::clicked, this, [this]() {
         if (!m_currentDevice)
             return;
         m_messageLabel->hide();
         m_currentDevice->requestPairing();
     });
-    connect(m_unpairButton, &DPushButton::clicked, this, [this]() {
+    connect(m_unpairButton, &DToolButton::clicked, this, [this]() {
         if (m_currentDevice)
             m_currentDevice->unpair();
     });
-    connect(m_acceptButton, &DPushButton::clicked, this, [this]() {
+    connect(m_acceptButton, &DToolButton::clicked, this, [this]() {
         if (m_currentDevice)
             m_currentDevice->acceptPairing();
     });
-    connect(m_rejectButton, &DPushButton::clicked, this, [this]() {
+    connect(m_rejectButton, &DToolButton::clicked, this, [this]() {
         if (m_currentDevice)
             m_currentDevice->cancelPairing();
     });
-    connect(m_cancelButton, &DPushButton::clicked, this, [this]() {
+    connect(m_cancelButton, &DToolButton::clicked, this, [this]() {
         if (m_currentDevice)
             m_currentDevice->cancelPairing();
     });
-    connect(m_pingButton, &DPushButton::clicked, this, [this]() {
+    connect(m_pingButton, &DToolButton::clicked, this, [this]() {
         if (m_currentDevice)
             m_currentDevice->pluginCall(QStringLiteral("ping"), QStringLiteral("sendPing"));
     });
@@ -609,14 +669,21 @@ void SettingsWindow::setDevice(const QString &deviceId)
         return;
 
     delete m_currentDevice;
+    delete m_lockDevice;
+    delete m_shareDevice;
     m_currentDevice = new DeviceDbusInterface(deviceId, this);
+    m_lockDevice = new LockDeviceDbusInterface(deviceId, this);
+    m_shareDevice = new ShareDbusInterface(deviceId, this);
     m_currentDeviceId = deviceId;
     m_pluginConfigFile = KdeConnectConfig::instance().deviceConfigDir(deviceId).absoluteFilePath(QStringLiteral("config"));
 
     connect(m_currentDevice, &DeviceDbusInterface::pairStateChanged, this, &SettingsWindow::updatePairStateFromSignal);
+    connect(m_currentDevice, &DeviceDbusInterface::reachableChangedProxy, this, &SettingsWindow::rebuildControlList);
     connect(m_currentDevice, &DeviceDbusInterface::pairingFailed, this, &SettingsWindow::pairingFailed);
     connect(m_currentDevice, &DeviceDbusInterface::pluginsChanged, this, &SettingsWindow::rebuildPluginList);
+    connect(m_currentDevice, &DeviceDbusInterface::pluginsChanged, this, &SettingsWindow::rebuildControlList);
     connect(m_currentDevice, &DeviceDbusInterface::nameChanged, this, &SettingsWindow::deviceNameChanged);
+    connect(m_lockDevice, &LockDeviceDbusInterface::lockedChangedProxy, this, &SettingsWindow::rebuildControlList);
 
     m_deviceNameLabel->setText(m_currentDevice->name());
     m_messageLabel->hide();
@@ -625,14 +692,21 @@ void SettingsWindow::setDevice(const QString &deviceId)
 
     updatePairStateFromSignal(m_currentDevice->pairState());
     rebuildPluginList();
+    rebuildControlList();
 }
 
 void SettingsWindow::clearDevice()
 {
     delete m_currentDevice;
+    delete m_lockDevice;
+    delete m_shareDevice;
     m_currentDevice = nullptr;
+    m_lockDevice = nullptr;
+    m_shareDevice = nullptr;
     m_currentDeviceId.clear();
     m_pluginConfigFile.clear();
+    m_controlModel->clear();
+    m_controlHintLabel->hide();
     m_stack->setCurrentIndex(0);
 }
 
@@ -665,6 +739,8 @@ void SettingsWindow::updatePairControls(int state)
 
     if (m_currentDevice && (pairState == PairState::Requested || pairState == PairState::RequestedByPeer))
         m_verificationKeyLabel->setText(QStringLiteral("配对密钥：%1").arg(m_currentDevice->verificationKey()));
+
+    rebuildControlList();
 }
 
 void SettingsWindow::updatePairStateFromSignal(int state)
@@ -756,5 +832,108 @@ void SettingsWindow::openPluginConfig(const QString &pluginId)
 {
     if (!m_currentDevice || pluginId.isEmpty())
         return;
+    showPluginConfiguration();
     openPluginConfigDialog(m_currentDeviceId, pluginId, this);
+}
+
+void SettingsWindow::showPluginConfiguration()
+{
+    if (!m_currentDevice)
+        return;
+    m_stack->setCurrentIndex(2);
+}
+
+void SettingsWindow::showControlPage()
+{
+    m_stack->setCurrentIndex(m_currentDevice ? 1 : 0);
+}
+
+void SettingsWindow::rebuildControlList()
+{
+    if (!m_controlModel)
+        return;
+
+    m_controlModel->clear();
+
+    if (!m_currentDevice) {
+        m_controlHintLabel->hide();
+        m_controlList->hide();
+        return;
+    }
+
+    if (!m_currentDevice->isPaired() || !m_currentDevice->isReachable()) {
+        m_controlHintLabel->setText(m_currentDevice->isPaired()
+                                        ? QStringLiteral("设备当前不可达。")
+                                        : QStringLiteral("设备尚未配对，配对后才能使用远程控制。"));
+        m_controlHintLabel->show();
+        m_controlList->hide();
+        return;
+    }
+
+    const QStringList loaded = m_currentDevice->loadedPlugins();
+    auto addAction = [this](const QString &actionId,
+                            const QString &title,
+                            const QString &description,
+                            const QString &iconName) {
+        QIcon icon = DIconTheme::findQIcon(iconName);
+        if (icon.isNull())
+            icon = DIconTheme::findQIcon(QStringLiteral("application-x-executable"));
+        auto *item = new DStandardItem(icon, title);
+        item->setData(actionId, Qt::UserRole);
+        if (!description.isEmpty()) {
+            auto *descriptionAction = new DViewItemAction;
+            descriptionAction->setText(description);
+            descriptionAction->setFontSize(DFontSizeManager::T8);
+            descriptionAction->setTextColorRole(DPalette::TextTips);
+            item->setTextActionList({descriptionAction});
+        }
+        m_controlModel->appendRow(item);
+    };
+
+    if (loaded.contains(QStringLiteral("kdeconnect_findmyphone")))
+        addAction(QStringLiteral("findmyphone"), QStringLiteral("查找此设备"),
+                  QStringLiteral("让设备播放铃声，便于寻找"), QStringLiteral("find"));
+
+    if (loaded.contains(QStringLiteral("kdeconnect_lockdevice"))) {
+        const bool locked = m_lockDevice && m_lockDevice->isLocked();
+        addAction(QStringLiteral("lockdevice"),
+                  locked ? QStringLiteral("解锁设备") : QStringLiteral("锁定设备"),
+                  QStringLiteral("锁定或解锁设备屏幕"), QStringLiteral("lock"));
+    }
+
+    if (loaded.contains(QStringLiteral("kdeconnect_clipboard")))
+        addAction(QStringLiteral("clipboard"), QStringLiteral("发送剪贴板"),
+                  QStringLiteral("将本机剪贴板内容发送到设备"), QStringLiteral("edit-paste"));
+
+    if (loaded.contains(QStringLiteral("kdeconnect_share")))
+        addAction(QStringLiteral("share"), QStringLiteral("分享文件"),
+                  QStringLiteral("选择文件并发送到设备"), QStringLiteral("document-send"));
+
+    if (m_controlModel->rowCount() == 0) {
+        m_controlHintLabel->setText(QStringLiteral("此设备没有可用的远程控制项。"));
+        m_controlHintLabel->show();
+        m_controlList->hide();
+    } else {
+        m_controlHintLabel->hide();
+        m_controlList->show();
+    }
+}
+
+void SettingsWindow::invokeControlAction(const QString &action)
+{
+    if (!m_currentDevice || action.isEmpty())
+        return;
+
+    if (action == QLatin1String("findmyphone")) {
+        m_currentDevice->pluginCall(QStringLiteral("findmyphone"), QStringLiteral("ring"));
+    } else if (action == QLatin1String("clipboard")) {
+        m_currentDevice->pluginCall(QStringLiteral("clipboard"), QStringLiteral("sendClipboard"));
+    } else if (action == QLatin1String("lockdevice")) {
+        if (m_lockDevice)
+            m_lockDevice->setIsLocked(!m_lockDevice->isLocked());
+    } else if (action == QLatin1String("share")) {
+        const QString file = QFileDialog::getOpenFileName(this, QStringLiteral("选择要分享的文件"));
+        if (!file.isEmpty() && m_shareDevice)
+            m_shareDevice->shareUrl(QUrl::fromLocalFile(file).toString());
+    }
 }

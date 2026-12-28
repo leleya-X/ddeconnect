@@ -10,6 +10,7 @@
 #include <DStackedWidget>
 #include <DWidget>
 #include <DPushButton>
+#include <DToolButton>
 #include <KPluginMetaData>
 #include <QModelIndex>
 #include <QStringList>
@@ -18,7 +19,9 @@
 class DaemonDbusInterface;
 class DeviceDbusInterface;
 class DevicesModel;
+class LockDeviceDbusInterface;
 class QVBoxLayout;
+class ShareDbusInterface;
 class QStandardItemModel;
 
 namespace Dtk::Widget {
@@ -49,6 +52,8 @@ private Q_SLOTS:
     void pairingFailed(const QString &error);
     void deviceNameChanged(const QString &name);
     void rebuildPluginList();
+    void showPluginConfiguration();
+    void showControlPage();
 
 private:
     void buildUi();
@@ -58,6 +63,8 @@ private:
     void applyPendingSelection();
     QModelIndex findDeviceIndex(const QString &deviceId) const;
     void openPluginConfig(const QString &pluginId);
+    void rebuildControlList();
+    void invokeControlAction(const QString &action);
     void updatePairControls(int state);
     void setMessage(const QString &message);
 
@@ -94,13 +101,20 @@ private:
     Dtk::Widget::DLabel *m_verificationKeyLabel = nullptr;
     Dtk::Widget::DLabel *m_messageLabel = nullptr;
     Dtk::Widget::DLabel *m_pluginsLabel = nullptr;
+    Dtk::Widget::DLabel *m_controlHintLabel = nullptr;
+    Dtk::Widget::DToolButton *m_pluginConfigButton = nullptr;
+    Dtk::Widget::DToolButton *m_backButton = nullptr;
     Dtk::Widget::DProgressBar *m_pairingProgress = nullptr;
-    Dtk::Widget::DPushButton *m_pairButton = nullptr;
-    Dtk::Widget::DPushButton *m_unpairButton = nullptr;
-    Dtk::Widget::DPushButton *m_acceptButton = nullptr;
-    Dtk::Widget::DPushButton *m_rejectButton = nullptr;
-    Dtk::Widget::DPushButton *m_cancelButton = nullptr;
-    Dtk::Widget::DPushButton *m_pingButton = nullptr;
+    Dtk::Widget::DToolButton *m_pairButton = nullptr;
+    Dtk::Widget::DToolButton *m_unpairButton = nullptr;
+    Dtk::Widget::DToolButton *m_acceptButton = nullptr;
+    Dtk::Widget::DToolButton *m_rejectButton = nullptr;
+    Dtk::Widget::DToolButton *m_cancelButton = nullptr;
+    Dtk::Widget::DToolButton *m_pingButton = nullptr;
     Dtk::Widget::DListView *m_pluginList = nullptr;
     QStandardItemModel *m_pluginModel = nullptr;
+    Dtk::Widget::DListView *m_controlList = nullptr;
+    QStandardItemModel *m_controlModel = nullptr;
+    LockDeviceDbusInterface *m_lockDevice = nullptr;
+    ShareDbusInterface *m_shareDevice = nullptr;
 };
