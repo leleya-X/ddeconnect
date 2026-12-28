@@ -73,8 +73,33 @@ void DdeConnectBridge::refresh()
             && busInterface->isServiceRegistered(kService).value();
 
     if (!registered) {
-        if (!m_reportedUnavailable) {
-            qWarning().noquote() << "ddeconnect-bridge: D-Bus service org.ddeconnect is not running";
+        if (busInterface) {
+            // A login session may reach the widget before XDG autostart has
+            // started the daemon. Ask D-Bus to activate it; the next poll
+            // reads the device list once the service has acquired its name.
+            QDBusMessage activationRequest = QDBusMessage::createMethodCall(
+                    QStringLiteral("org.freedesktop.DBus"),
+                    QStringLiteral("/org/freedesktop/DBus"),
+                    QStringLiteral("org.freedesktop.DBus"),
+                    QStringLiteral("StartServiceByName"));
+            activationRequest << kService << quint32(0);
+            const QDBusMessage activationReply = QDBusConnection::sessionBus().call(
+                    activationRequest, QDBus::Block, 1000);
+            if (activationReply.type() != QDBusMessage::ReplyMessage) {
+                if (!m_reportedUnavailable) {
+                    qWarning().noquote() << "ddeconnect-bridge: cannot activate" << kService
+                                         << activationReply.errorName()
+                                         << activationReply.errorMessage();
+                    m_reportedUnavailable = true;
+                }
+            } else if (!m_reportedUnavailable) {
+                qInfo().noquote() << "ddeconnect-bridge: requested D-Bus activation of"
+                                  << kService;
+                m_reportedUnavailable = true;
+            }
+        } else if (!m_reportedUnavailable) {
+            qWarning().noquote()
+                    << "ddeconnect-bridge: no D-Bus session bus available";
             m_reportedUnavailable = true;
         }
         setDevices({});

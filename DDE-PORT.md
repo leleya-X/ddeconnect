@@ -85,6 +85,9 @@ D-Bus 接口。这一 Qt QML 桥的 C++ 源码、插件注册、构建脚本和 
 仓库移入本仓库的 `widgets-backend/`；`dde-desktop-widgets` 的组件目录中只保留
 运行所需的 `qmldir` 和已构建模块，不再保留其源码。
 
+当 `org.ddeconnect` 尚未注册时，桥会请求 D-Bus 激活；因此即使登录早期
+daemon 还未由 XDG 自启动拉起，小组件也会通过 D-Bus 自动启动它。
+
 ## 设备兼容性
 
 为与 KDE Connect 设备互通，设备协议层的以下标识保留 KDE Connect 原文：
@@ -205,6 +208,8 @@ ddeconnect-cli -d <设备ID> --pair
   `dde-shell -p org.ddeconnect` 进程正常运行；新 QML 桥探针读取到设备 `LP21`、
   `batteryCharge = 78`、`hasPing = true`、`hasFindMyPhone = true`，且没有 QML
   加载错误。
+- 终止系统 daemon 后，运行中的 `org.ddeconnect` 小组件会通过 D-Bus 请求激活，
+  `/usr/bin/ddeconnectd` 自动重新启动，配对设备 `LP21` 仍显示为已配对和可访问。
 - 使用真实联调数据和 DDE 小组件的应用内 QML 离屏渲染，确认前端显示设备、电量、
   按钮（见 `docs/deepin-27-widget.png`）；截图标题使用 ddeconnect 产品名。
 - 该联调曾临时把 CachyOS 的 KDE Connect 与本机配对；本机设置可随时解除。
