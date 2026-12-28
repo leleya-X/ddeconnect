@@ -1,0 +1,79 @@
+cmake_minimum_required(VERSION 3.16)
+
+# KDE Release Service Version, managed by release script
+set (RELEASE_SERVICE_VERSION_MAJOR "25")
+set (RELEASE_SERVICE_VERSION_MINOR "04")
+set (RELEASE_SERVICE_VERSION_MICRO "2")
+set (RELEASE_SERVICE_VERSION "${RELEASE_SERVICE_VERSION_MAJOR}.${RELEASE_SERVICE_VERSION_MINOR}.${RELEASE_SERVICE_VERSION_MICRO}")
+
+project(kdeconnect VERSION ${RELEASE_SERVICE_VERSION})
+
+set(KF_MIN_VERSION "6.0.0")
+set(QT_MIN_VERSION "6.7.0")
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
+#set(CMAKE_COMPILE_WARNING_AS_ERROR TRUE)
+
+find_package(ECM ${KF_MIN_VERSION} REQUIRED NO_MODULE)
+set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH} ${CMAKE_SOURCE_DIR}/cmake)
+
+include(KDEInstallDirs)
+include(KDECompilerSettings NO_POLICY_SCOPE)
+include(KDECMakeSettings)
+include(ECMAddTests)
+include(ECMSetupVersion)
+include(ECMInstallIcons)
+include(ECMQtDeclareLoggingCategory)
+include(FeatureSummary)
+include(GenerateExportHeader)
+include(ECMDeprecationSettings)
+
+include(KDEConnectMacros.cmake)
+
+ecm_setup_version(${RELEASE_SERVICE_VERSION}
+    VARIABLE_PREFIX KDECONNECT
+    VERSION_HEADER ${CMAKE_CURRENT_BINARY_DIR}/kdeconnect-version.h
+)
+
+ecm_set_disabled_deprecation_versions(
+    QT 6.6
+    KF 6.5
+)
+
+# Make the version header available by linking against kdeconnectversion
+add_library(kdeconnectversion INTERFACE)
+target_include_directories(kdeconnectversion INTERFACE ${CMAKE_CURRENT_BINARY_DIR})
+
+add_definitions(-DQT_NO_URL_CAST_FROM_STRING -DQT_NO_KEYWORDS -DQT_NO_CAST_FROM_ASCII)
+
+# Deepin DDE backend fork: the desktop frontend is dde-kdeconnect-widget.
+# Only build the headless daemon, the four device plugins that the widget
+# consumes, the D-Bus interfaces and the CLI used for pairing.
+find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS DBus Gui Network Widgets)
+find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
+    CoreAddons Config DBusAddons I18n KIO Notifications Solid
+    WindowSystem Crash ColorScheme)
+
+if (WIN32)
+    get_filename_component(WINDOWS_KITS_DIR
+        "[HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Kits\\Installed Roots;KitsRoot10]" ABSOLUTE)
+    file(READ "${WINDOWS_KITS_DIR}/SDKManifest.xml" SDK_MANIFEST)
+    string(REGEX MATCH "PlatformIdentity[^\n]*" PLATFORM_IDENTITY "${SDK_MANIFEST}" )
+    string(REGEX MATCH "[0-9][0-9][0-9][0-9][0-9]" WIN_SDK_VERSION "${PLATFORM_IDENTITY}" )
+    add_compile_definitions(WIN_SDK_VERSION=${WIN_SDK_VERSION})
+endif()
+
+add_subdirectory(core)
+add_subdirectory(plugins)
+add_subdirectory(interfaces)
+add_subdirectory(icons)
+add_subdirectory(cli)
+add_subdirectory(daemon)
+
+ki18n_install(po)
+
+ecm_qt_install_logging_categories(EXPORT kdeconnect-kde FILE kdeconnect-kde.categories SORT DESTINATION "${KDE_INSTALL_LOGGINGCATEGORIESDIR}")
+
+feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)

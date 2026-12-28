@@ -1,0 +1,247 @@
+# Copyright (C) YEAR This_file_is_part_of_KDE
+# This file is distributed under the same license as the PACKAGE package.
+#
+# liueigi <liueigi@gmail.com>, 2016.
+# Jeff Huang <s8321414@gmail.com>, 2016.
+# pan93412 <pan93412@gmail.com>, 2018, 2019.
+# Chaoting Liu <brli@chakralinux.org>, 2021.
+# SPDX-FileCopyrightText: 2022, 2023, 2024 Kisaragi Hiu <mail@kisaragi-hiu.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeconnect-kcm\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2025-04-19 02:34+0000\n"
+"PO-Revision-Date: 2024-12-29 02:06+0900\n"
+"Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
+"Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
+"Language: Traditional Chinese\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Lokalize 24.12.0\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "liueigi, Jeff Huang, Chaoting Liu, Kisaragi Hiu"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr ""
+"liueigi@gmail.com, s8321414@gmail.com, brli@chakralinux.org, mail@kisaragi-"
+"hiu.com"
+
+#: kcm.cpp:110
+#, kde-format
+msgid "Error: KDE Connect is not running"
+msgstr "錯誤：KDE Connect 並非執行中"
+
+#: kcm.cpp:134
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Bluetooth"
+msgstr "藍牙"
+
+#: kcm.cpp:136
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Loopback"
+msgstr "Loopback"
+
+#: kcm.cpp:138
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Network"
+msgstr "網路"
+
+#: kcm.cpp:141
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Unknown"
+msgstr "未知"
+
+#: kcm.cpp:340
+#, kde-format
+msgid "Available plugins"
+msgstr "可用的外掛程式"
+
+# %1 is the error
+#: kcm.cpp:387
+#, kde-format
+msgid "Error trying to pair: %1"
+msgstr "嘗試配對時發生錯誤：%1"
+
+#: kcm.cpp:404
+#, kde-format
+msgid "(paired)"
+msgstr "（已配對）"
+
+#: kcm.cpp:407
+#, kde-format
+msgid "(not paired)"
+msgstr "（未配對）"
+
+#: kcm.cpp:410
+#, kde-format
+msgid "(incoming pair request)"
+msgstr "（到來的配對請求）"
+
+#: kcm.cpp:411 kcm.cpp:415
+#, kde-format
+msgid "Key: %1"
+msgstr "Key: %1"
+
+#: kcm.cpp:414
+#, kde-format
+msgid "(pairing requested)"
+msgstr "（已請求配對）"
+
+#. i18n: ectx: property (text), widget (QLabel, rename_label)
+#: kcm.ui:58
+#, kde-format
+msgid "KDE Connect"
+msgstr "KDE Connect"
+
+#. i18n: ectx: property (text), widget (QToolButton, renameShow_button)
+#: kcm.ui:81
+#, kde-format
+msgid "Edit"
+msgstr "編輯"
+
+#. i18n: ectx: property (text), widget (QToolButton, renameDone_button)
+#: kcm.ui:102
+#, kde-format
+msgid "Save"
+msgstr "儲存"
+
+#. i18n: ectx: property (text), widget (QPushButton, refresh_button)
+#: kcm.ui:127
+#, kde-format
+msgid "Refresh"
+msgstr "重新整理"
+
+#. i18n: ectx: property (text), widget (QLabel, linkProviders_label)
+#: kcm.ui:134
+#, kde-format
+msgid "Backends:"
+msgstr "後端介面："
+
+#. i18n: ectx: property (text), widget (QLabel, name_label)
+#: kcm.ui:216
+#, kde-format
+msgid "Device"
+msgstr "裝置"
+
+#. i18n: ectx: property (text), widget (QLabel, status_label)
+#: kcm.ui:232
+#, kde-format
+msgid "(status)"
+msgstr "（狀態）"
+
+#. i18n: ectx: property (text), widget (KSqueezedTextLabel, verificationKey)
+#: kcm.ui:255
+#, kde-format
+msgid "KSqueezedTextLabel"
+msgstr "KSqueezedTextLabel"
+
+#. i18n: ectx: property (text), widget (QPushButton, cancel_button)
+#: kcm.ui:286
+#, kde-format
+msgid "Cancel"
+msgstr "取消"
+
+#. i18n: ectx: property (text), widget (QPushButton, accept_button)
+#: kcm.ui:312
+#, kde-format
+msgid "Accept"
+msgstr "同意"
+
+#. i18n: ectx: property (text), widget (QPushButton, reject_button)
+#: kcm.ui:319
+#, kde-format
+msgid "Reject"
+msgstr "拒絕"
+
+#. i18n: ectx: property (text), widget (QPushButton, pair_button)
+#: kcm.ui:332
+#, kde-format
+msgid "Request pair"
+msgstr "請求配對"
+
+#. i18n: ectx: property (text), widget (QPushButton, unpair_button)
+#: kcm.ui:345
+#, kde-format
+msgid "Unpair"
+msgstr "取消配對"
+
+#. i18n: ectx: property (text), widget (QPushButton, ping_button)
+#: kcm.ui:358
+#, kde-format
+msgid "Send ping"
+msgstr "傳送 Ping 回應封包"
+
+#. i18n: ectx: property (text), widget (QLabel, noDeviceLinks)
+#: kcm.ui:396
+#, kde-format
+msgid ""
+"<html><head/><body><p>No device selected.<br><br>If you own an Android "
+"device, make sure to install the <a href=\"https://play.google.com/store/"
+"apps/details?id=org.kde.kdeconnect_tp\"><span style=\" text-decoration: "
+"underline;\">KDE Connect Android app</span></a> (also available <a href="
+"\"https://f-droid.org/repository/browse/?fdid=org.kde.kdeconnect_tp\"><span "
+"style=\" text-decoration: underline;\">from F-Droid</span></a>) and it "
+"should appear in the list. If you have an iPhone, make sure to install the "
+"<a href=\"https://apps.apple.com/us/app/kde-connect/id1580245991\"><span "
+"style=\" text-decoration: underline;\">KDE Connect iOS app</span></a> "
+"<br><br>If you are having problems, visit the <a href=\"https://userbase.kde."
+"org/KDEConnect\"><span style=\" text-decoration: underline;\">KDE Connect "
+"Community wiki</span></a> for help.</p></body></html>"
+msgstr ""
+"<html><head/><body><p>未選取裝置。<br><br>如果您擁有 Android 裝置，請確保已經"
+"安裝 <a href=\"https://play.google.com/store/apps/details?id=org.kde."
+"kdeconnect_tp\"><span style=\" text-decoration: underline;\">KDE Connect 的 "
+"Android App</span></a>（亦可<a href=\"https://f-droid.org/repository/browse/?"
+"fdid=org.kde.kdeconnect_tp\"><span style=\" text-decoration: underline;\">至 "
+"F-Droid</span></a> 下載），而後列表中應該會顯示該裝置。如果您使用 iPhone，請"
+"確保已經安裝 <a href=\"https://apps.apple.com/tw/app/kde-connect/"
+"id1580245991\"><span style=\" text-decoration: underline;\">KDE Connect 的 "
+"iOS App</span></a><br><br>若仍有疑問，請造訪 <a href=\"https://userbase.kde."
+"org/KDEConnect\"><span style=\" text-decoration: underline;\">KDE Connect 社"
+"群 Wiki</span></a> 以取得其他說明。</p></body></html>"
+
+#: list.qml:52
+#, kde-format
+msgid "Remembered"
+msgstr "已記住"
+
+#: list.qml:54
+#, kde-format
+msgid "Available"
+msgstr "可用"
+
+#: list.qml:56
+#, kde-format
+msgid "Connected"
+msgstr "已連線"
+
+#: list.qml:61
+#, kde-format
+msgid "No devices found"
+msgstr "未找到裝置"
+
+#~ msgid "🔑 abababab"
+#~ msgstr "🔑 abababab"
+
+#~ msgid "KDE Connect Settings module"
+#~ msgstr "KDE連線設定模組"
+
+#~ msgid "(C) 2015 Albert Vaca Cintora"
+#~ msgstr "(C) 2015 Albert Vaca Cintora"
+
+#~ msgid "Albert Vaca Cintora"
+#~ msgstr "Albert Vaca Cintora"
+
+#~ msgid "(C) 2018 Nicolas Fella"
+#~ msgstr "(C) 2018 Nicolas Fella"

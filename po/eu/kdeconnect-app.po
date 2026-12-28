@@ -1,0 +1,415 @@
+# Translation for kdeconnect-app.po to Euskara/Basque (eu).
+# Copyright (C) 2020-2025 This file is copyright:
+# This file is distributed under the same license as the kdeconnect-kde package.
+# SPDX-FileCopyrightText: 2023, 2024, 2025 KDE euskaratzeko proiektuko arduraduna <xalba@ni.eus>
+#
+# Translators:
+# Iñigo Salvador Azurmendi <xalba@ni.eus>, 2020, 2021, 2022, 2023, 2024, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeconnect-kde\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2025-04-19 02:34+0000\n"
+"PO-Revision-Date: 2025-04-02 14:37+0200\n"
+"Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
+"Language-Team: Basque <kde-i18n-eu@kde.org>\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 24.12.3\n"
+
+#: main.cpp:29 main.cpp:31
+#, kde-format
+msgid "KDE Connect"
+msgstr "KDE Connect"
+
+#: main.cpp:33
+#, kde-format
+msgid "(c) 2015, Aleix Pol Gonzalez"
+msgstr "(c) 2015, Aleix Pol Gonzalez"
+
+#: main.cpp:34
+#, kde-format
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: main.cpp:34
+#, kde-format
+msgid "Maintainer"
+msgstr "Arduraduna"
+
+#: main.cpp:35
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Iñigo Salvador Azurmendi"
+
+#: main.cpp:35
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "xalba@ni.eus"
+
+#: main.cpp:63
+#, kde-format
+msgid "URL to share"
+msgstr "Partekatzeko URLa"
+
+#: qml/DevicePage.qml:28
+#, kde-format
+msgid "Unpair"
+msgstr "Desparekatu"
+
+#: qml/DevicePage.qml:33
+#, kde-format
+msgid "Send Ping"
+msgstr "Bidali Ping"
+
+#: qml/DevicePage.qml:41 qml/PluginSettings.qml:20
+#, kde-format
+msgid "Plugin Settings"
+msgstr "Pluginen ezarpenak"
+
+#: qml/DevicePage.qml:60
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Actions"
+msgstr "Ekintzak"
+
+#: qml/DevicePage.qml:62
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Controls"
+msgstr "Aginteak"
+
+#: qml/DevicePage.qml:108
+#, kde-format
+msgid "Multimedia control"
+msgstr "Multimedia agintea"
+
+#: qml/DevicePage.qml:116
+#, kde-format
+msgid "Remote input"
+msgstr "Urrutiko sarrerakoa"
+
+#: qml/DevicePage.qml:124 qml/runcommand.qml:16
+#, kde-format
+msgid "Run command"
+msgstr "Exekutatu komandoa"
+
+#: qml/DevicePage.qml:132 qml/presentationRemote.qml:15
+#, kde-format
+msgid "Presentation Remote"
+msgstr "Aurkezpenetarako urruneko agintea"
+
+#: qml/DevicePage.qml:140 qml/volume.qml:16
+#, kde-format
+msgid "Volume control"
+msgstr "Bolumenaren agintea"
+
+#: qml/DevicePage.qml:150 qml/mousepad.qml:44
+#, kde-format
+msgid "Lock"
+msgstr "Giltzatu"
+
+#: qml/DevicePage.qml:150
+#, kde-format
+msgid "Unlock"
+msgstr "Giltzapetik askatu"
+
+#: qml/DevicePage.qml:158
+#, kde-format
+msgid "Find Device"
+msgstr "Aurkitu nire gailua"
+
+#: qml/DevicePage.qml:166
+#, kde-format
+msgid "Send Clipboard"
+msgstr "Bidali arbela"
+
+#: qml/DevicePage.qml:173
+#, kde-format
+msgid "Share File"
+msgstr "Partekatu fitxategia"
+
+#: qml/DevicePage.qml:183
+#, kde-format
+msgid "This device is not paired."
+msgstr "Gailu hau ez dago parekatuta."
+
+#: qml/DevicePage.qml:187
+#, kde-format
+msgctxt "Request pairing with a given device"
+msgid "Pair"
+msgstr "Parekatu"
+
+#: qml/DevicePage.qml:194 qml/DevicePage.qml:203
+#, kde-format
+msgid ""
+"Pair requested\n"
+"Key: "
+msgstr ""
+"Parekatzea eskatu da\n"
+"Gakoa:"
+
+#: qml/DevicePage.qml:209
+#, kde-format
+msgid "Accept"
+msgstr "Onartu"
+
+#: qml/DevicePage.qml:215
+#, kde-format
+msgid "Reject"
+msgstr "Errefuxatu"
+
+#: qml/DevicePage.qml:226
+#, kde-format
+msgid "This device is not reachable"
+msgstr "Gailu hau ez da irisgarria"
+
+#: qml/DevicePage.qml:234
+#, kde-format
+msgid "Please choose a file"
+msgstr "Mesedez aukeratu fitxategi bat"
+
+#: qml/Main.qml:66
+#, kde-format
+msgid "Devices"
+msgstr "Gailuak"
+
+#: qml/Main.qml:74
+#, kde-format
+msgctxt "@action:button"
+msgid "Refresh"
+msgstr "Berritu"
+
+#: qml/Main.qml:76
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Refresh Devices"
+msgstr "Berritu gailuak"
+
+#: qml/Main.qml:112
+#, kde-format
+msgid "Remembered"
+msgstr "Oroitua"
+
+#: qml/Main.qml:114
+#, kde-format
+msgid "Available"
+msgstr "Erabilgarria"
+
+#: qml/Main.qml:116
+#, kde-format
+msgid "Connected"
+msgstr "Konektatua"
+
+#: qml/Main.qml:121
+#, kde-format
+msgid "No devices found"
+msgstr "Ez da gailurik aurkitu"
+
+#: qml/Main.qml:193 qml/Main.qml:208
+#, kde-format
+msgid "Settings"
+msgstr "Ezarpenak"
+
+#: qml/mousepad.qml:16
+#, kde-format
+msgid "Remote Control"
+msgstr "Urruneko agintea"
+
+#: qml/mousepad.qml:61
+#, kde-format
+msgid "Press %1 or the left and right mouse buttons at the same time to unlock"
+msgstr ""
+"Sakatu %1 edo saguaren ezker eta eskuin botoiak aldi berean giltzapetik "
+"askatzeko"
+
+#: qml/mousepad.qml:213
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Left Click"
+msgstr "Ezkerreko klik"
+
+#: qml/mousepad.qml:222
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Middle Click"
+msgstr "Erdiko klik"
+
+#: qml/mousepad.qml:231
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Right Click"
+msgstr "Eskuineko klik"
+
+#: qml/mpris.qml:20
+#, kde-format
+msgid "Multimedia Controls"
+msgstr "Multimedia aginteak"
+
+#: qml/mpris.qml:68
+#, kde-format
+msgid "No players available"
+msgstr "Ez dago jotzaile erabilgarririk"
+
+#: qml/mpris.qml:111
+#, kde-format
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+#: qml/PluginSettings.qml:121
+#, kde-format
+msgid "Configure plugin"
+msgstr "Configuratu plugina"
+
+#: qml/presentationRemote.qml:22
+#, kde-format
+msgid "Enable Full-Screen"
+msgstr "Gaitu pantaila-betea"
+
+#: qml/runcommand.qml:23
+#, kde-format
+msgid "Edit commands"
+msgstr "Editatu komandoak"
+
+#: qml/runcommand.qml:26
+#, kde-format
+msgid "You can edit commands on the connected device"
+msgstr "Komandoak editatu ditzakezu konektatutako gailuan"
+
+#: qml/runcommand.qml:53
+#, kde-format
+msgid "No commands defined"
+msgstr "Ez da komandorik definitu"
+
+#: qml/Settings.qml:13
+#, kde-format
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "Ezarpenak"
+
+#: qml/Settings.qml:21
+#, kde-format
+msgid "Device name"
+msgstr "Gailuaren izena"
+
+#: qml/Settings.qml:33
+#, kde-format
+msgctxt "@title:group"
+msgid "Backends"
+msgstr "Bizkarraldekoak"
+
+#: qml/Settings.qml:54
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: qml/Settings.qml:56
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Loopback"
+msgstr "Atzera-begizta"
+
+#: qml/Settings.qml:58
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Network"
+msgstr "Sarea"
+
+#: qml/Settings.qml:73
+#, kde-format
+msgid "About KDE Connect"
+msgstr "KDE Connect-eri buruz"
+
+#: qml/Settings.qml:81
+#, kde-format
+msgid "About KDE"
+msgstr "KDEri buruz"
+
+#: qml/WelcomePage.qml:27
+#, kde-format
+msgctxt "@title"
+msgid "No Device Selected"
+msgstr "Ez da gailurik hautatu"
+
+#: qml/WelcomePage.qml:35
+#, kde-format
+msgctxt "@info"
+msgid "Make sure to install KDE Connect on your other devices."
+msgstr "Ziurtatu zure gainerako gailuetan KDE Connect instalatzen duzula."
+
+#: qml/WelcomePage.qml:42
+#, kde-format
+msgctxt "@title:context"
+msgid "KDE Connect Android App"
+msgstr "KDE Connect Android aplikazioa"
+
+#: qml/WelcomePage.qml:49
+#, kde-format
+msgctxt "Android Application Store"
+msgid "F-Droid"
+msgstr "F-Droid"
+
+#: qml/WelcomePage.qml:56
+#, kde-format
+msgctxt "Android Application Store"
+msgid "Play Store"
+msgstr "Play saltokia"
+
+#: qml/WelcomePage.qml:62
+#, kde-format
+msgctxt "@title:context"
+msgid "KDE Connect iOS App"
+msgstr "KDE Connect iOS aplikazioa"
+
+#: qml/WelcomePage.qml:67
+#, kde-format
+msgid "Apple Store"
+msgstr "Apple saltokia"
+
+#: qml/WelcomePage.qml:73
+#, kde-format
+msgid ""
+"If you are having problems, visit the <a href=\"https://userbase.kde.org/"
+"KDEConnect\"><span style=\" text-decoration: underline;\">KDE Connect "
+"Community wiki</span></a> for help."
+msgstr ""
+"Arazoak badituzu, bisitatu<a href=\"https://userbase.kde.org/KDEConnect"
+"\"><span style=\" text-decoration: underline;\">KDE Connect Komunitatearen "
+"wikia</span></a> laguntza bila."
+
+#~ msgid ""
+#~ "<html><head/><body><p>No device selected<br><br>If you own an Android "
+#~ "device, make sure to install the <a href=\"https://play.google.com/store/"
+#~ "apps/details?id=org.kde.kdeconnect_tp\"><span style=\" text-decoration: "
+#~ "underline;\">KDE Connect Android app</span></a> (also available <a href="
+#~ "\"https://f-droid.org/repository/browse/?fdid=org.kde.kdeconnect_tp"
+#~ "\"><span style=\" text-decoration: underline;\">from F-Droid</span></a>) "
+#~ "and it should appear in the list. If you have an iPhone, make sure to "
+#~ "install the <a href=\"https://apps.apple.com/us/app/kde-connect/"
+#~ "id1580245991\"><span style=\" text-decoration: underline;\">KDE Connect "
+#~ "iOS app.</span></a> <br><br>If you are having problems, visit the <a href="
+#~ "\"https://userbase.kde.org/KDEConnect\"><span style=\" text-decoration: "
+#~ "underline;\">KDE Connect Community wiki</span></a> for help.</p></body></"
+#~ "html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>Ez da gailurik hautatu<br><br>Android gailu bat "
+#~ "baduzu, instalatu ezazu <a href=\"https://play.google.com/store/apps/"
+#~ "details?id=org.kde.kdeconnect_tp\"><span style=\" text-decoration: "
+#~ "underline;\">KDE Connect Android aplikazioa</span></a> (<a href=\"https://"
+#~ "f-droid.org/repository/browse/?fdid=org.kde.kdeconnect_tp\"><span style="
+#~ "\" text-decoration: underline;\">F-Droid-etik</span></a>ere eskuragarri) "
+#~ "eta zerrendan agertu beharko litzateke. iPhone bat baduzu, instala ezazu "
+#~ "<a href=\"https://apps.apple.com/us/app/kde-connect/id1580245991\"><span "
+#~ "style=\" text-decoration: underline;\">KDE Connect iOS aplikazioa.</"
+#~ "span></a> <br><br>Arazoak badituzu, bisitatu <a href=\"https://userbase."
+#~ "kde.org/KDEConnect\"><span style=\" text-decoration: underline;\">KDE "
+#~ "Connect Komunitatearen wikia</span></a> laguntza bila.</p></body></html>"
+
+#~ msgid "Find devices..."
+#~ msgstr "Aurkitu gailuak..."

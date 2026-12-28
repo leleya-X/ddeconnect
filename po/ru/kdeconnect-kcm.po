@@ -1,0 +1,270 @@
+# Copyright (C) YEAR This_file_is_part_of_KDE
+# This file is distributed under the same license as the PACKAGE package.
+#
+# Julia Dronova <juliette.tux@gmail.com>, 2013, 2021.
+# Alexander Potashev <aspotashev@gmail.com>, 2015, 2017.
+# Alexander Yavorsky <kekcuha@gmail.com>, 2019, 2020, 2021, 2023, 2024, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2025-04-19 02:34+0000\n"
+"PO-Revision-Date: 2025-02-13 11:58+0300\n"
+"Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
+"Language-Team: Russian <kde-russian@lists.kde.ru>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Lokalize 21.08.3\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Юлия Дронова,Александр Поташев,Дмитрий Серов,Ярослав Сидловский"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr ""
+"juliette.tux@gmail.com,aspotashev@gmail.com,dmitri.s93@gmail.com,"
+"zawertun@gmail.com"
+
+#: kcm.cpp:110
+#, kde-format
+msgid "Error: KDE Connect is not running"
+msgstr "Ошибка: приложение KDE Connect не запущено"
+
+#: kcm.cpp:134
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: kcm.cpp:136
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Loopback"
+msgstr "Петлевой интерфейс (Loopback)"
+
+#: kcm.cpp:138
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Network"
+msgstr "Сеть"
+
+#: kcm.cpp:141
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Unknown"
+msgstr "Неизвестно"
+
+#: kcm.cpp:340
+#, kde-format
+msgid "Available plugins"
+msgstr "Доступные модули"
+
+#: kcm.cpp:387
+#, kde-format
+msgid "Error trying to pair: %1"
+msgstr "Ошибка при попытке сопряжения: %1"
+
+#: kcm.cpp:404
+#, kde-format
+msgid "(paired)"
+msgstr "(сопряжено)"
+
+#: kcm.cpp:407
+#, kde-format
+msgid "(not paired)"
+msgstr "(не сопряжено)"
+
+#: kcm.cpp:410
+#, kde-format
+msgid "(incoming pair request)"
+msgstr "(входящий запрос на сопряжение)"
+
+#: kcm.cpp:411 kcm.cpp:415
+#, kde-format
+msgid "Key: %1"
+msgstr "Ключ: %1"
+
+#: kcm.cpp:414
+#, kde-format
+msgid "(pairing requested)"
+msgstr "(запрошено сопряжение)"
+
+#. i18n: ectx: property (text), widget (QLabel, rename_label)
+#: kcm.ui:58
+#, kde-format
+msgid "KDE Connect"
+msgstr "KDE Connect"
+
+#. i18n: ectx: property (text), widget (QToolButton, renameShow_button)
+#: kcm.ui:81
+#, kde-format
+msgid "Edit"
+msgstr "Изменить"
+
+#. i18n: ectx: property (text), widget (QToolButton, renameDone_button)
+#: kcm.ui:102
+#, kde-format
+msgid "Save"
+msgstr "Сохранить"
+
+# BUGME: change to "Refresh list"? --aspotashev
+#. i18n: ectx: property (text), widget (QPushButton, refresh_button)
+#: kcm.ui:127
+#, kde-format
+msgid "Refresh"
+msgstr "Обновить"
+
+#. i18n: ectx: property (text), widget (QLabel, linkProviders_label)
+#: kcm.ui:134
+#, kde-format
+msgid "Backends:"
+msgstr "Модули:"
+
+#. i18n: ectx: property (text), widget (QLabel, name_label)
+#: kcm.ui:216
+#, kde-format
+msgid "Device"
+msgstr "Устройство"
+
+#. i18n: ectx: property (text), widget (QLabel, status_label)
+#: kcm.ui:232
+#, kde-format
+msgid "(status)"
+msgstr "(состояние)"
+
+#. i18n: ectx: property (text), widget (KSqueezedTextLabel, verificationKey)
+#: kcm.ui:255
+#, kde-format
+msgid "KSqueezedTextLabel"
+msgstr "KSqueezedTextLabel"
+
+#. i18n: ectx: property (text), widget (QPushButton, cancel_button)
+#: kcm.ui:286
+#, kde-format
+msgid "Cancel"
+msgstr "Отмена"
+
+#. i18n: ectx: property (text), widget (QPushButton, accept_button)
+#: kcm.ui:312
+#, kde-format
+msgid "Accept"
+msgstr "Принять"
+
+#. i18n: ectx: property (text), widget (QPushButton, reject_button)
+#: kcm.ui:319
+#, kde-format
+msgid "Reject"
+msgstr "Отклонить"
+
+#. i18n: ectx: property (text), widget (QPushButton, pair_button)
+#: kcm.ui:332
+#, kde-format
+msgid "Request pair"
+msgstr "Запросить сопряжение"
+
+#. i18n: ectx: property (text), widget (QPushButton, unpair_button)
+#: kcm.ui:345
+#, kde-format
+msgid "Unpair"
+msgstr "Разорвать сопряжение"
+
+#. i18n: ectx: property (text), widget (QPushButton, ping_button)
+#: kcm.ui:358
+#, kde-format
+msgid "Send ping"
+msgstr "Отправить тестовый сигнал"
+
+#. i18n: ectx: property (text), widget (QLabel, noDeviceLinks)
+#: kcm.ui:396
+#, kde-format
+msgid ""
+"<html><head/><body><p>No device selected.<br><br>If you own an Android "
+"device, make sure to install the <a href=\"https://play.google.com/store/"
+"apps/details?id=org.kde.kdeconnect_tp\"><span style=\" text-decoration: "
+"underline;\">KDE Connect Android app</span></a> (also available <a href="
+"\"https://f-droid.org/repository/browse/?fdid=org.kde.kdeconnect_tp\"><span "
+"style=\" text-decoration: underline;\">from F-Droid</span></a>) and it "
+"should appear in the list. If you have an iPhone, make sure to install the "
+"<a href=\"https://apps.apple.com/us/app/kde-connect/id1580245991\"><span "
+"style=\" text-decoration: underline;\">KDE Connect iOS app</span></a> "
+"<br><br>If you are having problems, visit the <a href=\"https://userbase.kde."
+"org/KDEConnect\"><span style=\" text-decoration: underline;\">KDE Connect "
+"Community wiki</span></a> for help.</p></body></html>"
+msgstr ""
+"<html><head/><body> <p>Устройство не выбрано.<br><br> Если вы используете "
+"мобильное устройство на базе Android, установите <a href=\"https://play."
+"google.com/store/apps/details?id=org.kde.kdeconnect_tp\"><span style=\" text-"
+"decoration: underline;\">мобильное приложение KDE Connect</span></a> (также "
+"доступно <a href=\"https://f-droid.org/repository/browse/?fdid=org.kde."
+"kdeconnect_tp\"><span style=\" text-decoration: underline;\">в F-Droid</"
+"span></a>), — и оно должно появиться в списке. Если вы используете iPhone, "
+"установите <a href=\"https://apps.apple.com/us/app/kde-connect/"
+"id1580245991\"><span style=\" text-decoration: underline;\">KDE Connect для "
+"iOS</span></a><br><br> Если у вас возникли проблемы, посетите <a href="
+"\"https://userbase.kde.org/KDEConnect\"><span style=\" text-decoration: "
+"underline;\">KDE Connect Community wiki</span></a> для получения помощи.</"
+"p></body></html>"
+
+#: list.qml:52
+#, kde-format
+msgid "Remembered"
+msgstr "В списке"
+
+#: list.qml:54
+#, kde-format
+msgid "Available"
+msgstr "Доступно"
+
+#: list.qml:56
+#, kde-format
+msgid "Connected"
+msgstr "Подключено"
+
+#: list.qml:61
+#, kde-format
+msgid "No devices found"
+msgstr "Не найдено ни одного устройства"
+
+#~ msgid "🔑 abababab"
+#~ msgstr "🔑 abababab"
+
+#~ msgid "KDE Connect Settings module"
+#~ msgstr "Модуль настройки KDE Connect"
+
+#~ msgid "(C) 2015 Albert Vaca Cintora"
+#~ msgstr "© Albert Vaca Cintora, 2015"
+
+#~ msgid "Albert Vaca Cintora"
+#~ msgstr "Albert Vaca Cintora"
+
+#~ msgid "(C) 2018 Nicolas Fella"
+#~ msgstr "© Nicolas Fella, 2018"
+
+#~ msgid ""
+#~ "<html><head/><body><p>If you are having problems, visit the <a href="
+#~ "\"https://community.kde.org/KDEConnect\"><span style=\" text-decoration: "
+#~ "underline; \">KDE Connect Community wiki</span></a> for help.</p></body></"
+#~ "html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>Если у вас возникли проблемы, посетите <a href="
+#~ "\"https://community.kde.org/KDEConnect\"><span style=\" text-decoration: "
+#~ "underline; \">вики-страницу о KDE Connect</span></a> для получения помощи."
+#~ "</p></body></html>"
+
+#, fuzzy
+#~| msgid "Available plugins"
+#~ msgid "Unavailable plugins"
+#~ msgstr "Доступные модули"
+
+#~ msgid "Plugins unsupported by the device"
+#~ msgstr "Не поддерживаемые этим устройством модули"
+
+#~ msgid "Plugins"
+#~ msgstr "Модули"

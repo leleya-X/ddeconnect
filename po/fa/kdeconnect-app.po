@@ -1,0 +1,380 @@
+# Copyright (C) 2025 This file is copyright:
+# This file is distributed under the same license as the kdeconnect-kde package.
+#
+# SPDX-FileCopyrightText: 2025 Sohrab Behdani <behdanisohrab@gmail.com>
+# SPDX-FileCopyrightText: 2025 Alireza Rashidi <injaneb@dock.com>
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeconnect-kde\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2025-04-19 02:34+0000\n"
+"PO-Revision-Date: 2025-05-27 14:36+0330\n"
+"Last-Translator: Sohrab Behdani <behdanisohrab@gmail.com>\n"
+"Language-Team: fa\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Lokalize 25.04.1\n"
+
+#: main.cpp:29 main.cpp:31
+#, kde-format
+msgid "KDE Connect"
+msgstr "کی‌دی‌ای کانکت"
+
+#: main.cpp:33
+#, kde-format
+msgid "(c) 2015, Aleix Pol Gonzalez"
+msgstr "(C) 2015 Aleix Pol Gonzalez"
+
+#: main.cpp:34
+#, kde-format
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: main.cpp:34
+#, kde-format
+msgid "Maintainer"
+msgstr "نگهدارنده"
+
+#: main.cpp:35
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "علیرضا رشیدی"
+
+#: main.cpp:35
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "injaneb@duck.com"
+
+#: main.cpp:63
+#, kde-format
+msgid "URL to share"
+msgstr "پیوند برای هم‌رسانی"
+
+#: qml/DevicePage.qml:28
+#, kde-format
+msgid "Unpair"
+msgstr "جداسازی"
+
+#: qml/DevicePage.qml:33
+#, kde-format
+msgid "Send Ping"
+msgstr "صدا زدن"
+
+#: qml/DevicePage.qml:41 qml/PluginSettings.qml:20
+#, kde-format
+msgid "Plugin Settings"
+msgstr "تنظیمات افزونه"
+
+#: qml/DevicePage.qml:60
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Actions"
+msgstr "کنش‌ها"
+
+#: qml/DevicePage.qml:62
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Controls"
+msgstr "کنترل‌ها"
+
+#: qml/DevicePage.qml:108
+#, kde-format
+msgid "Multimedia control"
+msgstr "کنترل رسانه"
+
+#: qml/DevicePage.qml:116
+#, kde-format
+msgid "Remote input"
+msgstr "ورودی دوردست"
+
+#: qml/DevicePage.qml:124 qml/runcommand.qml:16
+#, kde-format
+msgid "Run command"
+msgstr "اجرای دستور"
+
+#: qml/DevicePage.qml:132 qml/presentationRemote.qml:15
+#, kde-format
+msgid "Presentation Remote"
+msgstr "کنترل نمایش"
+
+#: qml/DevicePage.qml:140 qml/volume.qml:16
+#, kde-format
+msgid "Volume control"
+msgstr "کنترل صدا"
+
+#: qml/DevicePage.qml:150 qml/mousepad.qml:44
+#, kde-format
+msgid "Lock"
+msgstr "قفل"
+
+#: qml/DevicePage.qml:150
+#, kde-format
+msgid "Unlock"
+msgstr "قفل‌گشایی"
+
+#: qml/DevicePage.qml:158
+#, kde-format
+msgid "Find Device"
+msgstr "یافتن دستگاه"
+
+#: qml/DevicePage.qml:166
+#, kde-format
+msgid "Send Clipboard"
+msgstr "فرستادن بریده‌دان"
+
+#: qml/DevicePage.qml:173
+#, kde-format
+msgid "Share File"
+msgstr "هم‌رسانی پرونده"
+
+#: qml/DevicePage.qml:183
+#, kde-format
+msgid "This device is not paired."
+msgstr "این دستگاه جفت نشده است."
+
+#: qml/DevicePage.qml:187
+#, kde-format
+msgctxt "Request pairing with a given device"
+msgid "Pair"
+msgstr "جفت کردن"
+
+#: qml/DevicePage.qml:194 qml/DevicePage.qml:203
+#, kde-format
+msgid ""
+"Pair requested\n"
+"Key: "
+msgstr ""
+"درخواست جفت‌سازی\n"
+"کلید: "
+
+#: qml/DevicePage.qml:209
+#, kde-format
+msgid "Accept"
+msgstr "پذیرش"
+
+#: qml/DevicePage.qml:215
+#, kde-format
+msgid "Reject"
+msgstr "رد"
+
+#: qml/DevicePage.qml:226
+#, kde-format
+msgid "This device is not reachable"
+msgstr "این دستگاه در دسترس نیست"
+
+#: qml/DevicePage.qml:234
+#, kde-format
+msgid "Please choose a file"
+msgstr "پرونده‌ای برگزینید"
+
+#: qml/Main.qml:66
+#, kde-format
+msgid "Devices"
+msgstr "دستگاه‌ها"
+
+#: qml/Main.qml:74
+#, kde-format
+msgctxt "@action:button"
+msgid "Refresh"
+msgstr "نوسازی"
+
+#: qml/Main.qml:76
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Refresh Devices"
+msgstr "نوسازی دستگاه‌ها"
+
+#: qml/Main.qml:112
+#, kde-format
+msgid "Remembered"
+msgstr "شناخته شده"
+
+#: qml/Main.qml:114
+#, kde-format
+msgid "Available"
+msgstr "در دسترس"
+
+#: qml/Main.qml:116
+#, kde-format
+msgid "Connected"
+msgstr "پیوسته"
+
+#: qml/Main.qml:121
+#, kde-format
+msgid "No devices found"
+msgstr "دستگاهی یافت نشد"
+
+#: qml/Main.qml:193 qml/Main.qml:208
+#, kde-format
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: qml/mousepad.qml:16
+#, kde-format
+msgid "Remote Control"
+msgstr "کنترل دوردست"
+
+#: qml/mousepad.qml:61
+#, kde-format
+msgid "Press %1 or the left and right mouse buttons at the same time to unlock"
+msgstr "برای گشودن قفل، %1 یا دکمه‌های چپ و راست موشواره را همزمان فشار دهید"
+
+#: qml/mousepad.qml:213
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Left Click"
+msgstr "کلیک چپ"
+
+#: qml/mousepad.qml:222
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Middle Click"
+msgstr "کلیک میانی"
+
+#: qml/mousepad.qml:231
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Right Click"
+msgstr "کلیک راست"
+
+#: qml/mpris.qml:20
+#, kde-format
+msgid "Multimedia Controls"
+msgstr "کنترل‌های رسانه"
+
+#: qml/mpris.qml:68
+#, kde-format
+msgid "No players available"
+msgstr "پخش‌کننده‌ای در دسترس نیست"
+
+#: qml/mpris.qml:111
+#, kde-format
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+#: qml/PluginSettings.qml:121
+#, kde-format
+msgid "Configure plugin"
+msgstr "پیکربندی افزونه"
+
+#: qml/presentationRemote.qml:22
+#, kde-format
+msgid "Enable Full-Screen"
+msgstr "فعال‌سازی تمام‌صفحه"
+
+#: qml/runcommand.qml:23
+#, kde-format
+msgid "Edit commands"
+msgstr "ویرایش دستورها"
+
+#: qml/runcommand.qml:26
+#, kde-format
+msgid "You can edit commands on the connected device"
+msgstr "می‌توانید دستورها را در دستگاه پیوسته ویرایش کنید"
+
+#: qml/runcommand.qml:53
+#, kde-format
+msgid "No commands defined"
+msgstr "دستوری تعریف نشده"
+
+#: qml/Settings.qml:13
+#, kde-format
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: qml/Settings.qml:21
+#, kde-format
+msgid "Device name"
+msgstr "نام دستگاه"
+
+#: qml/Settings.qml:33
+#, kde-format
+msgctxt "@title:group"
+msgid "Backends"
+msgstr "پشتوانه‌ها"
+
+#: qml/Settings.qml:54
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Bluetooth"
+msgstr "بلوتوث"
+
+#: qml/Settings.qml:56
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Loopback"
+msgstr "محلی"
+
+#: qml/Settings.qml:58
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Network"
+msgstr "شبکه"
+
+#: qml/Settings.qml:73
+#, kde-format
+msgid "About KDE Connect"
+msgstr "درباره کی‌دی‌ای کانکت"
+
+#: qml/Settings.qml:81
+#, kde-format
+msgid "About KDE"
+msgstr "درباره کی‌دی‌ای"
+
+#: qml/WelcomePage.qml:27
+#, kde-format
+msgctxt "@title"
+msgid "No Device Selected"
+msgstr "دستگاهی برگزیده نشده"
+
+#: qml/WelcomePage.qml:35
+#, kde-format
+msgctxt "@info"
+msgid "Make sure to install KDE Connect on your other devices."
+msgstr "مطمئن شوید که کی‌دی‌ای کانکت را روی دستگاه‌های دیگرتان نصب کرده‌اید."
+
+#: qml/WelcomePage.qml:42
+#, kde-format
+msgctxt "@title:context"
+msgid "KDE Connect Android App"
+msgstr "برنامه کی‌دی‌ای کانکت برای اندروید"
+
+#: qml/WelcomePage.qml:49
+#, kde-format
+msgctxt "Android Application Store"
+msgid "F-Droid"
+msgstr "اف‌دروید"
+
+#: qml/WelcomePage.qml:56
+#, kde-format
+msgctxt "Android Application Store"
+msgid "Play Store"
+msgstr "فروشگاه پلی"
+
+#: qml/WelcomePage.qml:62
+#, kde-format
+msgctxt "@title:context"
+msgid "KDE Connect iOS App"
+msgstr "برنامه کی‌دی‌ای کانکت برای آی‌اواس"
+
+#: qml/WelcomePage.qml:67
+#, kde-format
+msgid "Apple Store"
+msgstr "فروشگاه اپل"
+
+#: qml/WelcomePage.qml:73
+#, kde-format
+msgid ""
+"If you are having problems, visit the <a href=\"https://userbase.kde.org/"
+"KDEConnect\"><span style=\" text-decoration: underline;\">KDE Connect "
+"Community wiki</span></a> for help."
+msgstr ""
+"اگر به مشکل خوردید، برای راهنمایی به <a href=\"https://userbase.kde.org/"
+"KDEConnect\"><span style=\" text-decoration: underline;\">ویکی جامعه KDE "
+"Connect</span></a> بروید."

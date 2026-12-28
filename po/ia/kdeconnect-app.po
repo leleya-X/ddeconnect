@@ -1,0 +1,414 @@
+# Copyright (C) 2023 This file is copyright:
+# This file is distributed under the same license as the kdeconnect-kde package.
+#
+# SPDX-FileCopyrightText: 2020, 2021, 2023, 2024, 2025 Giovanni Sora <g.sora@tiscali.it>
+# giovanni <g.sora@tiscali.it>, 2024.
+msgid ""
+msgstr ""
+"Project-Id-Version: kdeconnect-kde\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2025-04-19 02:34+0000\n"
+"PO-Revision-Date: 2025-03-04 12:57+0100\n"
+"Last-Translator: giovanni <g.sora@tiscali.it>\n"
+"Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
+"Language: ia\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Lokalize 23.08.5\n"
+
+#: main.cpp:29 main.cpp:31
+#, kde-format
+msgid "KDE Connect"
+msgstr "KDE Connect"
+
+#: main.cpp:33
+#, kde-format
+msgid "(c) 2015, Aleix Pol Gonzalez"
+msgstr "(C) 2015, Aleix Pol Gonzalez"
+
+#: main.cpp:34
+#, kde-format
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: main.cpp:34
+#, kde-format
+msgid "Maintainer"
+msgstr "Mantenitor"
+
+#: main.cpp:35
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Giovanni Sora"
+
+#: main.cpp:35
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "g.sora@tiscali.it"
+
+#: main.cpp:63
+#, kde-format
+msgid "URL to share"
+msgstr "URL de impartir"
+
+#: qml/DevicePage.qml:28
+#, kde-format
+msgid "Unpair"
+msgstr "De-Associa"
+
+#: qml/DevicePage.qml:33
+#, kde-format
+msgid "Send Ping"
+msgstr "Invia Ping"
+
+#: qml/DevicePage.qml:41 qml/PluginSettings.qml:20
+#, kde-format
+msgid "Plugin Settings"
+msgstr "Preferentias de plugin"
+
+#: qml/DevicePage.qml:60
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Actions"
+msgstr "Actiones"
+
+#: qml/DevicePage.qml:62
+#, kde-format
+msgctxt "@title:group device page section header"
+msgid "Controls"
+msgstr "Controlos"
+
+#: qml/DevicePage.qml:108
+#, kde-format
+msgid "Multimedia control"
+msgstr "Controlo mutimedia"
+
+#: qml/DevicePage.qml:116
+#, kde-format
+msgid "Remote input"
+msgstr "Entrata remote"
+
+#: qml/DevicePage.qml:124 qml/runcommand.qml:16
+#, kde-format
+msgid "Run command"
+msgstr "Executa Commando"
+
+#: qml/DevicePage.qml:132 qml/presentationRemote.qml:15
+#, kde-format
+msgid "Presentation Remote"
+msgstr "Presentation Remote"
+
+#: qml/DevicePage.qml:140 qml/volume.qml:16
+#, kde-format
+msgid "Volume control"
+msgstr "Controlo de volumine"
+
+#: qml/DevicePage.qml:150 qml/mousepad.qml:44
+#, kde-format
+msgid "Lock"
+msgstr "Bloca"
+
+#: qml/DevicePage.qml:150
+#, kde-format
+msgid "Unlock"
+msgstr "Disbloca"
+
+#: qml/DevicePage.qml:158
+#, kde-format
+msgid "Find Device"
+msgstr "Trova dispositivo"
+
+#: qml/DevicePage.qml:166
+#, kde-format
+msgid "Send Clipboard"
+msgstr "Invia Area de transferentia"
+
+#: qml/DevicePage.qml:173
+#, kde-format
+msgid "Share File"
+msgstr "Comparti file"
+
+#: qml/DevicePage.qml:183
+#, kde-format
+msgid "This device is not paired."
+msgstr "Iste dispositivo non es associate."
+
+#: qml/DevicePage.qml:187
+#, kde-format
+msgctxt "Request pairing with a given device"
+msgid "Pair"
+msgstr "Associa"
+
+#: qml/DevicePage.qml:194 qml/DevicePage.qml:203
+#, kde-format
+msgid ""
+"Pair requested\n"
+"Key: "
+msgstr ""
+"Coppiar requirite\n"
+"Clave: "
+
+#: qml/DevicePage.qml:209
+#, kde-format
+msgid "Accept"
+msgstr "Accepta"
+
+#: qml/DevicePage.qml:215
+#, kde-format
+msgid "Reject"
+msgstr "Rejecta"
+
+#: qml/DevicePage.qml:226
+#, kde-format
+msgid "This device is not reachable"
+msgstr "Iste dispositivo non es attingibile"
+
+#: qml/DevicePage.qml:234
+#, kde-format
+msgid "Please choose a file"
+msgstr "Pro favor tu selige un file"
+
+#: qml/Main.qml:66
+#, kde-format
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: qml/Main.qml:74
+#, kde-format
+msgctxt "@action:button"
+msgid "Refresh"
+msgstr "Refresca"
+
+#: qml/Main.qml:76
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Refresh Devices"
+msgstr "Refresca Dispositivos"
+
+#: qml/Main.qml:112
+#, kde-format
+msgid "Remembered"
+msgstr "Rememorate"
+
+#: qml/Main.qml:114
+#, kde-format
+msgid "Available"
+msgstr "Disponibile"
+
+#: qml/Main.qml:116
+#, kde-format
+msgid "Connected"
+msgstr "Connectite"
+
+#: qml/Main.qml:121
+#, kde-format
+msgid "No devices found"
+msgstr "Necun dispositivo trovate"
+
+#: qml/Main.qml:193 qml/Main.qml:208
+#, kde-format
+msgid "Settings"
+msgstr "Preferentias"
+
+#: qml/mousepad.qml:16
+#, kde-format
+msgid "Remote Control"
+msgstr "Controlo remote o teleguidage"
+
+#: qml/mousepad.qml:61
+#, kde-format
+msgid "Press %1 or the left and right mouse buttons at the same time to unlock"
+msgstr ""
+"Pressa %1 o le buttones sinistre e dextere de mus al mesme tempore per "
+"disblocar"
+
+#: qml/mousepad.qml:213
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Left Click"
+msgstr "Click sinistre"
+
+#: qml/mousepad.qml:222
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Middle Click"
+msgstr "Click in medio"
+
+#: qml/mousepad.qml:231
+#, kde-format
+msgctxt "@action:button accessible"
+msgid "Right Click"
+msgstr "Pulsa a dextera:"
+
+#: qml/mpris.qml:20
+#, kde-format
+msgid "Multimedia Controls"
+msgstr "Controlos de Multimedia"
+
+#: qml/mpris.qml:68
+#, kde-format
+msgid "No players available"
+msgstr "Necun reproductores disponibile"
+
+#: qml/mpris.qml:111
+#, kde-format
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+#: qml/PluginSettings.qml:121
+#, kde-format
+msgid "Configure plugin"
+msgstr "Configura Plugin"
+
+#: qml/presentationRemote.qml:22
+#, kde-format
+msgid "Enable Full-Screen"
+msgstr "Habilita schermo plen"
+
+#: qml/runcommand.qml:23
+#, kde-format
+msgid "Edit commands"
+msgstr "Edita commandos"
+
+#: qml/runcommand.qml:26
+#, kde-format
+msgid "You can edit commands on the connected device"
+msgstr "Tu pote modificar commandos sur le dispositivo connectite"
+
+#: qml/runcommand.qml:53
+#, kde-format
+msgid "No commands defined"
+msgstr "Necun commandos definite"
+
+#: qml/Settings.qml:13
+#, kde-format
+msgctxt "@title:window"
+msgid "Settings"
+msgstr "Preferentias"
+
+#: qml/Settings.qml:21
+#, kde-format
+msgid "Device name"
+msgstr "Nomine de dispositivo"
+
+#: qml/Settings.qml:33
+#, kde-format
+msgctxt "@title:group"
+msgid "Backends"
+msgstr "Retro-administrationes"
+
+#: qml/Settings.qml:54
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: qml/Settings.qml:56
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Loopback"
+msgstr "Loopback"
+
+#: qml/Settings.qml:58
+#, kde-format
+msgctxt "@info KDE Connect provider name"
+msgid "Network"
+msgstr "Rete"
+
+#: qml/Settings.qml:73
+#, kde-format
+msgid "About KDE Connect"
+msgstr "Re KDE Connect"
+
+#: qml/Settings.qml:81
+#, kde-format
+msgid "About KDE"
+msgstr "A proposio de KDE"
+
+#: qml/WelcomePage.qml:27
+#, kde-format
+msgctxt "@title"
+msgid "No Device Selected"
+msgstr "Nulle dispositivo seligite"
+
+#: qml/WelcomePage.qml:35
+#, kde-format
+msgctxt "@info"
+msgid "Make sure to install KDE Connect on your other devices."
+msgstr "Assecura te a installar KDE Commect sur tu altere dispositivos."
+
+#: qml/WelcomePage.qml:42
+#, kde-format
+msgctxt "@title:context"
+msgid "KDE Connect Android App"
+msgstr "KDE Connect Android App"
+
+#: qml/WelcomePage.qml:49
+#, kde-format
+msgctxt "Android Application Store"
+msgid "F-Droid"
+msgstr "F-Droid"
+
+#: qml/WelcomePage.qml:56
+#, kde-format
+msgctxt "Android Application Store"
+msgid "Play Store"
+msgstr "Play Store"
+
+#: qml/WelcomePage.qml:62
+#, kde-format
+msgctxt "@title:context"
+msgid "KDE Connect iOS App"
+msgstr "KDE Connect iOS App"
+
+#: qml/WelcomePage.qml:67
+#, kde-format
+msgid "Apple Store"
+msgstr "Apple Store"
+
+#: qml/WelcomePage.qml:73
+#, kde-format
+msgid ""
+"If you are having problems, visit the <a href=\"https://userbase.kde.org/"
+"KDEConnect\"><span style=\" text-decoration: underline;\">KDE Connect "
+"Community wiki</span></a> for help."
+msgstr ""
+"Si tu ha problemas, visita le <a href=\"https://userbase.kde.org/KDEConnect"
+"\"><span style=\" text-decoration: underline;\">KDE Connect Community wiki</"
+"span></a>per adjuta."
+
+#~ msgid ""
+#~ "<html><head/><body><p>No device selected<br><br>If you own an Android "
+#~ "device, make sure to install the <a href=\"https://play.google.com/store/"
+#~ "apps/details?id=org.kde.kdeconnect_tp\"><span style=\" text-decoration: "
+#~ "underline;\">KDE Connect Android app</span></a> (also available <a href="
+#~ "\"https://f-droid.org/repository/browse/?fdid=org.kde.kdeconnect_tp"
+#~ "\"><span style=\" text-decoration: underline;\">from F-Droid</span></a>) "
+#~ "and it should appear in the list. If you have an iPhone, make sure to "
+#~ "install the <a href=\"https://apps.apple.com/us/app/kde-connect/"
+#~ "id1580245991\"><span style=\" text-decoration: underline;\">KDE Connect "
+#~ "iOS app.</span></a> <br><br>If you are having problems, visit the <a href="
+#~ "\"https://userbase.kde.org/KDEConnect\"><span style=\" text-decoration: "
+#~ "underline;\">KDE Connect Community wiki</span></a> for help.</p></body></"
+#~ "html>"
+#~ msgstr ""
+#~ "<html><head/><body><p>Nulle dispositivo seligite.<br><br>Si tu possede un "
+#~ "dispositivo Android, assecura te installar le app <a href=\"https://play."
+#~ "google.com/store/apps/details?id=org.kde.kdeconnect_tp\"><span style=\" "
+#~ "text-decoration: underline;\">KDE Connect Android </span></a> (anque "
+#~ "disponibile <a href=\"https://f-droid.org/repository/browse/?fdid=org.kde."
+#~ "kdeconnect_tp\"><span style=\" text-decoration: underline;\">ex F-Droid</"
+#~ "span></a>) e deberea apparer in le lista.Si tu ha un iPhone, assecura te "
+#~ "installar le app  <a href=\"https://apps.apple.com/us/app/kde-connect/"
+#~ "id1580245991\"><span style=\"text-decoration: underline;\">KDE Connect "
+#~ "iOS</span></a> <br><br>Si tu es havente problemas, visita le <a href="
+#~ "\"https://userbase.kde.org/KDEConnect\"><span style=\" text-decoration: "
+#~ "underline;\">KDE Connect Community wiki</span></a> per adjuta</p></body></"
+#~ "html>"
+
+#~ msgid "Find devices..."
+#~ msgstr "Trova dispositivos..."
