@@ -55,7 +55,7 @@ void DdeConnectBridge::setActive(bool active)
         return;
 
     m_active = active;
-    emit activeChanged();
+    Q_EMIT activeChanged();
 
     if (m_active) {
         m_timer->start();
@@ -331,7 +331,7 @@ void DdeConnectBridge::shareUrl(const QString &deviceId, const QString &url)
         return;
     QUrl parsed = QUrl::fromUserInput(normalized);
     if (!parsed.isValid() || parsed.toString().isEmpty()) {
-        emit actionMessage(tr("链接无效"), false);
+        Q_EMIT actionMessage(tr("链接无效"), false);
         return;
     }
     const QString name = deviceName(deviceId);
@@ -366,7 +366,7 @@ void DdeConnectBridge::browseFiles(const QString &deviceId)
                     qWarning().noquote() << "ddeconnect-bridge: browse files failed:"
                                          << (reply.isError() ? reply.error().message()
                                                              : QStringLiteral("device did not mount"));
-                    emit actionMessage(tr("无法浏览 %1 的文件").arg(name), false);
+                    Q_EMIT actionMessage(tr("无法浏览 %1 的文件").arg(name), false);
                 }
                 self->deleteLater();
             });
@@ -442,9 +442,9 @@ void DdeConnectBridge::invokeAction(const QString &deviceId, const QString &path
                     qWarning().noquote() << "ddeconnect-bridge:" << method
                                          << "failed:" << self->error().message();
                     if (!failureMessage.isEmpty())
-                        emit actionMessage(failureMessage, false);
+                        Q_EMIT actionMessage(failureMessage, false);
                 } else if (!successMessage.isEmpty()) {
-                    emit actionMessage(successMessage, true);
+                        Q_EMIT actionMessage(successMessage, true);
                 }
                 self->deleteLater();
             });
@@ -520,12 +520,12 @@ void DdeConnectBridge::runAction(bool isPing, const QString &deviceId,
                 if (self->isError()) {
                     qWarning().noquote() << "ddeconnect-bridge: action failed:"
                                          << self->error().message();
-                    emit actionMessage(
+                    Q_EMIT actionMessage(
                             isPing ? tr("向 %1 发送 Ping 失败").arg(name)
                                    : tr("请求 %1 响铃失败").arg(name),
                             false);
                 } else {
-                    emit actionMessage(
+                    Q_EMIT actionMessage(
                             isPing ? tr("已向 %1 发送 Ping").arg(name)
                                    : tr("正在响铃：%1").arg(name),
                             true);
@@ -539,7 +539,7 @@ void DdeConnectBridge::setReady(bool ready)
     if (m_ready == ready)
         return;
     m_ready = ready;
-    emit readyChanged();
+    Q_EMIT readyChanged();
 }
 
 void DdeConnectBridge::setAvailable(bool available)
@@ -547,7 +547,7 @@ void DdeConnectBridge::setAvailable(bool available)
     if (m_available == available)
         return;
     m_available = available;
-    emit availableChanged();
+    Q_EMIT availableChanged();
 }
 
 void DdeConnectBridge::setDevices(const QVariantList &devices)
@@ -555,5 +555,5 @@ void DdeConnectBridge::setDevices(const QVariantList &devices)
     if (m_devices == devices)
         return;
     m_devices = devices;
-    emit devicesChanged();
+    Q_EMIT devicesChanged();
 }

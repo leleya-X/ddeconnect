@@ -11,7 +11,9 @@ ddeconnect 是 KDE Connect 在 DDE 桌面上的实现，可与 KDE Connect 设�
 - 本地 D-Bus：`org.ddeconnect`，对象路径 `/modules/ddeconnect`
 - 配置目录：`~/.config/ddeconnect`（首次启动会迁移旧的 `~/.config/kdeconnect`）
 - 设备后端：构建完整的 KDE Connect 设备插件集合（Linux 下 28 个）
-- DDE 桌面组件：`org.ddeconnect`，源码在 `dde-desktop-widgets` 仓库
+- DDE 桌面组件：`org.ddeconnect`，随本包安装到系统级位置
+  `/usr/share/dde-shell/org.ddeconnect`；前端源码也保留在 `org.ddeconnect/`，
+  原始组件仓库为 `dde-desktop-widgets`
 - 后端原生 QML 桥源码：`widgets-backend/`
 
 桌面通知、图标和打开文件夹等有 DTK 等价能力的部分使用 DTK；没有 DTK 等价能力的
@@ -35,7 +37,7 @@ ddeconnect 是 KDE Connect 在 DDE 桌面上的实现，可与 KDE Connect 设�
 ```bash
 ./scripts/build-deepin.sh
 ./scripts/package-deb.sh
-sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
+sudo apt install ./dist/ddeconnect_25.04.2-dde2_amd64.deb
 ```
 
 标准安装是系统 `.deb`。如果之前安装过旧用户级服务，应先卸载它，避免与系统包

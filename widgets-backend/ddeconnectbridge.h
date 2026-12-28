@@ -39,7 +39,7 @@ public:
     Q_INVOKABLE void remoteMediaAction(const QString &deviceId, const QString &action);
     Q_INVOKABLE void sendRemoteKey(const QString &deviceId, int key, int modifiers, const QString &text);
 
-signals:
+Q_SIGNALS:
     void activeChanged();
     void readyChanged();
     void availableChanged();

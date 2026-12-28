@@ -1,0 +1,28 @@
+{
+    "groups": [
+        {
+            "key": "ddeconnect",
+            "name": "ddeconnect",
+            "groups": [
+                {
+                    "key": "display",
+                    "name": "显示",
+                    "options": [
+                        {
+                            "key": "showOffline",
+                            "name": "显示离线设备",
+                            "type": "switchbutton",
+                            "default": true
+                        },
+                        {
+                            "key": "showNetwork",
+                            "name": "显示移动网络",
+                            "type": "switchbutton",
+                            "default": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

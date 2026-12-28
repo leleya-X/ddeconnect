@@ -29,3 +29,10 @@ target_link_libraries(ddeconnect-probe PRIVATE
     Qt6::Core
     Qt6::DBus
 )
+
+if (NOT DEFINED KDE_INSTALL_DATADIR)
+    set(KDE_INSTALL_DATADIR "share")
+endif()
+install(TARGETS ddeconnectbackend
+    LIBRARY DESTINATION ${KDE_INSTALL_DATADIR}/dde-shell/org.ddeconnect/backend
+)

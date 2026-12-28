@@ -75,7 +75,8 @@ Description: ddeconnect for the Deepin desktop environment
  ddeconnect implements the KDE Connect device protocol for DDE while using
  its own ddeconnect product and local service identities. It is compatible
  with KDE Connect devices. This package provides the ddeconnectd daemon,
- ddeconnect-cli, and the KDE Connect device plugins available in this build.
+ ddeconnect-cli, the KDE Connect device plugins available in this build, and
+ the org.ddeconnect desktop widget installed in /usr/share/dde-shell.
 EOF
 chmod 644 "$ROOT/DEBIAN/control"
 

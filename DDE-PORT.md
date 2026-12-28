@@ -6,8 +6,9 @@ ddeconnect 自己的标识。当前实现以 **KDE Connect 25.04.2** 为上游�
 本地配置目录为 `~/.config/ddeconnect`；首次启动时会从旧的
 `~/.config/kdeconnect` 迁移配对与证书数据。
 
-本仓库提供 ddeconnect 的会话 D-Bus 后端；DDE 桌面前端是
-`dde-desktop-widgets` 仓库中的 `org.ddeconnect` 桌面组件。KDE Connect 上游的
+本仓库提供 ddeconnect 的会话 D-Bus 后端和系统级 `org.ddeconnect` 桌面组件；
+组件随 ddeconnect 包安装到 `/usr/share/dde-shell/org.ddeconnect`，前端源码同时
+位于本仓库 `org.ddeconnect/` 与独立的 `dde-desktop-widgets` 仓库。KDE Connect 上游的
 Plasma 小组件及其 declarative plugin、独立 App、托盘指示灯、KCM 前端、KIO
 插件、URL handler、KDE 文件管理器扩展、SMS 应用和上游 GUI 测试已从源码树移除。
 
@@ -42,6 +43,9 @@ Plasma 小组件及其 declarative plugin、独立 App、托盘指示灯、KCM �
   `pausemusic`、`runcommand`、`sendnotifications`、`share` 六种插件配置页用
   DTK 标准对话框实现。
   配套安装 `/usr/share/applications/org.ddeconnect-settings.desktop`。
+- 系统级桌面组件 `org.ddeconnect`：组件 QML、`metadata.json`、`settings.json`、
+  预览图、`backend/qmldir` 和由顶层构建生成的 `libddeconnectbackend.so`，安装到
+  `/usr/share/dde-shell/org.ddeconnect`，供 dde-shell 和 dde-plugin-manager 使用。
 - D-Bus 激活文件、XDG 自启动文件、图标和翻译。
 
 ![ddeconnect-settings 标准 DTK 设置界面](docs/ddeconnect-settings.png)
@@ -168,8 +172,9 @@ org.ddeconnect
 
 `org.ddeconnect` 桌面组件的 QML 通过 `DdeConnectBackend` 模块读取上述
 D-Bus 接口。这一 Qt QML 桥的 C++ 源码、插件注册、构建脚本和 mock 测试在
-本仓库的 `widgets-backend/`；`dde-desktop-widgets` 的组件目录中只保留运行所需
-的 `qmldir` 和已构建模块。
+本仓库的 `widgets-backend/`；组件的 `org.ddeconnect/backend/` 只保留 `qmldir`，
+`libddeconnectbackend.so` 由顶层 CMake 构建，并随 ddeconnect 包安装到
+`/usr/share/dde-shell/org.ddeconnect/backend/`。
 
 当 `org.ddeconnect` 尚未注册时，桥会请求 D-Bus 激活；因此即使登录早期
 daemon 还未由 XDG 自启动拉起，小组件也会通过 D-Bus 自动启动它。
@@ -221,7 +226,7 @@ ddeconnect 的标准安装方式是系统 `.deb`。不要同时保留旧的用�
 
 ```bash
 ./scripts/package-deb.sh
-sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
+sudo apt install ./dist/ddeconnect_25.04.2-dde2_amd64.deb
 ```
 
 系统包安装：
@@ -230,6 +235,7 @@ sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
 - `/usr/share/applications/org.ddeconnect-settings.desktop`
 - `/usr/share/dbus-1/services/org.ddeconnect.service`
 - `/etc/xdg/autostart/org.ddeconnect.daemon.desktop`
+- `/usr/share/dde-shell/org.ddeconnect/`（桌面组件及其原生 QML 后端）
 - 设备插件、D-Bus 接口和文档
 
 `org.ddeconnect.service` 允许 D-Bus 按需激活 `ddeconnectd`；XDG 自启动文件
@@ -241,11 +247,12 @@ sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
 
 ## DDE 桌面组件
 
-后端只提供 D-Bus 和设备协议；DDE 前端来自 `dde-desktop-widgets` 的
-`org.ddeconnect` 组件。它按 DDE 第三方组件的标准用户目录安装到
-`~/.local/share/dde-shell/org.ddeconnect`，其中必须包含已构建的
-`backend/libddeconnectbackend.so`。既有桌面实例的 `pluginId` 同步更新为
-`org.ddeconnect`，重启管理器后可恢复原位置和尺寸的实例。
+后端只提供 D-Bus 和设备协议；DDE 前端是 `org.ddeconnect` 组件，随 ddeconnect
+包安装到系统级目录 `/usr/share/dde-shell/org.ddeconnect`，其中包含已构建的
+`backend/libddeconnectbackend.so`。dde-plugin-manager 会把系统级组件识别为
+软件包提供的组件；在卡片上点击“卸载”时只提示“这个插件由软件包提供，请删除
+软件包。”，不会删除组件目录。也可以继续用管理器的“新插件”把组件包安装到
+用户级目录 `~/.local/share/dde-shell/org.ddeconnect`。
 
 `org.ddeconnect` 组件自身可以通过 DTK `DSettingsDialog` 显示小组件设置（显示
 离线设备、显示移动网络等）。设备列表、配对与插件配置由独立的 DTK 设置应用
@@ -306,6 +313,12 @@ ddeconnect-cli -d <设备ID> --pair
   QML 启动错误。
 - 系统包安装后 `ddeconnectd` 可由 D-Bus 激活；`org.ddeconnect` 小组件在
   daemon 停止后也会请求 D-Bus 激活。
+- `ddeconnect 25.04.2-dde2` 系统包已包含
+  `/usr/share/dde-shell/org.ddeconnect/`（含构建出的
+  `backend/libddeconnectbackend.so`）；`dde-plugin-manager 1.0.10` 能识别该
+  系统级组件，点击“卸载”提示“这个插件由软件包提供，请删除软件包。”，不会删除
+  插件目录。移走原有用户级组件副本后，新的 `dde-shell -p org.ddeconnect` 实例
+  从系统路径加载后端。
 - 使用真实联调数据和 DDE 小组件的 QML 离屏渲染，确认前端显示设备、电量、
   按钮（见 `docs/deepin-27-widget.png`）；截图标题使用 ddeconnect 产品名。
 - 旧 `~/.config/kdeconnect` 复制/迁移到 `~/.config/ddeconnect`，

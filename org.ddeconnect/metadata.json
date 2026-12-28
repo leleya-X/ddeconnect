@@ -1,0 +1,17 @@
+{
+    "Plugin": {
+        "Version": "1.0",
+        "Id": "org.ddeconnect",
+        "Url": "main.qml",
+        "ContainmentType": "Panel",
+        "Category": "DesktopWidget",
+        "Visibility": "Public",
+        "Name": "ddeconnect",
+        "Description": "显示 ddeconnect 已配对设备，在设备条目内展开设备操作和媒体控制",
+        "Width": 400,
+        "Height": 300,
+        "MinWidth": 360,
+        "MinHeight": 220,
+        "Preview": "preview.png"
+    }
+}

@@ -93,6 +93,15 @@ add_subdirectory(settings)
 add_subdirectory(icons)
 add_subdirectory(cli)
 add_subdirectory(daemon)
+add_subdirectory(widgets-backend)
+
+install(DIRECTORY org.ddeconnect/
+    DESTINATION ${KDE_INSTALL_DATADIR}/dde-shell/org.ddeconnect
+    PATTERN "backend" EXCLUDE
+)
+install(FILES org.ddeconnect/backend/qmldir
+    DESTINATION ${KDE_INSTALL_DATADIR}/dde-shell/org.ddeconnect/backend
+)
 
 ki18n_install(po)
 
