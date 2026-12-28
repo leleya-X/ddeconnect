@@ -207,6 +207,11 @@ void SettingsWindow::buildUi()
     setSidebarVisible(true);
 
     m_stack = new DStackedWidget(this);
+    QPalette contentPalette = m_stack->palette();
+    const QColor contentBase = titlebar()->palette().color(QPalette::Base);
+    contentPalette.setColor(QPalette::Window, contentBase);
+    contentPalette.setColor(QPalette::Base, contentBase);
+    m_stack->setPalette(contentPalette);
     m_stack->setBackgroundRole(DPalette::Window);
     m_stack->setAutoFillBackground(true);
 
