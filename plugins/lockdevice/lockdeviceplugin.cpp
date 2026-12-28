@@ -63,7 +63,7 @@ LockDevicePlugin::LockDevicePlugin(QObject *parent, const QVariantList &args)
         if (!m_lockReplyPending) {
             return;
         }
-        finishLockReply(m_localLocked || m_login1Interface.lockedHint());
+        finishLockReply(false);
         sendState();
     });
 }
@@ -122,9 +122,13 @@ void LockDevicePlugin::receivePacket(const NetworkPacket &np)
                 auto *watcher = new QDBusPendingCallWatcher(m_login1Interface.Lock(), this);
                 connect(watcher, &QDBusPendingCallWatcher::finished, this, [this](QDBusPendingCallWatcher *watcher) {
                     const QDBusPendingReply<> reply = *watcher;
-                    if (reply.isError() && m_lockReplyPending) {
-                        finishLockReply(false);
-                        sendState();
+                    if (m_lockReplyPending) {
+                        if (reply.isError()) {
+                            finishLockReply(false);
+                            sendState();
+                        } else {
+                            finishLockReply(true);
+                        }
                     }
                     watcher->deleteLater();
                 });
