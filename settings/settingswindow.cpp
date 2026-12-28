@@ -67,12 +67,13 @@ QString groupLabelForStatus(int status)
     }
 }
 
-DToolButton *makeToolButton(const QString &text, const QString &iconName, QWidget *parent)
+DToolButton *makeToolButton(const QString &tooltip, const QString &iconName, QWidget *parent)
 {
     auto *button = new DToolButton(parent);
-    button->setText(text);
+    button->setToolTip(tooltip);
+    button->setAccessibleName(tooltip);
     button->setIcon(DIconTheme::findQIcon(iconName));
-    button->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    button->setToolButtonStyle(Qt::ToolButtonIconOnly);
     button->setAutoRaise(true);
     return button;
 }
@@ -231,11 +232,10 @@ void SettingsWindow::buildUi()
 
     auto *deviceHeader = new QHBoxLayout;
     m_pluginConfigButton = makeToolButton(QStringLiteral("配置插件"),
-                                          QStringLiteral("settings-configure"),
-                                          controlPage);
-    m_pluginConfigButton->setToolTip(QStringLiteral("打开此设备的插件配置"));
-    deviceHeader->addWidget(m_pluginConfigButton);
-    deviceHeader->addSpacing(12);
+                                          QStringLiteral("preferences-system"),
+                                          this);
+    m_pluginConfigButton->setVisible(false);
+    titlebar()->addWidget(m_pluginConfigButton, Qt::AlignLeft);
 
     m_deviceNameLabel = new DLabel(controlPage);
     m_deviceNameLabel->setTextFormat(Qt::PlainText);
@@ -248,18 +248,18 @@ void SettingsWindow::buildUi()
     deviceHeader->addWidget(m_statusLabel);
     deviceHeader->addStretch();
 
-    m_pairButton = makeToolButton(QStringLiteral("配对"), QStringLiteral("network-connect"), controlPage);
-    m_acceptButton = makeToolButton(QStringLiteral("接受"), QStringLiteral("dialog-ok"), controlPage);
-    m_rejectButton = makeToolButton(QStringLiteral("拒绝"), QStringLiteral("dialog-cancel"), controlPage);
-    m_cancelButton = makeToolButton(QStringLiteral("取消"), QStringLiteral("dialog-cancel"), controlPage);
-    m_pingButton = makeToolButton(QStringLiteral("Ping"), QStringLiteral("hands-free"), controlPage);
-    m_unpairButton = makeToolButton(QStringLiteral("解除配对"), QStringLiteral("network-disconnect"), controlPage);
-    deviceHeader->addWidget(m_pairButton);
-    deviceHeader->addWidget(m_acceptButton);
-    deviceHeader->addWidget(m_rejectButton);
-    deviceHeader->addWidget(m_cancelButton);
-    deviceHeader->addWidget(m_pingButton);
-    deviceHeader->addWidget(m_unpairButton);
+    m_pairButton = makeToolButton(QStringLiteral("配对"), QStringLiteral("network-connect"), this);
+    m_acceptButton = makeToolButton(QStringLiteral("接受"), QStringLiteral("dialog-ok-apply"), this);
+    m_rejectButton = makeToolButton(QStringLiteral("拒绝"), QStringLiteral("window-close"), this);
+    m_cancelButton = makeToolButton(QStringLiteral("取消"), QStringLiteral("window-close"), this);
+    m_pingButton = makeToolButton(QStringLiteral("Ping"), QStringLiteral("bell"), this);
+    m_unpairButton = makeToolButton(QStringLiteral("解除配对"), QStringLiteral("network-disconnect"), this);
+    titlebar()->addWidget(m_pairButton, Qt::AlignRight);
+    titlebar()->addWidget(m_acceptButton, Qt::AlignRight);
+    titlebar()->addWidget(m_rejectButton, Qt::AlignRight);
+    titlebar()->addWidget(m_cancelButton, Qt::AlignRight);
+    titlebar()->addWidget(m_pingButton, Qt::AlignRight);
+    titlebar()->addWidget(m_unpairButton, Qt::AlignRight);
     controlLayout->addLayout(deviceHeader);
 
     m_verificationKeyLabel = new DLabel(controlPage);
@@ -334,6 +334,9 @@ void SettingsWindow::buildUi()
 
     m_stack->addWidget(configPage);
     setCentralWidget(m_stack);
+    for (DListView *list : {m_deviceList, m_linkProvidersList, m_pluginList, m_controlList})
+        list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    setMinimumSize(1000, 640);
 
     connect(m_announcedNameEdit, &DLineEdit::returnPressed, this, &SettingsWindow::saveAnnouncedName);
     connect(m_renameEditButton, &DPushButton::clicked, this, &SettingsWindow::renameDevice);
@@ -675,6 +678,7 @@ void SettingsWindow::setDevice(const QString &deviceId)
     m_lockDevice = new LockDeviceDbusInterface(deviceId, this);
     m_shareDevice = new ShareDbusInterface(deviceId, this);
     m_currentDeviceId = deviceId;
+    m_pluginConfigButton->setVisible(true);
     m_pluginConfigFile = KdeConnectConfig::instance().deviceConfigDir(deviceId).absoluteFilePath(QStringLiteral("config"));
 
     connect(m_currentDevice, &DeviceDbusInterface::pairStateChanged, this, &SettingsWindow::updatePairStateFromSignal);
@@ -704,6 +708,7 @@ void SettingsWindow::clearDevice()
     m_lockDevice = nullptr;
     m_shareDevice = nullptr;
     m_currentDeviceId.clear();
+    m_pluginConfigButton->setVisible(false);
     m_pluginConfigFile.clear();
     m_controlModel->clear();
     m_controlHintLabel->hide();

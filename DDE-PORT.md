@@ -296,7 +296,7 @@ ddeconnect-cli -d <设备ID> --pair
   `--args <设备ID>[:<插件ID>]` 启动会把请求转发给已有实例，六个插件配置页
   均能在 DTK 对话框中打开。界面控件使用 DTK 类型，KCM 构建图已移除。设备
   列表和插件列表使用 DTK 标准 `DListView`/`DStandardItem`/`DViewItemAction`，
-  窗口使用 `DMainWindow` 标题栏与侧栏，不设置窗口最小尺寸、侧栏宽度和布局像素值，尺寸由标题栏与内容决定；透明背景和侧栏模糊由 `DMainWindow::setSidebarWidget()` 内置的 `WA_TranslucentBackground` 与 `DBlurEffectWidget` 提供，不再额外开关窗口透明属性；主内容页用 `DPalette::Window` 背景保持 Dtk 标准主题底色。
+  窗口使用 `DMainWindow` 标题栏与侧栏，设备操作和“配置插件”入口使用标题栏 `DToolButton`（标准图标工具按钮）；列表关闭水平滚动条，窗口最小尺寸为 1000×640，避免内容被压缩或出现横向滚动；透明背景和侧栏模糊由 `DMainWindow::setSidebarWidget()` 内置的 `WA_TranslucentBackground` 与 `DBlurEffectWidget` 提供，不再额外开关窗口透明属性；主内容页用 `DPalette::Window` 背景保持 Dtk 标准主题底色。
 - 对端 KDE Connect 已能识别 Deepin 端的更多设备能力，包括 clipboard、
   notifications、remotecontrol、mousepad、mpriscontrol、telephony 等，而不只
   是早期的 battery/ping/findmyphone。
