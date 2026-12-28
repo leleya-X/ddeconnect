@@ -26,11 +26,9 @@
 
 #include <QAction>
 #include <QCollator>
-#include <QColor>
 #include <QFont>
 #include <QHBoxLayout>
 #include <QIcon>
-#include <QPalette>
 #include <QSettings>
 #include <QStandardItemModel>
 #include <QVBoxLayout>
@@ -80,13 +78,6 @@ SettingsWindow::SettingsWindow(DWidget *parent)
     if (DTitlebar *bar = titlebar()) {
         bar->setTitle(QStringLiteral("ddeconnect 设置"));
         bar->setIcon(windowIcon);
-        // The DMainWindow sidebar mode enables a translucent window; keep the
-        // titlebar's standard Base fill opaque without changing the rest.
-        QPalette titlebarPalette = bar->palette();
-        QColor titlebarBase = titlebarPalette.color(QPalette::Base);
-        titlebarBase.setAlpha(255);
-        titlebarPalette.setColor(QPalette::Base, titlebarBase);
-        bar->setPalette(titlebarPalette);
     }
     setMinimumSize(900, 560);
     resize(1040, 720);
@@ -205,13 +196,10 @@ void SettingsWindow::buildUi()
     setSidebarWidget(sidebar);
     setSidebarWidth(250);
     setSidebarVisible(true);
+    setTranslucentBackground(false);
+    setAttribute(Qt::WA_TranslucentBackground, false);
 
     m_stack = new DStackedWidget(this);
-    QPalette contentPalette = m_stack->palette();
-    const QColor contentBase = titlebar()->palette().color(QPalette::Base);
-    contentPalette.setColor(QPalette::Window, contentBase);
-    contentPalette.setColor(QPalette::Base, contentBase);
-    m_stack->setPalette(contentPalette);
     m_stack->setBackgroundRole(DPalette::Window);
     m_stack->setAutoFillBackground(true);
 
