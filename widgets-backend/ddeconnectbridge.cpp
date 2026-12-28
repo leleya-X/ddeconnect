@@ -9,7 +9,7 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDebug>
-#include <QDialog>
+#include <QFileDialog>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -20,8 +20,6 @@
 #include <QtGlobal>
 
 #include <algorithm>
-
-#include <DFileDialog>
 
 namespace {
 
@@ -319,15 +317,13 @@ void DdeConnectBridge::shareFiles(const QString &deviceId, const QStringList &fi
 
 void DdeConnectBridge::chooseAndShareFiles(const QString &deviceId)
 {
-    Dtk::Widget::DFileDialog dialog(nullptr, tr("选择要分享的文件"));
-    dialog.setOption(Dtk::Widget::DFileDialog::DontUseNativeDialog, true);
-    dialog.setFileMode(Dtk::Widget::DFileDialog::ExistingFiles);
-    dialog.setAcceptMode(Dtk::Widget::DFileDialog::AcceptOpen);
-    if (dialog.exec() != QDialog::Accepted)
+    // 让平台提供原生文件选择器（DDE/DTK），不要强制 Qt 自绘对话框。
+    const QStringList files = QFileDialog::getOpenFileNames(nullptr, tr("选择要分享的文件"));
+    if (files.isEmpty())
         return;
 
     QStringList urls;
-    for (const QString &file : dialog.selectedFiles())
+    for (const QString &file : files)
         urls << QUrl::fromLocalFile(file).toString();
     if (!urls.isEmpty())
         shareFiles(deviceId, urls);

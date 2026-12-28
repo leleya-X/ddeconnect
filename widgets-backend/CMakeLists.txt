@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Core DBus Gui Widgets Qml Quick)
-find_package(Dtk6 REQUIRED COMPONENTS Gui Widget)
+find_package(Dtk6 REQUIRED COMPONENTS Gui)
 
 add_library(ddeconnectbackend SHARED
     ddeconnectbridge.cpp
@@ -20,7 +20,6 @@ target_link_libraries(ddeconnectbackend PRIVATE
     Qt6::Qml
     Qt6::Quick
     Dtk6::Gui
-    Dtk6::Widget
 )
 
 add_executable(ddeconnect-probe
@@ -33,7 +32,6 @@ target_link_libraries(ddeconnect-probe PRIVATE
     Qt6::Gui
     Qt6::Widgets
     Dtk6::Gui
-    Dtk6::Widget
 )
 
 if (NOT DEFINED KDE_INSTALL_DATADIR)
