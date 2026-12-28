@@ -2,7 +2,7 @@
 Type=Application
 Icon=kdeconnect
 Terminal=false
-Exec=kdeconnect-settings
+Exec=ddeconnect-settings
 Name=ddeconnect Settings
 Name[ar]=إعدادات جسر كِيدِي
 Name[az]=ddeconnect Ayarları

@@ -16,6 +16,10 @@ Plasma 小组件、独立 App、托盘指示灯、URL handler、文件管理器�
 - 使用上游 KDE Connect 的设备插件体系，恢复了 Linux 下 28 个设备插件的构建。
 - 桌面通知、图标查找、打开文件夹等有 DTK 等价能力的部分改用 DTK；不再直接
   使用对应的 KNotification、KIconLoader 或 KIO/KService 实现。
+- 独立的设置界面 `ddeconnect-settings` 提供与 KDE Connect KCM 等价的设备管理
+  和插件配置功能：设备列表、配对、本机重命名、链路开关、插件开关，以及六个
+  插件配置页。界面直接使用 DTK 标准组件与主题样式，不复刻 KDE/Kirigami 视觉；
+  旧的上游插件 KCM 不再构建和安装。
 - 设备协议层继续使用 KDE Connect 的设备 ID、数据包和 mDNS 标识；ddeconnect
   只替换本机服务、配置和 DDE 前端标识。
 
@@ -32,16 +36,21 @@ Plasma 小组件、独立 App、托盘指示灯、URL handler、文件管理器�
   `runcommand`、`screensaver_inhibit`、`sendnotifications`、`sftp`、`share`、
   `sms`、`systemvolume`、`telephony`、`virtualmonitor`。
 
-- 6 个上游插件配置模块（KCM，安装在
-  `/usr/lib/x86_64-linux-gnu/qt6/plugins/ddeconnect/kcms/`）：
-  `clipboard`、`findthisdevice`、`pausemusic`、`runcommand`、
-  `sendnotifications`、`share` 的配置界面。
+- 独立的 DTK 设置应用 `ddeconnect-settings`。主界面提供与 KDE Connect KCM
+  等价的设备管理功能：设备连接状态、可用/已记住设备、配对/接受/拒绝、Ping、
+  本机重命名、刷新、连接方式开关、插件启停；`clipboard`、`findthisdevice`、
+  `pausemusic`、`runcommand`、`sendnotifications`、`share` 六种插件配置页用
+  DTK 标准对话框实现。
+  配套安装 `/usr/share/applications/org.ddeconnect-settings.desktop`。
 - D-Bus 激活文件、XDG 自启动文件、图标和翻译。
+
+![ddeconnect-settings 标准 DTK 设置界面](docs/ddeconnect-settings.png)
 
 未构建的部分：
 
-- KDE Connect 的 Plasma applet、独立设置 App、托盘指示灯、URL handler、
-  文件管理器扩展、KIO 插件和 SMS 应用。
+- KDE Connect 上游的 Plasma applet、独立设置 App、托盘指示灯、URL handler、
+  文件管理器扩展、KIO 插件和 SMS 应用。ddeconnect 的设备与插件配置由自己的
+  DTK 设置应用提供，不再构建插件配置 KCM。
 - `mmtelephony` 设备插件：Deepin 27 当前软件源没有可用的
   `KF6ModemManagerQt`，构建时该插件目录会被跳过。其余 28 个设备插件均已构建。
   如果目标系统提供 `KF6ModemManagerQt`，`plugins/CMakeLists.txt` 会自动加入
@@ -69,7 +78,17 @@ KF6/DKF，不做为了去除 KF6 而进行的核心重写。**
   现有配置文件语义；小组件设置继续使用 DTK `DSettingsDialog`。
 - X11 `KStartupInfo` 启动 ID 逻辑已移除；DDE 会话使用 Wayland 时不需要这段
   X11 专用代码。
-- 新增 `Dtk6::Core`、`Dtk6::Gui` 的 CMake 依赖。
+- 设置界面：`ddeconnect-settings` 使用 DTK `DApplication`、`DMainWindow`、
+  `DDialog`、`DFileDialog`、`DLineEdit`、`DLabel`、`DListView`、
+  `DTableView`、`DCheckBox`、`DGroupBox`、`DRadioButton`、
+  `DSpinBox`、`DProgressBar`、`DMenu`、`DFontSizeManager`、`DIconTheme`、
+  `DGuiApplicationHelper`；设备列表、插件列表和行操作使用 DTK 标准
+  `DListView`、`DStandardItem`、`DViewItemAction` 与 `DStyledItemDelegate`，
+  配置数据通过后端的 `KdeConnectPluginConfig` 读写。
+  界面控件不使用 KF6 KCM/Kirigami；Qt 仅用于没有 DTK 等价物的布局、模型、
+  JSON/文件、D-Bus 和媒体播放等基础设施，KF6 仅保留 `KPluginMetaData`
+  （插件元数据）和接口层的翻译等非 UI 依赖。
+- 新增 `Dtk6::Widget` 的 CMake 依赖，设置应用使用系统包 `libdtk6widget`。
 
 仍然保留 KF6/DKF 的部分：
 
@@ -78,13 +97,14 @@ KF6/DKF，不做为了去除 KF6 而进行的核心重写。**
 - `KDBusService`、`KCrash`、`KAboutData`。
 - `KF6::Solid`、`KF6::PulseAudioQt`、`KF6::ModemManagerQt`（可用时用于
   `mmtelephony`）。
-- 6 个 KDE 插件配置 KCM 仍以 KF6 KCM 构建；它们还没有迁移到 DTK
-  `DSettingsDialog`，DDE 小组件也不显示这些 KCM。
+- 上游插件配置 KCM 源码仍保留在仓库中，但不再进入构建；DDE 的等效配置界面
+  由 DTK 设置应用提供。
 
 ## 对上游源码的主要修改
 
 1. `CMakeLists.txt`：恢复完整设备插件的 Qt/KF6 查找，加入 DTK、PulseAudioQt、
-   Wayland、xkbcommon、DBus 和 `kcmplugin`；重新加入完整插件目录。
+   Wayland、xkbcommon、DBus；重新加入完整插件目录。设置应用作为新的
+   `settings/` 子目录构建。
    不构建上游 Plasma/App/indicator 等 GUI 子目录。
 2. `plugins/CMakeLists.txt`：恢复上游插件列表；`mmtelephony` 在
    `KF6::ModemManagerQt` 可用时自动启用。
@@ -105,6 +125,10 @@ KF6/DKF，不做为了去除 KF6 而进行的核心重写。**
 10. 构建和安装脚本：
     `scripts/build-deepin.sh`、`scripts/package-deb.sh`、
     `scripts/gen-depends.py`。旧的用户级安装脚本只保留作调试用途。
+11. 新增 `settings/`：DTK 设置应用 `ddeconnect-settings`，提供与主 KCM 和六个
+    插件配置 KCM 等价的功能，界面使用 DTK 标准布局与控件；移除插件 KCM 构建目标、`kcmplugin` 构建、
+    KF6 KCMUtils/ConfigWidgets 查找、插件 metadata 中的 `X-KDE-ConfigModule`
+    引用。配对通知的 Open 动作改为启动这个应用。
 
 ## 与 DDE 小组件的接口
 
@@ -162,20 +186,20 @@ sudo apt-get install -y --no-install-recommends \
   cmake ninja-build g++ pkg-config gettext extra-cmake-modules \
   qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-declarative-dev \
   qt6-multimedia-dev qt6-wayland-dev libwayland-dev wayland-protocols \
-  libdtk6core-dev libdtk6gui-dev \
+  libdtk6core-dev libdtk6gui-dev libdtk6widget-dev \
   libkf6coreaddons-dev libkf6config-dev libkf6configwidgets-dev \
   libkf6i18n-dev libkf6kio-dev libkf6dbusaddons-dev libkf6notifications-dev \
   libkf6solid-dev libkf6windowsystem-dev libkf6crash-dev libkf6colorscheme-dev \
   libkf6service-dev libkf6guiaddons-dev libkf6iconthemes-dev \
-  libkf6itemmodels-dev libkf6kcmutils-dev libkf6pulseaudioqt-dev \
+  libkf6itemmodels-dev libkf6pulseaudioqt-dev \
   libssl-dev libdbus-1-dev libxkbcommon-dev libfakekey-dev libxtst-dev \
   libmm-glib-dev
 ```
 
 - `KF6ModemManagerQt` 在 Deepin 27 当前源中不可用；提供该开发包后
   `mmtelephony` 会自动加入构建。
-- 上述列表中的 Qt Quick/QML、PulseAudioQt 和 KCM 开发包用于完整插件与配置
-  模块构建；仅构建 CLI/daemon 核心时它们仍由顶层 CMake 的完整配置检查。
+- 上述列表中的 Qt Quick/QML、PulseAudioQt 等开发包用于完整插件与设置应用
+  构建；仅构建 CLI/daemon 核心时它们仍由顶层 CMake 的完整配置检查。
 
 ## 构建
 
@@ -198,10 +222,11 @@ sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
 
 系统包安装：
 
-- `/usr/bin/ddeconnectd`、`/usr/bin/ddeconnect-cli`
+- `/usr/bin/ddeconnectd`、`/usr/bin/ddeconnect-cli`、`/usr/bin/ddeconnect-settings`
+- `/usr/share/applications/org.ddeconnect-settings.desktop`
 - `/usr/share/dbus-1/services/org.ddeconnect.service`
 - `/etc/xdg/autostart/org.ddeconnect.daemon.desktop`
-- 设备插件、插件配置 KCM、D-Bus 接口和文档
+- 设备插件、D-Bus 接口和文档
 
 `org.ddeconnect.service` 允许 D-Bus 按需激活 `ddeconnectd`；XDG 自启动文件
 用于登录时立即启动。系统包与 KDE Connect 发行包互斥，避免两套使用同一设备
@@ -218,8 +243,9 @@ sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
 `backend/libddeconnectbackend.so`。既有桌面实例的 `pluginId` 同步更新为
 `org.ddeconnect`，重启管理器后可恢复原位置和尺寸的实例。
 
-`org.ddeconnect` 组件自身可以通过 DTK `DSettingsDialog` 显示设置（显示离线设备、
-显示移动网络等）。插件配置 KCM 属于 KDE 设置模块，当前不集成到这个面板。
+`org.ddeconnect` 组件自身可以通过 DTK `DSettingsDialog` 显示小组件设置（显示
+离线设备、显示移动网络等）。设备列表、配对与插件配置由独立的 DTK 设置应用
+`ddeconnect-settings` 提供，不再通过 KDE 的插件配置 KCM 入口。
 
 ## 配对和前端
 
@@ -232,7 +258,12 @@ sudo apt install ./dist/ddeconnect_25.04.2-dde1_amd64.deb
 媒体不单独进入二级页面：展开区直接显示媒体状态，没有播放时显示“无媒体播放”，
 有媒体时显示曲目信息和上一首、播放/暂停、下一首控制。
 
-配对界面、SMS 会话、联系人和通知列表还没有做进小组件。配对可以先用 CLI：
+设备与插件配置由独立的 DTK 设置应用 `ddeconnect-settings` 提供，可从应用菜单
+启动，也可由配对通知的 Open 动作直接打开指定设备：
+`ddeconnect-settings --args <设备ID>[:<插件ID>]`。
+
+小组件内还没有配对界面、SMS 会话、联系人和通知中心。配对可以使用
+`ddeconnect-settings` 的设备界面，或先用 CLI：
 
 ```bash
 ddeconnect-cli -l
@@ -245,8 +276,15 @@ ddeconnect-cli -d <设备ID> --pair
 ## 验证记录
 
 - 在 Deepin 27 上完成完整 Release 构建，`build/bin/ddeconnect/` 下生成
-  28 个设备插件和 6 个配置 KCM；系统包重装后
-  `/usr/lib/x86_64-linux-gnu/qt6/plugins/ddeconnect/` 中可看到这 28 个插件。
+  28 个设备插件，`build/bin/ddeconnect-settings` 生成 DTK 设置应用；系统包
+  重装后 `/usr/lib/x86_64-linux-gnu/qt6/plugins/ddeconnect/` 中只有 28 个
+  设备插件，`/usr/bin/ddeconnect-settings` 和桌面入口已安装；包内不再有
+  `ddeconnect/kcms` 目录、插件配置 KCM 或 KCMUtils 依赖。
+- 设置应用在会话中启动后注册 `org.ddeconnect.Settings` 单实例服务；再次带
+  `--args <设备ID>[:<插件ID>]` 启动会把请求转发给已有实例，六个插件配置页
+  均能在 DTK 对话框中打开。界面控件使用 DTK 类型，KCM 构建图已移除。设备
+  列表和插件列表使用 DTK 标准 `DListView`/`DStandardItem`/`DViewItemAction`，
+  窗口使用 `DMainWindow` 标题栏与侧栏，内容页使用主题背景，不再有透明空白区。
 - 对端 KDE Connect 已能识别 Deepin 端的更多设备能力，包括 clipboard、
   notifications、remotecontrol、mousepad、mpriscontrol、telephony 等，而不只
   是早期的 battery/ping/findmyphone。
@@ -273,14 +311,12 @@ ddeconnect-cli -d <设备ID> --pair
 
 - `mmtelephony` 未构建：Deepin 27 当前缺少 `KF6ModemManagerQt` 开发包。
 - DDE 小组件已增加设备条目的原地展开、Ping/响铃、分享、发送剪贴板、浏览文件、
-  远程命令、内联媒体控制和远程键盘输入；SMS 会话、联系人、通知中心及完整的
-  插件设置界面仍未接入。操作条目按对端 `supportedPlugins` 显示。
-- 小组件没有配对 UI；配对仍通过 CLI、D-Bus 方法或通知中的接受/拒绝动作。
-- 6 个插件配置 KCM 仍是 KF6 KCM，尚未接入 DDE 的 DTK 设置界面。
-- 不构建 KDE Connect 的独立设置 App；配对通知的“Open”动作依赖这个未构建的
-  App。
-- 桌面通知发送插件 `sendnotifications` 按上游默认关闭；在 DDE 没有插件配置
-  界面的情况下，需要先在设备插件配置中启用它，才能把 DDE 通知发到对端。
+  远程命令、内联媒体控制和远程键盘输入；SMS 会话、联系人和通知中心仍未接入
+  小组件。操作条目按对端 `supportedPlugins` 显示。
+- 小组件没有配对 UI；可使用独立的 `ddeconnect-settings` 设置应用配对，或通过
+  CLI、D-Bus 方法和通知中的接受/拒绝动作。
+- 桌面通知发送插件 `sendnotifications` 按上游默认关闭；需要先在
+  `ddeconnect-settings` 中启用它，才能把 DDE 通知发到对端。
 - 基于 KDE Connect 25.04.2；较新版本才有的部分设备属性（例如
   `activeProviderNames`）未回移。
 - 不包含 `data/` 下的文件管理器集成项（例如“通过 ddeconnect 发送”菜单）；

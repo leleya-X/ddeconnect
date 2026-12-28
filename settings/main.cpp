@@ -1,85 +1,133 @@
 /*
  * SPDX-FileCopyrightText: 2018 Nicolas Fella <nicolas.fella@gmx.de>
- *
- * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+ * SPDX-FileCopyrightText: 2026 Deepin Plugin Research Contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include <QApplication>
+#include "settingswindow.h"
+
+#include <DApplication>
+#include <DGuiApplicationHelper>
+#include <DIconTheme>
+#include <QCommandLineOption>
 #include <QCommandLineParser>
+#include <QDBusConnection>
+#include <QDBusError>
+#include <QDBusInterface>
+#include <QDebug>
 #include <QIcon>
-#include <QQuickStyle>
-#include <QStandardPaths>
+
+#include <unistd.h>
 
 #include "kdeconnect-version.h"
-#include <KAboutData>
-#include <KCMultiDialog>
-#include <KColorSchemeManager>
-#include <KCrash>
-#include <KDBusService>
-#include <KLocalizedString>
-#include <KWindowSystem>
+
+DWIDGET_USE_NAMESPACE
+DGUI_USE_NAMESPACE
+
+namespace
+{
+struct LaunchRequest {
+    QString deviceId;
+    QString pluginId;
+};
+
+QCommandLineOption argsOption()
+{
+    return QCommandLineOption(QStringLiteral("args"), QStringLiteral("Arguments for the configuration module"), QStringLiteral("args"));
+}
+
+LaunchRequest parseRequestSpec(const QString &input)
+{
+    if (input.isEmpty())
+        return {};
+
+    LaunchRequest request;
+    const qsizetype colon = input.indexOf(QLatin1Char(':'));
+    request.deviceId = input.left(colon);
+    if (colon >= 0)
+        request.pluginId = input.mid(colon + 1);
+    return request;
+}
+
+}
+
+class SettingsService : public QObject
+{
+    Q_OBJECT
+    Q_CLASSINFO("D-Bus Interface", "org.ddeconnect.Settings")
+
+public:
+    explicit SettingsService(SettingsWindow *window)
+        : QObject(window)
+        , m_window(window)
+    {
+    }
+
+public Q_SLOTS:
+    void showDevice(const QString &spec)
+    {
+        const LaunchRequest request = parseRequestSpec(spec);
+        if (!request.deviceId.isEmpty())
+            m_window->openDevice(request.deviceId, request.pluginId);
+        m_window->showNormal();
+        m_window->raise();
+        m_window->activateWindow();
+    }
+
+private:
+    SettingsWindow *m_window = nullptr;
+};
 
 int main(int argc, char **argv)
 {
-    QApplication app(argc, argv);
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("kdeconnect")));
-    KAboutData about(QStringLiteral("kdeconnect-settings"),
-                     i18n("ddeconnect Settings"),
-                     QStringLiteral(KDECONNECT_VERSION_STRING),
-                     i18n("ddeconnect Settings"),
-                     KAboutLicense::GPL,
-                     i18n("(C) 2018-2020 Nicolas Fella"));
-    KAboutData::setApplicationData(about);
+    DGuiApplicationHelper::setAttribute(DGuiApplicationHelper::UseInactiveColorGroup, false);
+    DGuiApplicationHelper::setAttribute(DGuiApplicationHelper::ColorCompositing, true);
 
-#ifdef Q_OS_WIN
-    // Ensure we have a suitable color theme set for light/dark mode. KColorSchemeManager implicitly applies
-    // a suitable default theme.
-    KColorSchemeManager::instance();
-    // Force breeze style to ensure coloring works consistently in dark mode. Specifically tab colors have
-    // troubles on windows.
-    QApplication::setStyle(QStringLiteral("breeze"));
-    // Force breeze icon theme to ensure we can correctly adapt icons to color changes WRT dark/light mode.
-    // Without this we may end up with hicolor and fail to support icon recoloring.
-    QIcon::setThemeName(QStringLiteral("breeze"));
-#else
-    QIcon::setFallbackThemeName(QStringLiteral("breeze"));
-#endif
-
-    // Default to org.kde.desktop style unless the user forces another style
-    if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE")) {
-        QQuickStyle::setStyle(QStringLiteral("org.kde.desktop"));
-    }
-
-    KCrash::initialize();
+    DApplication *app = DApplication::globalApplication(argc, argv);
+    app->setOrganizationName(QStringLiteral("deepin"));
+    app->setOrganizationDomain(QStringLiteral("ddeconnect.deepin.org"));
+    app->setApplicationName(QStringLiteral("ddeconnect-settings"));
+    app->setApplicationDisplayName(QStringLiteral("ddeconnect 设置"));
+    app->setApplicationVersion(QStringLiteral(KDECONNECT_VERSION_STRING));
+    QIcon applicationIcon = Dtk::Gui::DIconTheme::findQIcon(QStringLiteral("kdeconnect"));
+    if (applicationIcon.isNull())
+        applicationIcon = QIcon::fromTheme(QStringLiteral("kdeconnect"));
+    app->setWindowIcon(applicationIcon);
 
     QCommandLineParser parser;
-    parser.addOption(QCommandLineOption(QStringLiteral("args"), i18n("Arguments for the config module"), QStringLiteral("args")));
+    parser.setApplicationDescription(QStringLiteral("ddeconnect 设置"));
+    parser.addHelpOption();
+    parser.addVersionOption();
+    parser.addOption(argsOption());
+    parser.process(*app);
 
-    about.setupCommandLine(&parser);
-    parser.process(app);
-    about.processCommandLine(&parser);
+    const QString launchSpec = parser.value(argsOption());
+    const LaunchRequest startupRequest = parseRequestSpec(launchSpec);
 
-    KDBusService dbusService(KDBusService::Unique);
+    if (!DGuiApplicationHelper::setSingleInstance(QStringLiteral("ddeconnect-settings_%1").arg(getuid()))) {
+        QDBusInterface iface(QStringLiteral("org.ddeconnect.Settings"),
+                             QStringLiteral("/Settings"),
+                             QStringLiteral("org.ddeconnect.Settings"),
+                             QDBusConnection::sessionBus());
+        if (iface.isValid())
+            iface.call(QStringLiteral("showDevice"), launchSpec);
+        return 0;
+    }
 
-    KCMultiDialog *dialog = new KCMultiDialog;
-    dialog->addModule(KPluginMetaData(QStringLiteral("plasma/kcms/systemsettings_qwidgets/kcm_kdeconnect")), {parser.value(QStringLiteral("args"))});
+    SettingsWindow window;
+    if (!startupRequest.deviceId.isEmpty())
+        window.openDevice(startupRequest.deviceId, startupRequest.pluginId);
+    window.show();
 
-    dialog->setAttribute(Qt::WA_DeleteOnClose);
-    dialog->show();
+    SettingsService service(&window);
+    QDBusConnection connection = QDBusConnection::sessionBus();
+    if (!connection.registerService(QStringLiteral("org.ddeconnect.Settings"))) {
+        qWarning() << "Failed to register ddeconnect settings D-Bus service:" << connection.lastError().message();
+    } else if (!connection.registerObject(QStringLiteral("/Settings"), &service, QDBusConnection::ExportAllSlots)) {
+        qWarning() << "Failed to register ddeconnect settings D-Bus object:" << connection.lastError().message();
+    }
 
-    QObject::connect(&dbusService, &KDBusService::activateRequested, dialog, [dialog](const QStringList &args, const QString & /*workingDir*/) {
-        KWindowSystem::updateStartupId(dialog->windowHandle());
-        KWindowSystem::activateWindow(dialog->windowHandle());
-
-        QCommandLineParser parser;
-        parser.addOption(QCommandLineOption(QStringLiteral("args"), i18n("Arguments for the config module"), QStringLiteral("args")));
-        parser.parse(args);
-
-        dialog->clear();
-        dialog->addModule(KPluginMetaData(QStringLiteral("plasma/kcms/systemsettings_qwidgets/kcm_kdeconnect")), {parser.value(QStringLiteral("args"))});
-    });
-
-    app.setQuitOnLastWindowClosed(true);
-
-    return app.exec();
+    return app->exec();
 }
+
+#include "main.moc"

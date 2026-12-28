@@ -13,8 +13,3 @@ function(kdeconnect_add_plugin plugin_name)
         DEFAULT_SEVERITY Warning
         EXPORT kdeconnect-kde DESCRIPTION "kdeconnect (plugin ${PlUGIN_WITHOUT_PREFIX})")
 endfunction()
-
-function(kdeconnect_add_kcm plugin)
-    kcoreaddons_add_plugin(${plugin} ${ARGN} INSTALL_NAMESPACE ddeconnect/kcms)
-    install(FILES "${plugin}.qml" DESTINATION ${KDE_INSTALL_DATADIR}/kdeconnect)
-endfunction()

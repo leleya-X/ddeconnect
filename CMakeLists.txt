@@ -57,9 +57,9 @@ add_definitions(-DQT_NO_URL_CAST_FROM_STRING -DQT_NO_KEYWORDS -DQT_NO_CAST_FROM_
 find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS
     DBus Gui Network Widgets Quick QuickWidgets QuickControls2 Multimedia Qml)
 find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
-    CoreAddons Config ConfigWidgets DBusAddons I18n KIO Notifications Solid
-    WindowSystem Crash ColorScheme GuiAddons IconThemes ItemModels KCMUtils Service)
-find_package(Dtk6 REQUIRED COMPONENTS Core Gui)
+    CoreAddons Config DBusAddons I18n KIO Notifications Solid
+    WindowSystem Crash ColorScheme GuiAddons IconThemes ItemModels Service)
+find_package(Dtk6 REQUIRED COMPONENTS Core Gui Widget)
 
 if (UNIX AND NOT APPLE)
     option(WITH_X11 "Build with X11 support" ON)
@@ -88,9 +88,9 @@ if (WIN32)
 endif()
 
 add_subdirectory(core)
-add_subdirectory(kcmplugin)
 add_subdirectory(plugins)
 add_subdirectory(interfaces)
+add_subdirectory(settings)
 add_subdirectory(icons)
 add_subdirectory(cli)
 add_subdirectory(daemon)
