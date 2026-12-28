@@ -1,39 +1,53 @@
 // SPDX-License-Identifier: MIT
-// 共享的桌面组件窗口背景：DTK 原生毛玻璃 + 圆角 + 极淡底色
+// 共享的桌面组件窗口背景：与 dde-shell PanelPopupWindow 一致的 DTK 毛玻璃风格
 import QtQuick
 import QtQuick.Window
+import org.deepin.ds 1.0
 import org.deepin.dtk 1.0 as D
+import org.deepin.dtk.style 1.0 as DStyle
 
 Window {
     id: window
     color: "transparent"
-    property int windowRadius: 18
+    property int windowRadius: D.DTK.platformTheme.windowRadius < 0
+                                ? 4
+                                : D.DTK.platformTheme.windowRadius
     palette: D.DTK.palette
 
+    D.ColorSelector.family: D.Palette.CrystalColor
     D.DWindow.enabled: true
     D.DWindow.windowRadius: window.windowRadius
     D.DWindow.enableBlurWindow: true
-    D.DWindow.shadowOffset: Qt.point(0, 6)
-    D.DWindow.shadowColor: Qt.rgba(0, 0, 0,
-                                   D.DTK.themeType === D.ApplicationHelper.DarkType
-                                   ? 0.30 : 0.12)
-    D.DWindow.borderColor: Qt.rgba(0, 0, 0,
-                                   D.DTK.themeType === D.ApplicationHelper.DarkType
-                                   ? 0.7 : 0.1)
+    D.DWindow.enableSystemResize: false
+    D.DWindow.enableSystemMove: false
+    D.DWindow.shadowOffset: Qt.point(0, 5)
+    D.DWindow.shadowColor: D.DTK.themeType === D.ApplicationHelper.DarkType
+                             ? Qt.rgba(0, 0, 0, 0.5)
+                             : Qt.rgba(0, 0, 0, 0.2)
 
     D.StyledBehindWindowBlur {
         control: parent
         anchors.fill: parent
-        z: -1
-    }
 
-    Rectangle {
-        anchors.fill: parent
-        radius: window.windowRadius
-        color: Qt.rgba(D.DTK.palette.window.r,
-                       D.DTK.palette.window.g,
-                       D.DTK.palette.window.b,
-                       0.02)
-        z: -1
+        function blendColorAlpha(fallback) {
+            var appearance = DS.applet("org.deepin.ds.dde-appearance")
+            if (!appearance || appearance.opacity < 0)
+                return fallback
+            return appearance.opacity
+        }
+
+        blendColor: {
+            if (valid) {
+                return DStyle.Style.control.selectColor(
+                            undefined,
+                            Qt.rgba(235 / 255.0, 235 / 255.0, 235 / 255.0,
+                                    blendColorAlpha(0.6)),
+                            Qt.rgba(0, 0, 0, blendColorAlpha(85 / 255.0)))
+            }
+            return DStyle.Style.control.selectColor(
+                        undefined,
+                        DStyle.Style.behindWindowBlur.lightNoBlurColor,
+                        DStyle.Style.behindWindowBlur.darkNoBlurColor)
+        }
     }
 }
