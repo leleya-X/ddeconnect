@@ -9,6 +9,7 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDebug>
+#include <QDialog>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -19,6 +20,8 @@
 #include <QtGlobal>
 
 #include <algorithm>
+
+#include <DFileDialog>
 
 namespace {
 
@@ -312,6 +315,22 @@ void DdeConnectBridge::shareFiles(const QString &deviceId, const QStringList &fi
     invokeAction(deviceId, QStringLiteral("/share"),
                  QStringLiteral("org.ddeconnect.device.share"), QStringLiteral("shareUrls"),
                  arguments, tr("已分享到 %1").arg(name), tr("分享到 %1 失败").arg(name));
+}
+
+void DdeConnectBridge::chooseAndShareFiles(const QString &deviceId)
+{
+    Dtk::Widget::DFileDialog dialog(nullptr, tr("选择要分享的文件"));
+    dialog.setOption(Dtk::Widget::DFileDialog::DontUseNativeDialog, true);
+    dialog.setFileMode(Dtk::Widget::DFileDialog::ExistingFiles);
+    dialog.setAcceptMode(Dtk::Widget::DFileDialog::AcceptOpen);
+    if (dialog.exec() != QDialog::Accepted)
+        return;
+
+    QStringList urls;
+    for (const QString &file : dialog.selectedFiles())
+        urls << QUrl::fromLocalFile(file).toString();
+    if (!urls.isEmpty())
+        shareFiles(deviceId, urls);
 }
 
 void DdeConnectBridge::shareText(const QString &deviceId, const QString &text)

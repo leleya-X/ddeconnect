@@ -3,7 +3,6 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
-import QtQuick.Dialogs as QD
 
 import org.deepin.ds
 import org.deepin.dtk as D
@@ -31,7 +30,6 @@ WidgetWindow {
 
     // 当前在设备列表中原地展开的设备；空字符串表示全部折叠。
     property string selectedDeviceId: ""
-    property string shareFileDeviceId: ""
 
     // 管理器为每个实例传入独立状态文件：
     //   dde-plugin-manager-instance=file:///.../<uuid>.json
@@ -189,8 +187,7 @@ WidgetWindow {
     function openShareFileDialog() {
         if (!root.selectedDevice || !root.selectedReachable)
             return
-        root.shareFileDeviceId = root.selectedDevice.deviceId
-        shareFileDialog.open()
+        bridge.chooseAndShareFiles(root.selectedDevice.deviceId)
     }
 
     function openShareInput(mode) {
@@ -260,7 +257,7 @@ WidgetWindow {
             }
         }
 
-        ListView {
+        D.ListView {
             id: deviceList
             objectName: "deviceList"
             visible: root.visibleDevices.length > 0
@@ -548,18 +545,6 @@ WidgetWindow {
                 anchors.fill: parent
                 onClicked: keyArea.forceActiveFocus()
             }
-        }
-    }
-
-    QD.FileDialog {
-        id: shareFileDialog
-        title: qsTr("选择要分享的文件")
-        fileMode: QD.FileDialog.OpenFiles
-        onAccepted: {
-            var urls = []
-            for (var i = 0; i < selectedFiles.length; ++i)
-                urls.push(selectedFiles[i].toString())
-            bridge.shareFiles(root.shareFileDeviceId, urls)
         }
     }
 

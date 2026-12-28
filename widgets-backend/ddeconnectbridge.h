@@ -30,6 +30,7 @@ public:
     Q_INVOKABLE void ping(const QString &deviceId, const QString &deviceName);
     Q_INVOKABLE void ring(const QString &deviceId, const QString &deviceName);
     Q_INVOKABLE void shareFiles(const QString &deviceId, const QStringList &fileUrls);
+    Q_INVOKABLE void chooseAndShareFiles(const QString &deviceId);
     Q_INVOKABLE void shareText(const QString &deviceId, const QString &text);
     Q_INVOKABLE void shareUrl(const QString &deviceId, const QString &url);
     Q_INVOKABLE void sendClipboard(const QString &deviceId);
