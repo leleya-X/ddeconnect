@@ -319,18 +319,17 @@ WidgetWindow {
     }
 
     // ---- 分享文本/链接输入窗口 ----
-    Window {
+    D.DialogWindow {
         id: shareInputWindow
-        width: 380
-        height: 220
-        minimumWidth: 320
-        minimumHeight: 180
+        width: 400
+        height: 260
+        minimumWidth: 340
+        minimumHeight: 220
+        D.DWindow.windowRadius: D.DTK.platformTheme.windowRadius
         visible: false
         title: shareInputWindow.mode === "link"
             ? qsTr("分享链接 — %1").arg(shareInputWindow.deviceName)
             : qsTr("分享文本 — %1").arg(shareInputWindow.deviceName)
-        color: D.DTK.palette.window
-        palette: D.DTK.palette
         x: Math.round((Screen.desktopAvailableWidth - width) / 2)
         y: Math.round((Screen.desktopAvailableHeight - height) / 2)
 
@@ -387,30 +386,16 @@ WidgetWindow {
                 Layout.fillWidth: true
             }
 
-            Rectangle {
+            D.TextArea {
+                id: shareInputField
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: 8
-                color: "transparent"
-
-                Rectangle {
-                    anchors.fill: parent
-                    radius: parent.radius
-                    color: D.DTK.palette.windowText
-                    opacity: 0.06
-                }
-
-                TextEdit {
-                    id: shareInputField
-                    anchors.fill: parent
-                    anchors.margins: 8
-                    color: D.DTK.palette.windowText
-                    font: D.DTK.fontManager.t8
-                    textFormat: TextEdit.PlainText
-                    wrapMode: TextEdit.Wrap
-                    selectByMouse: true
-                    focus: true
-                }
+                Layout.minimumHeight: 60
+                font: D.DTK.fontManager.t8
+                textFormat: TextEdit.PlainText
+                wrapMode: TextEdit.Wrap
+                selectByMouse: true
+                focus: true
             }
 
             RowLayout {
@@ -433,16 +418,15 @@ WidgetWindow {
     }
 
     // ---- 远程键盘输入窗口 ----
-    Window {
+    D.DialogWindow {
         id: remoteInputWindow
-        width: 420
-        height: 260
-        minimumWidth: 340
-        minimumHeight: 200
+        width: 440
+        height: 300
+        minimumWidth: 360
+        minimumHeight: 240
+        D.DWindow.windowRadius: D.DTK.platformTheme.windowRadius
         visible: false
         title: qsTr("远程输入 — %1").arg(remoteInputWindow.deviceName)
-        color: D.DTK.palette.window
-        palette: D.DTK.palette
         x: Math.round((Screen.desktopAvailableWidth - width) / 2)
         y: Math.round((Screen.desktopAvailableHeight - height) / 2)
 
