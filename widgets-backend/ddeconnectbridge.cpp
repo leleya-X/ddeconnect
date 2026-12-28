@@ -213,9 +213,14 @@ QVariantList DdeConnectBridge::buildDevices(const QStringList &ids) const
         }
 
         if (reachable && supportedPlugins.contains(QStringLiteral("kdeconnect_mprisremote"))) {
-            device.insert(QStringLiteral("mprisRemote"),
-                          readProperties(path + QStringLiteral("/mprisremote"),
-                                         QStringLiteral("org.ddeconnect.device.mprisremote")));
+            QVariantMap mpris = readProperties(
+                    path + QStringLiteral("/mprisremote"),
+                    QStringLiteral("org.ddeconnect.device.mprisremote"));
+            // Position changes continuously while playing. It is not displayed
+            // by the inline widget control, but including it here would make
+            // the whole device list reload on every bridge poll.
+            mpris.remove(QStringLiteral("position"));
+            device.insert(QStringLiteral("mprisRemote"), mpris);
         }
 
         if (reachable && supportedPlugins.contains(QStringLiteral("kdeconnect_lockdevice"))) {
