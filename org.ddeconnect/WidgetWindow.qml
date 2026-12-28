@@ -15,6 +15,7 @@ Window {
     palette: D.DTK.palette
 
     D.ColorSelector.family: D.Palette.CrystalColor
+    D.DWindow.themeType: D.DTK.themeType
     D.DWindow.enabled: true
     D.DWindow.windowRadius: window.windowRadius
     D.DWindow.enableBlurWindow: true
