@@ -26,9 +26,11 @@
 
 #include <QAction>
 #include <QCollator>
+#include <QColor>
 #include <QFont>
 #include <QHBoxLayout>
 #include <QIcon>
+#include <QPalette>
 #include <QSettings>
 #include <QStandardItemModel>
 #include <QVBoxLayout>
@@ -78,6 +80,13 @@ SettingsWindow::SettingsWindow(DWidget *parent)
     if (DTitlebar *bar = titlebar()) {
         bar->setTitle(QStringLiteral("ddeconnect 设置"));
         bar->setIcon(windowIcon);
+        // The DMainWindow sidebar mode enables a translucent window; keep the
+        // titlebar's standard Base fill opaque without changing the rest.
+        QPalette titlebarPalette = bar->palette();
+        QColor titlebarBase = titlebarPalette.color(QPalette::Base);
+        titlebarBase.setAlpha(255);
+        titlebarPalette.setColor(QPalette::Base, titlebarBase);
+        bar->setPalette(titlebarPalette);
     }
     setMinimumSize(900, 560);
     resize(1040, 720);
