@@ -10,12 +10,11 @@ import org.deepin.dtk 1.0 as D
 import "backend"
 import "components"
 
-Window {
+WidgetWindow {
     id: root
     objectName: "kdeConnectWidget"
     width: 400
     height: 300
-    color: "transparent"
     // 交互型小组件：需要点击设备条目，因此不能使用 WindowTransparentForInput。
     flags: Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus
 
@@ -207,15 +206,6 @@ Window {
                                   root.selectedDevice.remoteInputActive)
     }
 
-    // ---- DTK 小组件外观 ----
-    D.DWindow.enabled: true
-    D.DWindow.windowRadius: 18
-    D.DWindow.enableBlurWindow: true
-    D.DWindow.shadowOffset: Qt.point(0, 6)
-    D.DWindow.shadowColor: Qt.rgba(0, 0, 0, 0.22)
-    D.DWindow.borderColor: Qt.rgba(0, 0, 0, 0.18)
-    palette: D.DTK.palette
-
     // 交互型插件放在 LayerButtom，位于桌面图标/壁纸之上、普通应用窗口之下。
     DLayerShellWindow.anchors: hasPlacement
         ? (DLayerShellWindow.AnchorTop | DLayerShellWindow.AnchorLeft)
@@ -237,11 +227,6 @@ Window {
     Component.onCompleted: {
         if (root.managerManaged)
             loadPlacement()
-    }
-
-    D.StyledBehindWindowBlur {
-        control: parent
-        anchors.fill: parent
     }
 
     ColumnLayout {
