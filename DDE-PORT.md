@@ -75,12 +75,19 @@ org.kde.kdeconnect
 
 `battery.hasBattery` 是本分支回移的属性，测试确认 25.04.2 后端可返回它。
 
+## 小组件原生 QML 桥
+
+`org.example.kdeconnect` 桌面组件的 QML 通过 `KdeConnectBackend` 模块读取上述
+D-Bus 接口。这一 Qt QML 桥的 C++ 源码、插件注册、构建脚本和 mock 测试已从组件
+仓库移入本仓库的 `widgets-backend/`；`dde-desktop-widgets` 的组件目录中只保留
+运行所需的 `qmldir` 和已构建模块，不再保留其源码。
+
 ## 构建依赖（Deepin 27）
 
 ```bash
 sudo apt-get install -y --no-install-recommends \
   cmake ninja-build g++ pkg-config gettext extra-cmake-modules \
-  qt6-base-dev qt6-tools-dev qt6-tools-dev-tools \
+  qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-declarative-dev \
   libkf6coreaddons-dev libkf6config-dev libkf6configwidgets-dev \
   libkf6i18n-dev libkf6kio-dev libkf6dbusaddons-dev \
   libkf6notifications-dev libkf6solid-dev libkf6windowsystem-dev \

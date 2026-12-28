@@ -34,5 +34,9 @@ CMakeLists.txt.user
 /cmake-build*
 /dist/
 *.deb
+widgets-backend/build/
+widgets-backend/__pycache__/
+widgets-backend/tests/__pycache__/
+*.pyc
 app/resources.generated.qrc
 smsapp/resources.generated.qrc
