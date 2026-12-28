@@ -55,12 +55,12 @@ PUBLIC
     Qt::Network
     Qt::Gui
     KF6::CoreAddons
-    KF6::KIOCore
-    KF6::KIOGui
     OpenSSL::Crypto
 PRIVATE
     Qt::DBus
     Dtk6::Core
+    KF6::KIOCore
+    KF6::KIOGui
     KF6::I18n
 )
 

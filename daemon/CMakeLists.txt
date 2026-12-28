@@ -9,11 +9,9 @@ ecm_qt_declare_logging_category(ddeconnectd
 target_link_libraries(ddeconnectd
     ddeconnectcore
     kdeconnectversion
-    KF6::ColorScheme
-    KF6::KIOWidgets
+    KF6::KIOCore
     KF6::DBusAddons
     KF6::I18n
-    KF6::WindowSystem
     KF6::Crash
     Qt::Widgets)
 

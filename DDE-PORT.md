@@ -8,8 +8,8 @@ ddeconnect 自己的标识。当前实现以 **KDE Connect 25.04.2** 为上游�
 
 本仓库提供 ddeconnect 的会话 D-Bus 后端；DDE 桌面前端是
 `dde-desktop-widgets` 仓库中的 `org.ddeconnect` 桌面组件。KDE Connect 上游的
-Plasma 小组件、独立 App、托盘指示灯、URL handler、文件管理器扩展和 SMS 应用
-不作为 ddeconnect 的桌面端构建。
+Plasma 小组件及其 declarative plugin、独立 App、托盘指示灯、KCM 前端、KIO
+插件、URL handler、KDE 文件管理器扩展、SMS 应用和上游 GUI 测试已从源码树移除。
 
 ## 当前范围
 
@@ -19,7 +19,7 @@ Plasma 小组件、独立 App、托盘指示灯、URL handler、文件管理器�
 - 独立的设置界面 `ddeconnect-settings` 提供与 KDE Connect KCM 等价的设备管理
   和插件配置功能：设备列表、配对、本机重命名、链路开关、插件开关，以及六个
   插件配置页。界面直接使用 DTK 标准组件与主题样式，不复刻 KDE/Kirigami 视觉；
-  旧的上游插件 KCM 不再构建和安装。
+  旧的上游插件 KCM 源码已移除。
 - 设备协议层继续使用 KDE Connect 的设备 ID、数据包和 mDNS 标识；ddeconnect
   只替换本机服务、配置和 DDE 前端标识。
 
@@ -46,11 +46,11 @@ Plasma 小组件、独立 App、托盘指示灯、URL handler、文件管理器�
 
 ![ddeconnect-settings 标准 DTK 设置界面](docs/ddeconnect-settings.png)
 
-未构建的部分：
+已移除的部分：
 
-- KDE Connect 上游的 Plasma applet、独立设置 App、托盘指示灯、URL handler、
-  文件管理器扩展、KIO 插件和 SMS 应用。ddeconnect 的设备与插件配置由自己的
-  DTK 设置应用提供，不再构建插件配置 KCM。
+- KDE Connect 上游的 Plasma applet、独立设置 App、托盘指示灯、KCM 前端、
+  KIO 插件、URL handler、KDE 文件管理器扩展、SMS 应用、旧插件配置 KCM 源码及
+  上游 GUI 测试。ddeconnect 的设备与插件配置由自己的 DTK 设置应用提供。
 - `mmtelephony` 设备插件：Deepin 27 当前软件源没有可用的
   `KF6ModemManagerQt`，构建时该插件目录会被跳过。其余 28 个设备插件均已构建。
   如果目标系统提供 `KF6ModemManagerQt`，`plugins/CMakeLists.txt` 会自动加入
@@ -97,15 +97,16 @@ KF6/DKF，不做为了去除 KF6 而进行的核心重写。**
 - `KDBusService`、`KCrash`、`KAboutData`。
 - `KF6::Solid`、`KF6::PulseAudioQt`、`KF6::ModemManagerQt`（可用时用于
   `mmtelephony`）。
-- 上游插件配置 KCM 源码仍保留在仓库中，但不再进入构建；DDE 的等效配置界面
-  由 DTK 设置应用提供。
+- 上游插件配置 KCM 源码已随 KCM 前端一起移除；DDE 的等效配置界面由 DTK
+  设置应用提供。
 
 ## 对上游源码的主要修改
 
 1. `CMakeLists.txt`：恢复完整设备插件的 Qt/KF6 查找，加入 DTK、PulseAudioQt、
    Wayland、xkbcommon、DBus；重新加入完整插件目录。设置应用作为新的
-   `settings/` 子目录构建。
-   不构建上游 Plasma/App/indicator 等 GUI 子目录。
+   `settings/` 子目录构建。KF6 只查找仍在使用的组件：
+   `CoreAddons DBusAddons I18n KIO Solid Crash`；PulseAudioQt 和 ModemManagerQt
+   仍按平台/插件需要单独查找。上游 Plasma/App/indicator/KCM 等 GUI 子目录已移除。
 2. `plugins/CMakeLists.txt`：恢复上游插件列表；`mmtelephony` 在
    `KF6::ModemManagerQt` 可用时自动启用。
 3. `core/CMakeLists.txt` + `core/ddenotification.*`：DTK 通知桥，替换核心和
@@ -126,9 +127,10 @@ KF6/DKF，不做为了去除 KF6 而进行的核心重写。**
     `scripts/build-deepin.sh`、`scripts/package-deb.sh`、
     `scripts/gen-depends.py`。旧的用户级安装脚本只保留作调试用途。
 11. 新增 `settings/`：DTK 设置应用 `ddeconnect-settings`，提供与主 KCM 和六个
-    插件配置 KCM 等价的功能，界面使用 DTK 标准布局与控件；移除插件 KCM 构建目标、`kcmplugin` 构建、
-    KF6 KCMUtils/ConfigWidgets 查找、插件 metadata 中的 `X-KDE-ConfigModule`
-    引用。配对通知的 Open 动作改为启动这个应用。
+    插件配置 KCM 等价的功能，界面使用 DTK 标准布局与控件；删除插件 KCM 配置
+    源码、`kcm`/`kcmplugin` 目标、KF6 KCMUtils/ConfigWidgets 查找、插件 metadata
+    中的 `X-KDE-ConfigModule` 引用及不再使用的上游 GUI 前端目录。配对通知的 Open
+    动作改为启动这个应用。
 
 ## 与 DDE 小组件的接口
 

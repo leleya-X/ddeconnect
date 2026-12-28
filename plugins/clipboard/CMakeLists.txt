@@ -4,6 +4,5 @@ target_link_libraries(kdeconnect_clipboard ddeconnectcore
     Qt::DBus
     Qt::Gui
     KF6::CoreAddons
-    KF6::I18n
     ${kdeconnect_clipboard_WL_LINK_LIBS}
 )

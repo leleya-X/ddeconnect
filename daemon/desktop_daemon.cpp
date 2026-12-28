@@ -12,7 +12,6 @@
 #include <QTimer>
 
 #include <KDBusService>
-#include <KIO/Global>
 #include <KIO/JobTracker>
 #include <KLocalizedString>
 

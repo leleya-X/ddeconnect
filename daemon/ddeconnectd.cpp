@@ -19,7 +19,6 @@
 #endif
 
 #include <KAboutData>
-#include <KColorSchemeManager>
 #include <KCrash>
 #include <KDBusService>
 #include <KLocalizedString>
@@ -75,9 +74,6 @@ int main(int argc, char *argv[])
     app.setQuitOnLastWindowClosed(false);
 
 #ifdef Q_OS_WIN
-    // Ensure we have a suitable color theme set for light/dark mode. KColorSchemeManager implicitly applies
-    // a suitable default theme.
-    KColorSchemeManager::instance();
     // Force breeze style to ensure coloring works consistently in dark mode. Specifically tab colors have
     // troubles on windows.
     QApplication::setStyle(QStringLiteral("breeze"));
