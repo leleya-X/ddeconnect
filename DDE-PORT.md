@@ -321,7 +321,7 @@ ddeconnect-cli -d <设备ID> --pair
   daemon 停止后也会请求 D-Bus 激活。
 - `ddeconnect 25.04.2` 系统包已包含
   `/usr/share/dde-shell/org.ddeconnect/`（含构建出的
-  `backend/libddeconnectbackend.so`）；`dde-plugin-manager 2.0.0` 能识别该
+  `backend/libddeconnectbackend.so`）；`dde-widgets-manager 2.0.0` 能识别该
   系统级组件，点击“卸载”提示“这个插件由软件包提供，请删除软件包。”，不会删除
   插件目录。移走原有用户级组件副本后，新的实例由常驻宿主
   `org.deepin.ds.widgetshost` 从系统路径加载后端，不再为每个实例单独启动
