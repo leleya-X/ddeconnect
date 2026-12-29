@@ -3,10 +3,12 @@
 
 #include <QDBusMessage>
 #include <QObject>
+#include <QByteArray>
 #include <QStringList>
 #include <QVariantList>
 #include <QVariantMap>
 
+class QDBusServiceWatcher;
 class QTimer;
 
 class DdeConnectBridge : public QObject
@@ -62,7 +64,8 @@ Q_SIGNALS:
     void actionMessage(const QString &message, bool success);
 
 private:
-    void poll();
+    void installSubscriptions();
+    void scheduleRefresh();
     void runAction(bool isPing, const QString &deviceId, const QString &deviceName);
     void invokeAction(const QString &deviceId, const QString &pathSuffix,
                       const QString &interfaceName, const QString &method,
@@ -83,10 +86,23 @@ private:
     void setAvailable(bool available);
     void setDevices(const QVariantList &devices);
 
+private Q_SLOTS:
+    void onAnySignal();
+    void onStringSignal(const QString &value);
+    void onBoolSignal(bool value);
+    void onIntSignal(int value);
+    void onStringBoolSignal(const QString &value, bool flag);
+    void onStringIntSignal(const QString &value, int number);
+    void onBoolIntSignal(bool flag, int number);
+    void onByteArraySignal(const QByteArray &value);
+
+private:
     bool m_active = false;
     bool m_ready = false;
     bool m_available = false;
     bool m_reportedUnavailable = false;
     QVariantList m_devices;
-    QTimer *m_timer = nullptr;
+    QTimer *m_refreshTimer = nullptr;
+    QDBusServiceWatcher *m_serviceWatcher = nullptr;
+    bool m_subscribed = false;
 };

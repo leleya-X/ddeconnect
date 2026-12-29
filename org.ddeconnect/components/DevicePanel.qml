@@ -324,16 +324,6 @@ Rectangle {
         }
     }
 
-    Timer {
-        interval: 7000
-        running: root.expanded && root.mediaSupported && root.reachable
-        repeat: true
-        onTriggered: {
-            if (root.backend && root.device)
-                root.backend.requestRemoteMedia(root.device.deviceId)
-        }
-    }
-
     onExpandedChanged: {
         if (root.expanded && root.mediaSupported && root.reachable
                 && root.backend && root.device)

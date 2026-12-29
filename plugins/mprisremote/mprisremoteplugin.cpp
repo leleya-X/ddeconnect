@@ -24,6 +24,16 @@ void MprisRemotePlugin::receivePacket(const NetworkPacket &np)
     if (np.type() != PACKET_TYPE_MPRIS)
         return;
 
+    const QString oldPlayer = m_currentPlayer;
+    const QStringList oldPlayerList = playerList();
+    const QString oldTitle = title();
+    const QString oldArtist = artist();
+    const QString oldAlbum = album();
+    const int oldLength = length();
+    const int oldVolume = volume();
+    const bool oldIsPlaying = isPlaying();
+    const bool oldCanSeek = canSeek();
+
     if (np.get<bool>(QStringLiteral("transferringAlbumArt"), false)) {
         AlbumArtCache::instance()->handleAlbumArt(np);
         return;
@@ -63,6 +73,17 @@ void MprisRemotePlugin::receivePacket(const NetworkPacket &np)
         } else if (!m_players.contains(m_currentPlayer)) {
             m_currentPlayer = m_players.firstKey();
         }
+    }
+    if (oldPlayer != m_currentPlayer
+            || oldPlayerList != playerList()
+            || oldTitle != title()
+            || oldArtist != artist()
+            || oldAlbum != album()
+            || oldLength != length()
+            || oldVolume != volume()
+            || oldIsPlaying != isPlaying()
+            || oldCanSeek != canSeek()) {
+        Q_EMIT stateChanged();
     }
     Q_EMIT propertiesChanged();
 }
@@ -129,6 +150,7 @@ void MprisRemotePlugin::setPlayer(const QString &player)
     if (m_currentPlayer != player) {
         m_currentPlayer = player;
         requestPlayerStatus(player);
+        Q_EMIT stateChanged();
         Q_EMIT propertiesChanged();
     }
 }

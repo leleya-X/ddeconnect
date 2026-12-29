@@ -59,6 +59,7 @@ public:
 
 Q_SIGNALS:
     Q_SCRIPTABLE void propertiesChanged();
+    Q_SCRIPTABLE void stateChanged();
 
 private:
     void requestPlayerStatus(const QString &player);

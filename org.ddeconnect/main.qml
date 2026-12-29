@@ -46,6 +46,10 @@ WidgetWindow {
     property bool hostManaged: false
     property var hostState: ({})
     readonly property bool managerManaged: hostManaged || stateUrl.length > 0
+    onHostStateChanged: {
+        if (root.hostManaged)
+            loadPlacement()
+    }
     visible: managerManaged
     property real posX: -1
     property real posY: -1
@@ -253,13 +257,6 @@ WidgetWindow {
     DLayerShellWindow.leftMargin: hasPlacement ? posX : 40
     DLayerShellWindow.keyboardInteractivity:
         DLayerShellWindow.KeyboardInteractivityNone
-
-    Timer {
-        interval: 30
-        running: root.managerManaged
-        repeat: true
-        onTriggered: root.loadPlacement()
-    }
 
     Component.onCompleted: {
         if (root.managerManaged)

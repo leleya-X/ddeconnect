@@ -8,6 +8,7 @@
 #include <QDBusPendingCall>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
+#include <QDBusServiceWatcher>
 #include <QDBusVariant>
 #include <QDebug>
 #include <QFileDialog>
@@ -32,7 +33,7 @@ const QString kDevicePathPrefix = QStringLiteral("/modules/ddeconnect/devices/")
 const QString kDeviceInterface = QStringLiteral("org.ddeconnect.device");
 const QString kPropertiesInterface = QStringLiteral("org.freedesktop.DBus.Properties");
 
-constexpr int kPollIntervalMs = 2000;
+constexpr int kRefreshDelayMs = 150;
 constexpr int kCallTimeoutMs = 800;
 constexpr int kActionTimeoutMs = 3000;
 
@@ -45,11 +46,29 @@ QStringList toStringList(const QVariant &value)
 
 DdeConnectBridge::DdeConnectBridge(QObject *parent)
     : QObject(parent)
-    , m_timer(new QTimer(this))
+    , m_refreshTimer(new QTimer(this))
 {
-    m_timer->setInterval(kPollIntervalMs);
-    m_timer->setSingleShot(false);
-    connect(m_timer, &QTimer::timeout, this, &DdeConnectBridge::poll);
+    m_refreshTimer->setInterval(kRefreshDelayMs);
+    m_refreshTimer->setSingleShot(true);
+    connect(m_refreshTimer, &QTimer::timeout, this, &DdeConnectBridge::refresh);
+
+    m_serviceWatcher = new QDBusServiceWatcher(
+            kService, QDBusConnection::sessionBus(),
+            QDBusServiceWatcher::WatchForRegistration
+                    | QDBusServiceWatcher::WatchForUnregistration,
+            this);
+    connect(m_serviceWatcher, &QDBusServiceWatcher::serviceRegistered, this,
+            [this]() {
+                if (!m_subscribed)
+                    installSubscriptions();
+                scheduleRefresh();
+            });
+    connect(m_serviceWatcher, &QDBusServiceWatcher::serviceUnregistered, this,
+            [this]() { scheduleRefresh(); });
+
+    QDBusConnectionInterface *busInterface = QDBusConnection::sessionBus().interface();
+    if (busInterface && busInterface->isServiceRegistered(kService).value())
+        installSubscriptions();
 }
 
 void DdeConnectBridge::setActive(bool active)
@@ -61,15 +80,137 @@ void DdeConnectBridge::setActive(bool active)
     Q_EMIT activeChanged();
 
     if (m_active) {
-        m_timer->start();
+        if (!m_subscribed)
+            installSubscriptions();
         refresh();
     } else {
-        m_timer->stop();
+        m_refreshTimer->stop();
         m_reportedUnavailable = false;
         setDevices({});
         setAvailable(false);
         setReady(false);
     }
+}
+
+void DdeConnectBridge::installSubscriptions()
+{
+    if (m_subscribed)
+        return;
+
+    QDBusConnection bus = QDBusConnection::sessionBus();
+    if (!bus.isConnected())
+        return;
+
+    bool ok = true;
+    auto add = [&](const QString &path, const QString &interfaceName,
+                   const char *signalName, const char *slot) {
+        if (!bus.connect(kService, path, interfaceName,
+                         QString::fromLatin1(signalName), this, slot)) {
+            ok = false;
+            qWarning().noquote()
+                    << "ddeconnect-bridge: cannot subscribe to"
+                    << interfaceName << signalName;
+        }
+    };
+
+    const QString anyDevicePath;
+    add(kDaemonPath, kDaemonInterface,
+        "deviceListChanged", SLOT(onAnySignal()));
+    add(kDaemonPath, kDaemonInterface,
+        "deviceAdded", SLOT(onStringSignal(QString)));
+    add(kDaemonPath, kDaemonInterface,
+        "deviceRemoved", SLOT(onStringSignal(QString)));
+    add(kDaemonPath, kDaemonInterface,
+        "deviceVisibilityChanged", SLOT(onStringBoolSignal(QString,bool)));
+
+    add(anyDevicePath, kDeviceInterface,
+        "nameChanged", SLOT(onStringSignal(QString)));
+    add(anyDevicePath, kDeviceInterface,
+        "pairStateChanged", SLOT(onIntSignal(int)));
+    add(anyDevicePath, kDeviceInterface,
+        "reachableChanged", SLOT(onBoolSignal(bool)));
+    add(anyDevicePath, kDeviceInterface,
+        "pluginsChanged", SLOT(onAnySignal()));
+    add(anyDevicePath, kDeviceInterface,
+        "statusIconNameChanged", SLOT(onAnySignal()));
+    add(anyDevicePath, kDeviceInterface,
+        "typeChanged", SLOT(onStringSignal(QString)));
+
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.battery"),
+        "refreshed", SLOT(onBoolIntSignal(bool,int)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.connectivity_report"),
+        "refreshed", SLOT(onStringIntSignal(QString,int)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.lockdevice"),
+        "lockedChanged", SLOT(onBoolSignal(bool)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.mprisremote"),
+        "stateChanged", SLOT(onAnySignal()));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.notifications"),
+        "allNotificationsRemoved", SLOT(onAnySignal()));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.notifications"),
+        "notificationPosted", SLOT(onStringSignal(QString)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.notifications"),
+        "notificationRemoved", SLOT(onStringSignal(QString)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.notifications"),
+        "notificationUpdated", SLOT(onStringSignal(QString)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.remotecommands"),
+        "commandsChanged", SLOT(onByteArraySignal(QByteArray)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.remotekeyboard"),
+        "remoteStateChanged", SLOT(onBoolSignal(bool)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.remotesystemvolume"),
+        "sinksChanged", SLOT(onAnySignal()));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.remotesystemvolume"),
+        "mutedChanged", SLOT(onStringBoolSignal(QString,bool)));
+    add(anyDevicePath, QStringLiteral("org.ddeconnect.device.remotesystemvolume"),
+        "volumeChanged", SLOT(onStringIntSignal(QString,int)));
+
+    m_subscribed = ok;
+}
+
+void DdeConnectBridge::scheduleRefresh()
+{
+    if (!m_active)
+        return;
+    m_refreshTimer->start();
+}
+
+void DdeConnectBridge::onAnySignal()
+{
+    scheduleRefresh();
+}
+
+void DdeConnectBridge::onStringSignal(const QString &)
+{
+    scheduleRefresh();
+}
+
+void DdeConnectBridge::onBoolSignal(bool)
+{
+    scheduleRefresh();
+}
+
+void DdeConnectBridge::onIntSignal(int)
+{
+    scheduleRefresh();
+}
+
+void DdeConnectBridge::onStringBoolSignal(const QString &, bool)
+{
+    scheduleRefresh();
+}
+
+void DdeConnectBridge::onStringIntSignal(const QString &, int)
+{
+    scheduleRefresh();
+}
+
+void DdeConnectBridge::onBoolIntSignal(bool, int)
+{
+    scheduleRefresh();
+}
+
+void DdeConnectBridge::onByteArraySignal(const QByteArray &)
+{
+    scheduleRefresh();
 }
 
 void DdeConnectBridge::refresh()
@@ -84,8 +225,8 @@ void DdeConnectBridge::refresh()
     if (!registered) {
         if (busInterface) {
             // A login session may reach the widget before XDG autostart has
-            // started the daemon. Ask D-Bus to activate it; the next poll
-            // reads the device list once the service has acquired its name.
+            // started the daemon. Ask D-Bus to activate it; service
+            // registration triggers the next refresh.
             QDBusMessage activationRequest = QDBusMessage::createMethodCall(
                     QStringLiteral("org.freedesktop.DBus"),
                     QStringLiteral("/org/freedesktop/DBus"),
@@ -137,11 +278,6 @@ void DdeConnectBridge::refresh()
     setDevices(buildDevices(ids));
     setAvailable(true);
     setReady(true);
-}
-
-void DdeConnectBridge::poll()
-{
-    refresh();
 }
 
 QVariantMap DdeConnectBridge::readProperties(const QString &path,
@@ -218,7 +354,7 @@ QVariantList DdeConnectBridge::buildDevices(const QStringList &ids) const
                     QStringLiteral("org.ddeconnect.device.mprisremote"));
             // Position changes continuously while playing. It is not displayed
             // by the inline widget control, but including it here would make
-            // the whole device list reload on every bridge poll.
+            // the whole device list reload on every bridge refresh.
             mpris.remove(QStringLiteral("position"));
             device.insert(QStringLiteral("mprisRemote"), mpris);
         }
