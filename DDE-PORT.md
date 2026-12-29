@@ -229,7 +229,7 @@ ddeconnect 的标准安装方式是系统 `.deb`。不要同时保留旧的用�
 
 ```bash
 ./scripts/package-deb.sh
-sudo apt install ./dist/ddeconnect_25.04.2-dde2_amd64.deb
+sudo apt install ./dist/ddeconnect_25.04.2_amd64.deb
 ```
 
 系统包安装：
@@ -319,9 +319,9 @@ ddeconnect-cli -d <设备ID> --pair
   QML 启动错误。
 - 系统包安装后 `ddeconnectd` 可由 D-Bus 激活；`org.ddeconnect` 小组件在
   daemon 停止后也会请求 D-Bus 激活。
-- `ddeconnect 25.04.2-dde2` 系统包已包含
+- `ddeconnect 25.04.2` 系统包已包含
   `/usr/share/dde-shell/org.ddeconnect/`（含构建出的
-  `backend/libddeconnectbackend.so`）；`dde-plugin-manager 1.0.12` 能识别该
+  `backend/libddeconnectbackend.so`）；`dde-plugin-manager 2.0.0` 能识别该
   系统级组件，点击“卸载”提示“这个插件由软件包提供，请删除软件包。”，不会删除
   插件目录。移走原有用户级组件副本后，新的实例由常驻宿主
   `org.deepin.ds.widgetshost` 从系统路径加载后端，不再为每个实例单独启动

@@ -17,9 +17,10 @@ if [ ! -x "$BUILD_DIR/bin/ddeconnectd" ]; then
 fi
 
 ROOT="$(mktemp -d "${TMPDIR:-/tmp}/ddeconnect-pkg.XXXXXX")"
-trap 'rm -rf "$ROOT"' EXIT
+INSTALL_LOG="$(mktemp "${TMPDIR:-/tmp}/ddeconnect-install.XXXXXX.log")"
+trap 'rm -rf "$ROOT" "$INSTALL_LOG"' EXIT
 
-DESTDIR="$ROOT" cmake --install "$BUILD_DIR" > "$ROOT/install.log" 2>&1
+DESTDIR="$ROOT" cmake --install "$BUILD_DIR" > "$INSTALL_LOG" 2>&1
 
 # The static interface archive is only a build-time artifact for the CLI.
 rm -f "$ROOT/usr/lib/x86_64-linux-gnu/libkdeconnectinterfaces.a"

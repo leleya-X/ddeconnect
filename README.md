@@ -37,7 +37,7 @@ ddeconnect 是 KDE Connect 在 DDE 桌面上的实现，可与 KDE Connect 设�
 ```bash
 ./scripts/build-deepin.sh
 ./scripts/package-deb.sh
-sudo apt install ./dist/ddeconnect_25.04.2-dde2_amd64.deb
+sudo apt install ./dist/ddeconnect_25.04.2_amd64.deb
 ```
 
 标准安装是系统 `.deb`。如果之前安装过旧用户级服务，应先卸载它，避免与系统包
